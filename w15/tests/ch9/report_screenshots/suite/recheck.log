@@ -1,0 +1,694 @@
+검증 커밋 7a4b512fed0f179367bfb1238eab531fae5af75c
+캡처 빌드 커밋 ca09c47493c186975c57de8447427dbe1599c7ae
+ProductName:		macOS
+ProductVersion:		26.3.1
+BuildVersion:		25D2128
+arm64
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.3.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+[클린 빌드 실행 및 종료 상태]
+$ make clean
+exit: 0
+$ make
+exit: 0
+219 warnings (full output in build.log)
+c.y: warning: 1 shift/reduce conflict [-Wconflicts-sr]
+interpreter $ yacc -d interp.y
+exit: 0
+interpreter $ lex interp.l
+exit: 0
+interpreter $ cc y.tab.c lex.yy.c interp.c lib.c
+exit: 0
+40 warnings (full output in build.log)
+interp.y:58:17: warning: passing arguments to 'put_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+
+[개별 실행 및 캡처 비교]
+
+[01_arithmetic] PASS / 시범 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/01_arithmetic.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/01_arithmetic/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/01_arithmetic/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/01_arithmetic/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/01_arithmetic.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/01_arithmetic/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[02_signed_arithmetic] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/02_signed_arithmetic.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/02_signed_arithmetic/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/02_signed_arithmetic/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/02_signed_arithmetic/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/02_signed_arithmetic.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/02_signed_arithmetic/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[03_local_assignment] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/03_local_assignment.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/03_local_assignment/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/03_local_assignment/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/03_local_assignment/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/03_local_assignment.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/03_local_assignment/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[04_global_assignment] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/04_global_assignment.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/04_global_assignment/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/04_global_assignment/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/04_global_assignment/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/04_global_assignment.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/04_global_assignment/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[05_relation] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/05_relation.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/05_relation/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/05_relation/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/05_relation/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/05_relation.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/05_relation/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[06_logical] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/06_logical.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/06_logical/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/06_logical/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/06_logical/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/06_logical.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/06_logical/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[07_short_circuit] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/07_short_circuit.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/07_short_circuit/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/07_short_circuit/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/07_short_circuit/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/07_short_circuit.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/07_short_circuit/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[08_if_else] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/08_if_else.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/08_if_else/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/08_if_else/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/08_if_else/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/08_if_else.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/08_if_else/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[09_while_loop] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/09_while_loop.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/09_while_loop/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/09_while_loop/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/09_while_loop/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/09_while_loop.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/09_while_loop/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[10_do_while] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/10_do_while.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/10_do_while/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/10_do_while/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/10_do_while/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/10_do_while.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/10_do_while/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[11_for_loop] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/11_for_loop.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/11_for_loop/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/11_for_loop/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/11_for_loop/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/11_for_loop.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/11_for_loop/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[12_break_continue] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/12_break_continue.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/12_break_continue/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/12_break_continue/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/12_break_continue/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/12_break_continue.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/12_break_continue/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[13_increment] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/13_increment.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/13_increment/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/13_increment/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/13_increment/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/13_increment.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/13_increment/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[14_function_call] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/14_function_call.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/14_function_call/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/14_function_call/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/14_function_call/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/14_function_call.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/14_function_call/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[15_recursion] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/15_recursion.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/15_recursion/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/15_recursion/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/15_recursion/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/15_recursion.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/15_recursion/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[16_array] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/16_array.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/16_array/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/16_array/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/16_array/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/16_array.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/16_array/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[17_multi_array] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/17_multi_array.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/17_multi_array/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/17_multi_array/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/17_multi_array/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/17_multi_array.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/17_multi_array/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[18_pointer] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/18_pointer.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/18_pointer/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/18_pointer/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/18_pointer/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/18_pointer.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/18_pointer/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[19_char] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/19_char.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/19_char/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/19_char/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/19_char/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/19_char.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/19_char/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[20_float] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/20_float.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/20_float/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/20_float/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/20_float/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/20_float.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/20_float/program.asm
+[종료 코드] 0
+
+[21_cast_sizeof] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/21_cast_sizeof.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/21_cast_sizeof/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/21_cast_sizeof/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/21_cast_sizeof/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/21_cast_sizeof.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/21_cast_sizeof/program.asm
+[종료 코드] 0
+
+[22_enum] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/22_enum.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/22_enum/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/22_enum/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/22_enum/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/22_enum.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/22_enum/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[24_string] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/24_string.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/24_string/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/24_string/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/24_string/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/24_string.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/24_string/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[25_initializer_local] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/25_initializer_local.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/25_initializer_local/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/25_initializer_local/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/25_initializer_local/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/25_initializer_local.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/25_initializer_local/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[26_initializer_global] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/26_initializer_global.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/26_initializer_global/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/26_initializer_global/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/26_initializer_global/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/26_initializer_global.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/26_initializer_global/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[27_struct_fields] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/27_struct_fields.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/27_struct_fields/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/27_struct_fields/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/27_struct_fields/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/27_struct_fields.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/27_struct_fields/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[28_scanf_int] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/28_scanf_int.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/28_scanf_int/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/28_scanf_int/reference < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/28_scanf_int.txt
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/28_scanf_int/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/28_scanf_int.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/28_scanf_int/program.asm < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/28_scanf_int.txt
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[29_scanf_float] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/29_scanf_float.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/29_scanf_float/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/29_scanf_float/reference < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/29_scanf_float.txt
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/29_scanf_float/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/29_scanf_float.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/29_scanf_float/program.asm < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/29_scanf_float.txt
+[종료 코드] 0
+
+[30_scanf_char] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/30_scanf_char.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/30_scanf_char/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/30_scanf_char/reference < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/30_scanf_char.txt
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/30_scanf_char/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/30_scanf_char.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/30_scanf_char/program.asm < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/30_scanf_char.txt
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[31_scanf_string] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/31_scanf_string.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/31_scanf_string/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/31_scanf_string/reference < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/31_scanf_string.txt
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/31_scanf_string/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/31_scanf_string.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/31_scanf_string/program.asm < /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/inputs/31_scanf_string.txt
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[32_malloc_pointer] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/32_malloc_pointer.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/32_malloc_pointer/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/32_malloc_pointer/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/32_malloc_pointer/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/32_malloc_pointer.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/32_malloc_pointer/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[33_missing_semicolon] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/33_missing_semicolon.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/33_missing_semicolon/reference
+[종료 코드] 1
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/33_missing_semicolon/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/33_missing_semicolon.c
+[종료 코드] 1
+
+[34_undeclared] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/34_undeclared.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/34_undeclared/reference
+[종료 코드] 1
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/34_undeclared/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/34_undeclared.c
+[종료 코드] 1
+
+[35_invalid_break] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/35_invalid_break.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/35_invalid_break/reference
+[종료 코드] 1
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/35_invalid_break/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/35_invalid_break.c
+[종료 코드] 1
+
+[36_precedence] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/36_precedence.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/36_precedence/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/36_precedence/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/36_precedence/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/36_precedence.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/36_precedence/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[37_chain_assignment] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/37_chain_assignment.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/37_chain_assignment/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/37_chain_assignment/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/37_chain_assignment/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/37_chain_assignment.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/37_chain_assignment/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[38_signed_division] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/38_signed_division.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/38_signed_division/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/38_signed_division/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/38_signed_division/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/38_signed_division.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/38_signed_division/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[39_nested_if] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/39_nested_if.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/39_nested_if/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/39_nested_if/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/39_nested_if/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/39_nested_if.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/39_nested_if/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[40_nested_loops] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/40_nested_loops.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/40_nested_loops/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/40_nested_loops/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/40_nested_loops/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/40_nested_loops.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/40_nested_loops/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[41_loop_boundaries] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/41_loop_boundaries.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/41_loop_boundaries/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/41_loop_boundaries/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/41_loop_boundaries/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/41_loop_boundaries.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/41_loop_boundaries/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[42_nested_calls] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/42_nested_calls.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/42_nested_calls/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/42_nested_calls/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/42_nested_calls/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/42_nested_calls.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/42_nested_calls/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[43_recursive_fibonacci] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/43_recursive_fibonacci.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/43_recursive_fibonacci/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/43_recursive_fibonacci/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/43_recursive_fibonacci/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/43_recursive_fibonacci.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/43_recursive_fibonacci/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[44_local_scope] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/44_local_scope.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/44_local_scope/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/44_local_scope/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/44_local_scope/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/44_local_scope.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/44_local_scope/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[45_array_parameter] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/45_array_parameter.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/45_array_parameter/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/45_array_parameter/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/45_array_parameter/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/45_array_parameter.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/45_array_parameter/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[46_pointer_swap] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/46_pointer_swap.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/46_pointer_swap/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/46_pointer_swap/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/46_pointer_swap/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/46_pointer_swap.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/46_pointer_swap/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[47_matrix_diagonal] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/47_matrix_diagonal.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/47_matrix_diagonal/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/47_matrix_diagonal/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/47_matrix_diagonal/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/47_matrix_diagonal.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/47_matrix_diagonal/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[48_struct_array] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/48_struct_array.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/48_struct_array/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/48_struct_array/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/48_struct_array/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/48_struct_array.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/48_struct_array/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[49_gcd] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/49_gcd.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/49_gcd/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/49_gcd/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/49_gcd/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/49_gcd.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/49_gcd/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[50_naive_prime] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/50_naive_prime.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/50_naive_prime/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/50_naive_prime/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/50_naive_prime/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/50_naive_prime.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/50_naive_prime/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+[51_bubble_sort] PASS / 재사용
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/51_bubble_sort.c -o /private/tmp/w15-submission.e9qiSt/run/temporary/51_bubble_sort/reference
+[종료 코드] 0
+$ /private/tmp/w15-submission.e9qiSt/run/temporary/51_bubble_sort/reference
+[종료 코드] 0
+$ ./parser -o /private/tmp/w15-submission.e9qiSt/run/51_bubble_sort/program.asm /private/tmp/w15-submission.e9qiSt/source/w15/tests/ch9/suite/cases/51_bubble_sort.c
+[종료 코드] 0
+$ ./interpreter/a.out /private/tmp/w15-submission.e9qiSt/run/51_bubble_sort/program.asm
+[종료 코드] 0
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+
+새 ASM 47개, STX 0건, STX 0,1 0건
