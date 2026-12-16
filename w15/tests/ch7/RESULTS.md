@@ -229,5 +229,5 @@ TC48(중복 `case`), TC49(중복 `default`), CH6-5-10(불완전 구조체 포인
 보존하되 시멘틱 분석 핵심 판정과 분리했다. 전체 근거는
 [`gcc_comparison/comparison.json`](gcc_comparison/comparison.json),
 [`gcc_comparison/comparison.csv`](gcc_comparison/comparison.csv),
-[`gcc_comparison/comparison.log`](gcc_comparison/comparison.log)에 있으며 보고서용 49개
-실행 화면은 [`gcc_comparison/screenshots`](gcc_comparison/screenshots)에 있다.
+[`gcc_comparison/comparison.log`](gcc_comparison/comparison.log)에 있으며 49개
+테스트의 실행 원문은 [`gcc_comparison/transcripts`](gcc_comparison/transcripts)에 있다.
