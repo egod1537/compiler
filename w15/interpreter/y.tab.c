@@ -1563,7 +1563,7 @@ void initialize()
 	put_symbol("scanf",-3);
 }
 
-void main(int argc, char *argv[]) 
+int main(int argc, char *argv[]) 
 {
 	if (argc==1){
 		printf("source file not given\n");
@@ -1580,7 +1580,7 @@ void main(int argc, char *argv[])
 	if (semantic_err) exit(1);
 	print_code();
 	interp();
-
+  return 0;
 }
 
 void yyerror (char *s)
