@@ -241,22 +241,16 @@ void gen_expression(A_NODE *node) {
     gen_code_i(CAL, 0, 0);
     break;
   case N_EXP_STRUCT:
-    gen_error(24, node->line, "N_EXP_STRUCT");
-    /*
-    gen_expression_left(node->llink);
-    id=node->rlink;
-    if(id->address>0) {
-            gen_code_i(LITI,0,id->address);
-            gen_code_i(OFFSET,0,0);
-    }
+    gen_expression_left(node);
+
     if (!isArrayType(node->type)) {
-            i=node->type->size;
-            if (i==1)
-                    gen_code_i(LDIB,0,0);
-            else
-                    gen_code_i(LDI,0, i%4?i/4+1:i/4);
+      i = node->type->size;
+      if (i == 1)
+        gen_code_i(LDIB, 0, 0);
+      else
+        gen_code_i(LDI, 0, i % 4 ? i / 4 + 1 : i / 4);
     }
-    break;*/
+    break;
   case N_EXP_ARROW:
     gen_expression(node->llink);
     id = node->rlink;

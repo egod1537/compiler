@@ -422,6 +422,8 @@ void sem_arg_expr_list(A_NODE *node, A_ID *id) {
         sem_arg_expr_list(node->rlink, id->link);
       } else {
         t = sem_expression(node->llink);
+        if (t && isArrayType(t))
+          node->llink = convertUsualUnaryConversion(node->llink);
         sem_arg_expr_list(node->rlink, id);
       }
       arg_size = node->rlink->value;
