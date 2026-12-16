@@ -98,8 +98,7 @@ void interp() {
       break;
     case LDIB:
       check_operand_zero(i.l);
-      if (i.a != 1)
-        check_operand_zero(i.a);
+      check_operand_zero(i.a);
       stack[t] = *(stack_c + stack[t]);
       break;
     case LDX:
@@ -112,8 +111,7 @@ void interp() {
     case LDXB:
       t++;
       check_operand_zero(i.l);
-      if (i.a != 1)
-        check_operand_zero(i.a);
+      check_operand_zero(i.a);
       stack[t] = *(stack_c + stack[t - 1]);
       break;
     case LDA:
@@ -125,7 +123,8 @@ void interp() {
       break;
     case STO:
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       t = t - 2;
       stack[stack[t + 1] / 4] = stack[t + 2];
       break;
@@ -137,7 +136,8 @@ void interp() {
       break;
     case STX:
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       t--;
       stack[stack[t] / 4] = stack[t + 1];
       stack[t] = stack[t + 1];
