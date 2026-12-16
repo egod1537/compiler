@@ -808,14 +808,14 @@ YY_RULE_SETUP
 case 9:
 YY_RULE_SETUP
 #line 31 "interp.l"
-{ yylval=makeString(yytext); return(FLOAT);}
+{ yylval=(YYSTYPE)makeString(yytext); return(FLOAT);}
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
 #line 32 "interp.l"
 { yylval=search_opcode(yytext); 
 				  if (yylval==0) { 
-					yylval=makeString(yytext);
+					yylval=(YYSTYPE)makeString(yytext);
 					return(IDENTIFIER);}
 				  else if (is_inst2(yylval)) return (INST2); 
 				  else return(INST1);}
@@ -824,7 +824,7 @@ case 11:
 /* rule 11 can match eol */
 YY_RULE_SETUP
 #line 38 "interp.l"
-{ yylval=makeString(yytext); return(STRING);}
+{ yylval=(YYSTYPE)makeString(yytext); return(STRING);}
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
@@ -1855,7 +1855,7 @@ char *makeString(char *s)
 }
 
 
-yywrap()
+int yywrap(void)
 {
 	return(1);
 }

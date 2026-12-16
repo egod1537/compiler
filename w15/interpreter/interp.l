@@ -28,14 +28,14 @@ char *makeString();
 
 
 (\-)?{digit}+			{ yylval=atoi(yytext); return(INTEGER);}
-{digit}+\.{digit}+		{ yylval=makeString(yytext); return(FLOAT);}
+{digit}+\.{digit}+		{ yylval=(YYSTYPE)makeString(yytext); return(FLOAT);}
 {letter}({letter}|{digit})*	{ yylval=search_opcode(yytext); 
 				  if (yylval==0) { 
-					yylval=makeString(yytext);
+					yylval=(YYSTYPE)makeString(yytext);
 					return(IDENTIFIER);}
 				  else if (is_inst2(yylval)) return (INST2); 
 				  else return(INST1);}
-\"([^"\n]|\\["\n])*\"		{ yylval=makeString(yytext); return(STRING);}
+\"([^"\n]|\\["\n])*\"		{ yylval=(YYSTYPE)makeString(yytext); return(STRING);}
 \'([^'\n]|\'\')\'		{ yylval=*(yytext+1); return(CHAR);}
 
 %%
@@ -51,7 +51,7 @@ char *makeString(char *s)
 }
 
 
-yywrap()
+int yywrap(void)
 {
 	return(1);
 }
