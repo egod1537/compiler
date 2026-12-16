@@ -1,0 +1,82 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/switches/05_default_first/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	40
+   5:  pick	3
+   6:  L1	30
+   7:  L3	11
+   8:  L2	35
+   9:  L4	20
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,40
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,16
+   5:  LITI	0,0
+   6:  STO	0,1
+   7:  LDA	0,24
+   8:  LOD	1,12
+   9:  STO	0,1
+  10:  JMP	0,30
+  11:  LDA	1,16
+  12:  LDA	1,20
+  13:  LITI	0,90
+  14:  STO	0,0
+  15:  LOD	1,20
+  16:  STO	0,0
+  17:  LOD	1,20
+  18:  POP	0,1
+  19:  JMP	0,35
+  20:  LDA	1,16
+  21:  LDA	1,20
+  22:  LITI	0,20
+  23:  STO	0,0
+  24:  LOD	1,20
+  25:  STO	0,0
+  26:  LOD	1,20
+  27:  POP	0,1
+  28:  JMP	0,35
+  29:  JMP	0,35
+  30:  LOD	0,24
+  31:  LITI	0,2
+  32:  EQLI	0,0
+  33:  JPT	0,20
+  34:  JMP	0,11
+  35:  LDA	1,-4
+  36:  LOD	1,16
+  37:  STO	0,1
+  38:  RET	0,0
+  39:  RET	0,0
+  40:  INT	0,16
+  41:  INT	0,12
+  42:  LDA	0,12
+  43:  INT	0,16
+  44:  LITI	0,2
+  45:  POP	0,4
+  46:  ADDR	0,3
+  47:  CAL	0,0
+  48:  INT	0,16
+  49:  LITI	0,9
+  50:  POP	0,4
+  51:  ADDR	0,3
+  52:  CAL	0,0
+  53:  POP	0,6
+  54:  ADDR	0,-1
+  55:  CAL	0,0
+  56:  LDA	1,-4
+  57:  LITI	0,0
+  58:  STO	0,1
+  59:  RET	0,0
+  60:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+20,90
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

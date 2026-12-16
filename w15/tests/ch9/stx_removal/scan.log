@@ -1,0 +1,19 @@
+자동 검사 양성 대조군 — 기존 연쇄 대입에서 STX 검출
+$ python3 tests/ch9/stx_removal/check_asm.py /tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm
+/tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm: 1 ASM files
+/private/tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm:11: STX   0, 1
+/private/tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm:12: STX   0, 1
+/private/tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm:13: STX   0, 1
+/private/tmp/w15-stx-baseline.7YCe8x/cases/01_chain/program.asm:16: STX   0, 1
+ASM files: 1, STX 0,1: 4, all STX: 4
+[종료 코드 1, 기대 1]
+
+[수정 후 생성된 ASM 전체]
+$ python3 tests/ch9/stx_removal/check_asm.py tests/ch9/stx_removal/generated/{targeted,suite,initializers,switches,smoke}
+tests/ch9/stx_removal/generated/targeted: 12 ASM files
+tests/ch9/stx_removal/generated/suite: 32 ASM files
+tests/ch9/stx_removal/generated/initializers: 12 ASM files
+tests/ch9/stx_removal/generated/switches: 16 ASM files
+tests/ch9/stx_removal/generated/smoke: 2 ASM files
+ASM files: 74, STX 0,1: 0, all STX: 0
+[종료 코드 0, 기대 0]

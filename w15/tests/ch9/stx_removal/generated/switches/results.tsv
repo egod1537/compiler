@@ -1,0 +1,17 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+01_match_break	일치하는 case 및 switch break	20\n	20\n	0	0	PASS	—
+02_default	일치 없음 및 default 선택	77\n	77\n	0	0	PASS	—
+03_no_default	일치 없음 및 default 없이 후속 실행	8\n	8\n	0	0	PASS	—
+04_fall_through	case와 본문 끝에서 fall-through	7\n	7\n	0	0	PASS	—
+05_default_first	앞쪽 default보다 일치 case 우선	20,90\n	20,90\n	0	0	PASS	—
+06_selector_once	후위 증가 선택식 한 번 평가	20,3\n	20,3\n	0	0	PASS	—
+07_nested	중첩 switch의 라벨·break 독립성	20\n	20\n	0	0	PASS	—
+08_loop_control	반복문 속 switch의 break 및 continue	64,7\n	64,7\n	0	0	PASS	—
+09_recursive_selector	선택식 평가 중 같은 switch 재귀 호출	2,4,9\n	2,4,9\n	0	0	PASS	—
+10_case_constants_and_stack	음수·char·enum case, 24,000회 스택 균형	48000\n	48000\n	0	0	PASS	—
+11_control_body_labels	if/else, while, do, for 내부 case 라벨	11,22,16,18,20\n	11,22,16,18,20\n	0	0	PASS	—
+12_char_selector_and_layout	char 선택자, 전역 초기화 및 문자열 배치 보존	20,11,layout\n	20,11,layout\n	0	0	PASS	—
+13_duplicate_case	음성: char와 int의 동일한 case 값	컴파일 종료 코드 비0, duplicate case label	*** error at line 6: duplicate case label	1	미실행	PASS	—
+14_duplicate_default	음성: 동일 switch의 두 default	컴파일 종료 코드 비0, duplicate default label	*** error at line 6: duplicate default label	1	미실행	PASS	—
+15_case_table_limit	음성: 1부터 사용하는 100칸 case 표의 한도 초과	컴파일 종료 코드 비0, too many switch labels	*** error at line 103: too many switch labels	1	미실행	PASS	—
+16_reused_char_selector	재사용한 스택의 지역 char 선택자를 바이트로 읽기	256,20\n	256,20\n	0	0	PASS	—

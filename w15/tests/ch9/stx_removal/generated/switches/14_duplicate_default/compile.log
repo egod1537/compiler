@@ -1,0 +1,9 @@
+$ ./parser -o tests/ch9/stx_removal/generated/switches/14_duplicate_default/program.asm tests/ch9/switches/cases/14_duplicate_default.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 6: duplicate default label
+[표준 오류]
+(없음)

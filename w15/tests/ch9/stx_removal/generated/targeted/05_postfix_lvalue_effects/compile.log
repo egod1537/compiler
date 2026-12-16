@@ -1,0 +1,8 @@
+$ ./parser -o tests/ch9/stx_removal/generated/targeted/05_postfix_lvalue_effects/program.asm tests/ch9/stx_removal/cases/05_postfix_lvalue_effects.c
+[종료 상태 0]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+[표준 오류]
+(없음)

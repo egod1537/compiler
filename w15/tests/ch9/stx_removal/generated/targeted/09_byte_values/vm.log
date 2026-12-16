@@ -1,0 +1,93 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/targeted/09_byte_values/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,32
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,36
+   4:  LDA	1,20
+   5:  LDA	1,32
+   6:  LDA	1,12
+   7:  LDA	1,32
+   8:  LDA	1,16
+   9:  LDA	1,32
+  10:  LITI	0,65
+  11:  STO	0,0
+  12:  LOD	1,32
+  13:  STOB	0,0
+  14:  LOD	1,32
+  15:  STO	0,0
+  16:  LOD	1,32
+  17:  STOB	0,0
+  18:  LOD	1,32
+  19:  STO	0,0
+  20:  LOD	1,32
+  21:  STOB	0,0
+  22:  LOD	1,32
+  23:  POP	0,1
+  24:  LDA	1,24
+  25:  LDA	1,32
+  26:  LDA	1,32
+  27:  LDA	1,12
+  28:  STO	0,0
+  29:  LOD	1,32
+  30:  LDA	1,32
+  31:  LOD	1,32
+  32:  LDIB	0,0
+  33:  INCI	0,0
+  34:  STO	0,0
+  35:  LOD	1,32
+  36:  STOB	0,0
+  37:  LOD	1,32
+  38:  STO	0,0
+  39:  LOD	1,32
+  40:  STOB	0,0
+  41:  LOD	1,32
+  42:  POP	0,1
+  43:  LDA	1,28
+  44:  LDA	1,32
+  45:  LDA	1,32
+  46:  LDA	1,12
+  47:  STO	0,0
+  48:  LOD	1,32
+  49:  LDA	1,32
+  50:  LOD	1,32
+  51:  LDIB	0,0
+  52:  STO	0,0
+  53:  LOD	1,32
+  54:  DECI	0,0
+  55:  STOB	0,0
+  56:  LOD	1,32
+  57:  STO	0,0
+  58:  LOD	1,32
+  59:  STOB	0,0
+  60:  LOD	1,32
+  61:  POP	0,1
+  62:  INT	0,12
+  63:  LDA	0,12
+  64:  LOD	1,20
+  65:  LOD	1,24
+  66:  LOD	1,28
+  67:  LOD	1,12
+  68:  LOD	1,16
+  69:  POP	0,9
+  70:  ADDR	0,-1
+  71:  CAL	0,0
+  72:  LDA	1,-4
+  73:  LITI	0,0
+  74:  STO	0,1
+  75:  RET	0,0
+  76:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+A,B,B,A,A
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,8 @@
+$ ./parser -o tests/ch9/stx_removal/generated/switches/07_nested/program.asm tests/ch9/switches/cases/07_nested.c
+[종료 상태 0]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+[표준 오류]
+(없음)

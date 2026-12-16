@@ -1,0 +1,36 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+01_arithmetic	정수 산술	31,3,2\n	31,3,2\n	0	0	PASS	—
+02_signed_arithmetic	부호 있는 산술	-4,-21\n	-4,-21\n	0	0	PASS	—
+03_local_assignment	지역 변수 대입	21\n	21\n	0	0	PASS	—
+04_global_assignment	함수에서 전역 변수 대입	11\n	11\n	0	0	PASS	—
+05_relation	관계 연산자 6종	1,0,1,1,1,0\n	1,0,1,1,1,0\n	0	0	PASS	—
+06_logical	논리 부정·AND·OR	1,0,1\n	1,0,1\n	0	0	PASS	—
+07_short_circuit	논리 단락 평가	0\n	0\n	0	0	PASS	—
+08_if_else	if/else 분기	1\n	1\n	0	0	PASS	—
+09_while_loop	while 합산	15\n	15\n	0	0	PASS	—
+10_do_while	do/while 반복	3\n	3\n	0	0	PASS	—
+11_for_loop	for 곱셈	24\n	24\n	0	0	PASS	—
+12_break_continue	break 및 continue	12\n	12\n	0	0	PASS	—
+13_increment	전위·후위 증감	5,7,7,5,5\n	5,7,7,5,5\n	0	0	PASS	—
+14_function_call	매개변수와 반환값	15\n	15\n	0	0	PASS	—
+15_recursion	팩토리얼 재귀 호출	120\n	120\n	0	0	PASS	—
+16_array	일차원 배열 원소 대입·읽기	12\n	12\n	0	0	PASS	—
+17_multi_array	이차원 배열 인덱싱	17\n	17\n	0	0	PASS	—
+18_pointer	포인터를 통한 대입	9\n	9\n	0	0	PASS	—
+19_char	문자 변수와 printf %c	A\n	A\n	0	0	PASS	—
+20_float	부동소수점 덧셈과 출력	3.75\n	3.750000\n	0	0	PASS	—
+21_cast_sizeof	실수→정수 형변환 및 VM 워드 크기	3,4\n	3,4\n	0	0	PASS	—
+22_enum	열거자의 암시적 증가	3,4\n	3,4\n	0	0	PASS	—
+23_switch	switch의 case 및 break	20\n	20\n	0	0	PASS	—
+24_string	문자열 리터럴과 printf %s	hello\n	hello\n	0	0	PASS	—
+25_initializer_local	지역 스칼라·배열 초기화	10\n	10\n	0	0	PASS	—
+26_initializer_global	전역 스칼라 초기화	8\n	8\n	0	0	PASS	—
+27_struct_fields	구조체 필드 쓰기·읽기	7\n	7\n	0	0	PASS	—
+28_scanf_int	scanf 정수 입력	17\n	17\n	0	0	PASS	—
+29_scanf_float	scanf 부동소수점 입력	2.5\n	2.500000\n	0	0	PASS	—
+30_scanf_char	scanf 문자 입력	K\n	K\n	0	0	PASS	—
+31_scanf_string	scanf 문자열 입력	hello\n	hello\n	0	0	PASS	—
+32_malloc_pointer	malloc 워드 할당과 포인터 사용	19\n	19\n	0	0	PASS	—
+33_missing_semicolon	음성: 세미콜론 누락	컴파일 종료 코드 비0, syntax error	line 3: syntax error near x	1	미실행	PASS	—
+34_undeclared	음성: 미선언 변수	컴파일 종료 코드 비0, undefined identifier missing	line 2: syntax error: undefined identifier missing near missing	1	미실행	PASS	—
+35_invalid_break	음성: 반복문·switch 밖의 break	컴파일 종료 코드 비0, break statement not within	*** semantic error at line 2: break statement not within a switch statement	1	미실행	PASS	—

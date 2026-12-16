@@ -1,0 +1,65 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/switches/03_no_default/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	20
+   6:  L3	11
+   7:  L2	25
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LITI	0,7
+   6:  STO	0,1
+   7:  LDA	0,20
+   8:  LITI	0,9
+   9:  STO	0,1
+  10:  JMP	0,20
+  11:  LDA	1,12
+  12:  LDA	1,16
+  13:  LITI	0,11
+  14:  STO	0,0
+  15:  LOD	1,16
+  16:  STO	0,0
+  17:  LOD	1,16
+  18:  POP	0,1
+  19:  JMP	0,25
+  20:  LOD	0,20
+  21:  LITI	0,1
+  22:  EQLI	0,0
+  23:  JPT	0,11
+  24:  JMP	0,25
+  25:  LDA	1,12
+  26:  LDA	1,16
+  27:  LOD	1,12
+  28:  LITI	0,1
+  29:  ADDI	0,0
+  30:  STO	0,0
+  31:  LOD	1,16
+  32:  STO	0,0
+  33:  LOD	1,16
+  34:  POP	0,1
+  35:  INT	0,12
+  36:  LDA	0,12
+  37:  LOD	1,12
+  38:  POP	0,5
+  39:  ADDR	0,-1
+  40:  CAL	0,0
+  41:  LDA	1,-4
+  42:  LITI	0,0
+  43:  STO	0,1
+  44:  RET	0,0
+  45:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+8
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,45 @@
+	      INT   0, 20
+	      SUP   0, main
+	      RET   0, 0
+factorial:
+	      INT   0, 20
+	      LOD   1, 12
+	     LITI   0, 1
+	     LEQI   0, 0
+	      JPC   0, L1
+	      LDA   1, -4
+	     LITI   0, 1
+	      STO   0, 1
+	      RET   0, 0
+L1:
+	      LDA   1, -4
+	      LOD   1, 12
+	      INT   0, 16
+	      LOD   1, 12
+	     LITI   0, 1
+	     SUBI   0, 0
+	      POP   0, 4
+	     ADDR   0, factorial
+	      CAL   0, 0
+	     MULI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+main:
+	      INT   0, 16
+	      INT   0, 12
+	      LDA   0, 12
+	      INT   0, 16
+	     LITI   0, 5
+	      POP   0, 4
+	     ADDR   0, factorial
+	      CAL   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d\n"

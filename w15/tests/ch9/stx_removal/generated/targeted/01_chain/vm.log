@@ -1,0 +1,62 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/targeted/01_chain/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,32
+   4:  LDA	1,24
+   5:  LDA	1,28
+   6:  LDA	1,12
+   7:  LDA	1,28
+   8:  LDA	1,16
+   9:  LDA	1,28
+  10:  LDA	1,20
+  11:  LDA	1,28
+  12:  LITI	0,7
+  13:  STO	0,0
+  14:  LOD	1,28
+  15:  STO	0,0
+  16:  LOD	1,28
+  17:  STO	0,0
+  18:  LOD	1,28
+  19:  STO	0,0
+  20:  LOD	1,28
+  21:  STO	0,0
+  22:  LOD	1,28
+  23:  STO	0,0
+  24:  LOD	1,28
+  25:  LITI	0,1
+  26:  ADDI	0,0
+  27:  STO	0,0
+  28:  LOD	1,28
+  29:  STO	0,0
+  30:  LOD	1,28
+  31:  POP	0,1
+  32:  INT	0,12
+  33:  LDA	0,12
+  34:  LOD	1,12
+  35:  LOD	1,16
+  36:  LOD	1,20
+  37:  LOD	1,24
+  38:  POP	0,8
+  39:  ADDR	0,-1
+  40:  CAL	0,0
+  41:  LDA	1,-4
+  42:  LITI	0,0
+  43:  STO	0,1
+  44:  RET	0,0
+  45:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+7,7,7,8
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -113,12 +113,15 @@ void gen_label_number(int);
 void gen_label_name(char *);
 void gen_error();
 static void gen_switch_label(A_SWITCH[], int *, SW_KIND, int, int);
+static void gen_assignment(A_NODE *);
+static void gen_update(A_NODE *);
 
 int get_label();
 
 int label_no = 0;
 int gen_err = 0;
 static int switch_addr;
+static int store_temp_addr;
 
 extern FILE *fout;
 extern A_TYPE *int_type, *float_type, *char_type, *void_type, *string_type;
@@ -305,82 +308,10 @@ void gen_expression(A_NODE *node) {
     }
     break;
   case N_EXP_POST_INC:
-    gen_expression(node->clink);
-    gen_expression_left(node->clink);
-    t = node->type;
-    if (node->type->size == 1)
-      gen_code_i(LDXB, 0, 0);
-    else
-      gen_code_i(LDX, 0, 1);
-    if (isPointerOrArrayType(node->type)) {
-      gen_code_i(LITI, 0, node->type->element_type->size);
-      gen_code_i(ADDI, 0, 0);
-    } else if (isFloatType(node->type))
-      gen_code_i(INCF, 0, 0);
-    else
-      gen_code_i(INCI, 0, 0);
-    if (node->type->size == 1)
-      gen_code_i(STOB, 0, 0);
-    else
-      gen_code_i(STO, 0, 1);
-    break;
   case N_EXP_POST_DEC:
-    gen_expression(node->clink);
-    gen_expression_left(node->clink);
-    t = node->type;
-    if (node->type->size == 1)
-      gen_code_i(LDXB, 0, 0);
-    else
-      gen_code_i(LDX, 0, 1);
-    if (isPointerOrArrayType(node->type)) {
-      gen_code_i(LITI, 0, node->type->element_type->size);
-      gen_code_i(SUBI, 0, 0);
-    } else if (isFloatType(node->type))
-      gen_code_i(DECF, 0, 0);
-    else
-      gen_code_i(DECI, 0, 0);
-    if (node->type->size == 1)
-      gen_code_i(STOB, 0, 0);
-    else
-      gen_code_i(STO, 0, 1);
-    break;
   case N_EXP_PRE_INC:
-    gen_expression_left(node->clink);
-    t = node->type;
-    if (node->type->size == 1)
-      gen_code_i(LDXB, 0, 0);
-    else
-      gen_code_i(LDX, 0, 1);
-    if (isPointerOrArrayType(node->type)) {
-      gen_code_i(LITI, 0, node->type->element_type->size);
-      gen_code_i(ADDI, 0, 0);
-    } else if (isFloatType(node->type))
-      gen_code_i(INCF, 0, 0);
-    else
-      gen_code_i(INCI, 0, 0);
-    if (node->type->size == 1)
-      gen_code_i(STXB, 0, 0);
-    else
-      gen_code_i(STX, 0, 1);
-    break;
   case N_EXP_PRE_DEC:
-    gen_expression_left(node->clink);
-    t = node->type;
-    if (node->type->size == 1)
-      gen_code_i(LDXB, 0, 0);
-    else
-      gen_code_i(LDX, 0, 1);
-    if (isPointerOrArrayType(node->type)) {
-      gen_code_i(LITI, 0, node->type->element_type->size);
-      gen_code_i(SUBI, 0, 0);
-    } else if (isFloatType(node->type))
-      gen_code_i(DECF, 0, 0);
-    else
-      gen_code_i(DECI, 0, 0);
-    if (node->type->size == 1)
-      gen_code_i(STXB, 0, 0);
-    else
-      gen_code_i(STX, 0, 1);
+    gen_update(node);
     break;
   case N_EXP_NOT:
     gen_expression(node->clink);
@@ -532,13 +463,7 @@ void gen_expression(A_NODE *node) {
     gen_label_number(i);
     break;
   case N_EXP_ASSIGN:
-    gen_expression_left(node->llink);
-    gen_expression(node->rlink);
-    i = node->type->size;
-    if (i == 1)
-      gen_code_i(STXB, 0, 0);
-    else
-      gen_code_i(STX, 0, i % 4 ? i / 4 + 1 : i / 4);
+    gen_assignment(node);
     break;
   default:
     gen_error(100, node->line);
@@ -864,7 +789,8 @@ void gen_declaration(A_ID *id) {
   case ID_FUNC:
     if (id->type->expr) {
       gen_label_name(id->name);
-      gen_code_i(INT, 0, id->type->local_var_size);
+      store_temp_addr = id->type->local_var_size;
+      gen_code_i(INT, 0, store_temp_addr + 4);
       gen_statement(id->type->expr, 0, 0, 0, 0);
       gen_code_i(RET, 0, 0);
     }
@@ -969,6 +895,64 @@ void gen_code_l(OPCODE op, int l, int a) {
 void gen_label_number(int i) { fprintf(fout, "L%d:\n", i); }
 
 void gen_label_name(char *s) { fprintf(fout, "%s:\n", s); }
+
+/* Stack input: [target address, temporary address, value]. */
+static void gen_store_result(BOOLEAN is_byte) {
+  gen_code_i(STO, 0, 0);
+  gen_code_i(LOD, 1, store_temp_addr);
+  gen_code_i(is_byte ? STOB : STO, 0, 0);
+  gen_code_i(LOD, 1, store_temp_addr);
+}
+
+static void gen_assignment(A_NODE *node) {
+  A_TYPE *t = node->type;
+  if ((t->kind != T_ENUM && t->kind != T_POINTER) ||
+      (t->size != 1 && t->size != 4)) {
+    gen_error(24, node->line, "aggregate assignment");
+    return;
+  }
+
+  gen_expression_left(node->llink);
+  /* Only the address is live while the right operand uses the same word. */
+  gen_code_i(LDA, 1, store_temp_addr);
+  gen_expression(node->rlink);
+  gen_store_result(t->size == 1);
+}
+
+static void gen_update(A_NODE *node) {
+  A_TYPE *t = node->type;
+  BOOLEAN is_byte = t->size == 1;
+  BOOLEAN post = node->name == N_EXP_POST_INC || node->name == N_EXP_POST_DEC;
+  BOOLEAN inc = node->name == N_EXP_PRE_INC || node->name == N_EXP_POST_INC;
+
+  gen_code_i(LDA, 1, store_temp_addr);
+  gen_expression_left(node->clink);
+  gen_code_i(STO, 0, 0);
+
+  /* The target address stays on the stack when the word is reused for a value. */
+  gen_code_i(LOD, 1, store_temp_addr);
+  gen_code_i(LDA, 1, store_temp_addr);
+  gen_code_i(LOD, 1, store_temp_addr);
+  gen_code_i(is_byte ? LDIB : LDI, 0, 0);
+  if (post) {
+    gen_code_i(STO, 0, 0);
+    gen_code_i(LOD, 1, store_temp_addr);
+  }
+
+  if (isPointerOrArrayType(t)) {
+    gen_code_i(LITI, 0, t->element_type->size);
+    gen_code_i(inc ? ADDI : SUBI, 0, 0);
+  } else if (isFloatType(t))
+    gen_code_i(inc ? INCF : DECF, 0, 0);
+  else
+    gen_code_i(inc ? INCI : DECI, 0, 0);
+
+  if (post) {
+    gen_code_i(is_byte ? STOB : STO, 0, 0);
+    gen_code_i(LOD, 1, store_temp_addr);
+  } else
+    gen_store_result(is_byte);
+}
 
 static BOOLEAN initializer_constant(A_NODE *node, double *value);
 

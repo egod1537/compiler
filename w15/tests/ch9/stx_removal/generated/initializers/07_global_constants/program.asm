@@ -1,0 +1,30 @@
+	      INT   0, 68
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 12
+.global_byte 16 90
+.global_word 20 4
+.global_word 24 3
+.global_word 28 4
+.global_word 32 14
+main:
+	      INT   0, 16
+	      INT   0, 12
+	      LDA   0, 44
+	      LOD   0, 12
+	      LOD   0, 16
+	      LOD   0, 20
+	      LOD   0, 24
+	      LOD   0, 28
+	      LOD   0, 32
+	      POP   0, 10
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    36  3.750000
+.literal    40  3.750000
+.literal    44  "%d,%c,%d,%d,%d,%d\n"

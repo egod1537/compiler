@@ -1,0 +1,33 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/suite/21_cast_sizeof/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LOD	0,24
+   7:  CVTI	0,0
+   8:  LITI	0,4
+   9:  POP	0,6
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+3,4
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

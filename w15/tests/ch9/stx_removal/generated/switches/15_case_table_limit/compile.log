@@ -1,0 +1,9 @@
+$ ./parser -o tests/ch9/stx_removal/generated/switches/15_case_table_limit/program.asm tests/ch9/switches/cases/15_case_table_limit.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 103: too many switch labels
+[표준 오류]
+(없음)

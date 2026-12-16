@@ -1,0 +1,108 @@
+$ ./interpreter/a.out tests/ch9/stx_removal/generated/switches/06_selector_once/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	61
+   6:  L3	25
+   7:  L2	74
+   8:  L4	34
+   9:  L5	43
+  10:  L6	52
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,12
+   5:  LITI	0,2
+   6:  STO	0,1
+   7:  LDA	1,16
+   8:  LITI	0,0
+   9:  STO	0,1
+  10:  LDA	0,24
+  11:  LDA	1,20
+  12:  LDA	1,12
+  13:  STO	0,0
+  14:  LOD	1,20
+  15:  LDA	1,20
+  16:  LOD	1,20
+  17:  LDI	0,0
+  18:  STO	0,0
+  19:  LOD	1,20
+  20:  INCI	0,0
+  21:  STO	0,0
+  22:  LOD	1,20
+  23:  STO	0,1
+  24:  JMP	0,61
+  25:  LDA	1,16
+  26:  LDA	1,20
+  27:  LITI	0,5
+  28:  STO	0,0
+  29:  LOD	1,20
+  30:  STO	0,0
+  31:  LOD	1,20
+  32:  POP	0,1
+  33:  JMP	0,74
+  34:  LDA	1,16
+  35:  LDA	1,20
+  36:  LITI	0,10
+  37:  STO	0,0
+  38:  LOD	1,20
+  39:  STO	0,0
+  40:  LOD	1,20
+  41:  POP	0,1
+  42:  JMP	0,74
+  43:  LDA	1,16
+  44:  LDA	1,20
+  45:  LITI	0,20
+  46:  STO	0,0
+  47:  LOD	1,20
+  48:  STO	0,0
+  49:  LOD	1,20
+  50:  POP	0,1
+  51:  JMP	0,74
+  52:  LDA	1,16
+  53:  LDA	1,20
+  54:  LITI	0,90
+  55:  STO	0,0
+  56:  LOD	1,20
+  57:  STO	0,0
+  58:  LOD	1,20
+  59:  POP	0,1
+  60:  JMP	0,74
+  61:  LOD	0,24
+  62:  LITI	0,0
+  63:  EQLI	0,0
+  64:  JPT	0,25
+  65:  LOD	0,24
+  66:  LITI	0,1
+  67:  EQLI	0,0
+  68:  JPT	0,34
+  69:  LOD	0,24
+  70:  LITI	0,2
+  71:  EQLI	0,0
+  72:  JPT	0,43
+  73:  JMP	0,52
+  74:  INT	0,12
+  75:  LDA	0,12
+  76:  LOD	1,16
+  77:  LOD	1,12
+  78:  POP	0,6
+  79:  ADDR	0,-1
+  80:  CAL	0,0
+  81:  LDA	1,-4
+  82:  LITI	0,0
+  83:  STO	0,1
+  84:  RET	0,0
+  85:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+20,3
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

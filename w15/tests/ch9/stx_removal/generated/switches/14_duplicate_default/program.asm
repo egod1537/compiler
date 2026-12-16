@@ -1,0 +1,21 @@
+	      INT   0, 16
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 16
+	      LDA   0, 12
+	     LITI   0, 2
+	      STO   0, 1
+	      JMP   0, L1
+L3:
+	      JMP   0, L2
+	      JMP   0, L2
+	      JMP   0, L2
+L1:
+	      JMP   0, L3
+L2:
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
