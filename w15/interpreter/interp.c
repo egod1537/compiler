@@ -92,24 +92,28 @@ void interp() {
       break;
     case LDI:
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       stack[t] = stack[stack[t] / 4];
       break;
     case LDIB:
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       stack[t] = *(stack_c + stack[t]);
       break;
     case LDX:
       t++;
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       stack[t] = stack[stack[t - 1] / 4];
       break;
     case LDXB:
       t++;
       check_operand_zero(i.l);
-      check_operand_zero(i.a);
+      if (i.a != 1)
+        check_operand_zero(i.a);
       stack[t] = *(stack_c + stack[t - 1]);
       break;
     case LDA:
