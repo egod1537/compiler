@@ -1,0 +1,405 @@
+cc -std=c11 -Wall -Wextra -pedantic -O0 -g -D_POSIX_C_SOURCE=200809L -I.  -c -o semantic.o semantic.c
+In file included from semantic.c:1:
+./support.h:12:26: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   12 | A_ID *makeDummyIdentifier();
+      |                          ^
+      |                           void
+./support.h:18:27: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   18 | void checkForwardReference();
+      |                           ^
+      |                            void
+./support.h:43:18: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   43 | void syntax_error();
+      |                  ^
+      |                   void
+./support.h:44:16: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   44 | void initialize();
+      |                ^
+      |                 void
+semantic.c:55:20: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+   55 | void semantic_error();
+      |                    ^
+      |                     void
+semantic.c:78:30: warning: incompatible pointer types passing 'struct s_node *' to parameter of type 'A_ID *' (aka 'struct s_id *') [-Wincompatible-pointer-types]
+   78 |     i = sem_declaration_list(node->clink, 12);
+      |                              ^~~~~~~~~~~
+semantic.c:17:32: note: passing argument to parameter here
+   17 | int sem_declaration_list(A_ID *, int);
+      |                                ^
+semantic.c:82:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   82 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:75:7: warning: variable 'i' set but not used [-Wunused-but-set-variable]
+   75 |   int i;
+      |       ^
+semantic.c:89:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   89 |     semantic_error(93, ll);
+      |                   ^
+semantic.c:87:9: warning: unused variable 'ff' [-Wunused-variable]
+   87 |   float ff;
+      |         ^~
+semantic.c:110:8: warning: incompatible pointer types assigning to 'A_ID *' (aka 'struct s_id *') from 'struct s_node *' [-Wincompatible-pointer-types]
+  110 |     id = node->clink;
+      |        ^ ~~~~~~~~~~~
+semantic.c:125:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  125 |       semantic_error(38, node->line, id->name);
+      |                     ^
+semantic.c:143:17: warning: incompatible pointer types assigning to 'char *' from 'struct s_node *' [-Wincompatible-pointer-types]
+  143 |     lit.value.s = node->clink;
+      |                 ^ ~~~~~~~~~~~
+semantic.c:156:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  156 |       semantic_error(32, node->line);
+      |                     ^
+semantic.c:158:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  158 |       semantic_error(29, node->line);
+      |                     ^
+semantic.c:164:38: warning: incompatible pointer types passing 'struct s_node *' to parameter of type 'char *' [-Wincompatible-pointer-types]
+  164 |     id = getStructFieldIdentifier(t, node->rlink);
+      |                                      ^~~~~~~~~~~
+semantic.c:21:48: note: passing argument to parameter here
+   21 | A_ID *getStructFieldIdentifier(A_TYPE *, char *);
+      |                                                ^
+semantic.c:170:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  170 |       semantic_error(37, node->line);
+      |                     ^
+semantic.c:171:17: warning: incompatible pointer types assigning to 'struct s_node *' from 'A_ID *' (aka 'struct s_id *') [-Wincompatible-pointer-types]
+  171 |     node->rlink = id;
+      |                 ^ ~~
+semantic.c:175:39: warning: incompatible pointer types passing 'struct s_node *' to parameter of type 'char *' [-Wincompatible-pointer-types]
+  175 |     id = getPointerFieldIdentifier(t, node->rlink);
+      |                                       ^~~~~~~~~~~
+semantic.c:22:49: note: passing argument to parameter here
+   22 | A_ID *getPointerFieldIdentifier(A_TYPE *, char *);
+      |                                                 ^
+semantic.c:181:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  181 |       semantic_error(37, node->line);
+      |                     ^
+semantic.c:182:17: warning: incompatible pointer types assigning to 'struct s_node *' from 'A_ID *' (aka 'struct s_id *') [-Wincompatible-pointer-types]
+  182 |     node->rlink = id;
+      |                 ^ ~~
+semantic.c:192:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  192 |       semantic_error(21, node->line);
+      |                     ^
+semantic.c:198:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  198 |       semantic_error(27, node->line);
+      |                     ^
+semantic.c:200:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  200 |       semantic_error(60, node->line);
+      |                     ^
+semantic.c:203:12: warning: incompatible pointer types assigning to 'A_TYPE *' (aka 'struct s_type *') from 'struct s_node *' [-Wincompatible-pointer-types]
+  203 |     result = node->llink;
+      |            ^ ~~~~~~~~~~~
+semantic.c:207:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  207 |       semantic_error(58, node->line);
+      |                     ^
+semantic.c:210:7: warning: incompatible pointer types assigning to 'A_TYPE *' (aka 'struct s_type *') from 'struct s_node *' [-Wincompatible-pointer-types]
+  210 |     t = node->clink;
+      |       ^ ~~~~~~~~~~~
+semantic.c:212:24: warning: '&&' within '||' [-Wlogical-op-parentheses]
+  212 |     if (isArrayType(t) && t->size == 0 || isFunctionType(t) || isVoidType(t))
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~ ~~
+semantic.c:212:24: note: place parentheses around the '&&' expression to silence this warning
+  212 |     if (isArrayType(t) && t->size == 0 || isFunctionType(t) || isVoidType(t))
+      |                        ^
+      |         (                             )
+semantic.c:213:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  213 |       semantic_error(39, node->line);
+      |                     ^
+semantic.c:222:25: warning: '&&' within '||' [-Wlogical-op-parentheses]
+  222 |         (isArrayType(t) && t->size == 0 || isFunctionType(t)))
+      |          ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~ ~~
+semantic.c:222:25: note: place parentheses around the '&&' expression to silence this warning
+  222 |         (isArrayType(t) && t->size == 0 || isFunctionType(t)))
+      |                         ^
+      |          (                             )
+semantic.c:223:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  223 |       semantic_error(39, node->line);
+      |                     ^
+semantic.c:235:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  235 |       semantic_error(13, node->line);
+      |                     ^
+semantic.c:243:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  243 |       semantic_error(27, node->line);
+      |                     ^
+semantic.c:251:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  251 |       semantic_error(60, node->line);
+      |                     ^
+semantic.c:261:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  261 |       semantic_error(31, node->line);
+      |                     ^
+semantic.c:267:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  267 |       semantic_error(27, node->line);
+      |                     ^
+semantic.c:269:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  269 |       semantic_error(60, node->line);
+      |                     ^
+semantic.c:278:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  278 |       semantic_error(28, node->line);
+      |                     ^
+semantic.c:288:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  288 |       semantic_error(29, node->line);
+      |                     ^
+semantic.c:301:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  301 |       semantic_error(24, node->line);
+      |                     ^
+semantic.c:313:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  313 |       semantic_error(24, node->line);
+      |                     ^
+semantic.c:324:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  324 |       semantic_error(40, node->line);
+      |                     ^
+semantic.c:336:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  336 |       semantic_error(40, node->line);
+      |                     ^
+semantic.c:345:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  345 |       semantic_error(27, node->line);
+      |                     ^
+semantic.c:350:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  350 |       semantic_error(27, node->line);
+      |                     ^
+semantic.c:360:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  360 |       semantic_error(60, node->line);
+      |                     ^
+semantic.c:366:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  366 |       semantic_error(58, node->line);
+      |                     ^
+semantic.c:369:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  369 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:383:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  383 |       semantic_error(34, node->line);
+      |                     ^
+semantic.c:391:25: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  391 |           semantic_error(59, node->line);
+      |                         ^
+semantic.c:402:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  402 |       semantic_error(35, node->line);
+      |                     ^
+semantic.c:405:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  405 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:377:11: warning: variable 't' set but not used [-Wunused-but-set-variable]
+  377 |   A_TYPE *t;
+      |           ^
+semantic.c:378:9: warning: unused variable 'a' [-Wunused-variable]
+  378 |   A_ID *a;
+      |         ^
+semantic.c:427:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  427 |       semantic_error(71, node->line);
+      |                     ^
+semantic.c:432:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  432 |       semantic_error(51, node->line);
+      |                     ^
+semantic.c:437:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  437 |       semantic_error(72, node->line);
+      |                     ^
+semantic.c:442:41: warning: incompatible pointer types passing 'struct s_node *' to parameter of type 'A_ID *' (aka 'struct s_id *') [-Wincompatible-pointer-types]
+  442 |       local_size = sem_declaration_list(node->llink, addr);
+      |                                         ^~~~~~~~~~~
+semantic.c:17:32: note: passing argument to parameter here
+   17 | int sem_declaration_list(A_ID *, int);
+      |                                ^
+semantic.c:456:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  456 |       semantic_error(50, node->line);
+      |                     ^
+semantic.c:464:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  464 |       semantic_error(50, node->line);
+      |                     ^
+semantic.c:473:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  473 |       semantic_error(50, node->line);
+      |                     ^
+semantic.c:481:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  481 |       semantic_error(50, node->line);
+      |                     ^
+semantic.c:490:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  490 |       semantic_error(50, node->line);
+      |                     ^
+semantic.c:498:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  498 |       semantic_error(74, node->line);
+      |                     ^
+semantic.c:502:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  502 |       semantic_error(73, node->line);
+      |                     ^
+semantic.c:510:23: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  510 |         semantic_error(57, node->line);
+      |                       ^
+semantic.c:514:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  514 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:531:23: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  531 |         semantic_error(49, node->line);
+      |                       ^
+semantic.c:537:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  537 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:555:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  555 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:554:3: warning: variable 'size' is used uninitialized whenever switch default is taken [-Wsometimes-uninitialized]
+  554 |   default:
+      |   ^~~~~~~
+semantic.c:558:17: note: uninitialized use occurs here
+  558 |   node->value = size;
+      |                 ^~~~
+semantic.c:543:11: note: initialize the variable 'size' to silence this warning
+  543 |   int size, i;
+      |           ^
+      |            = 0
+semantic.c:571:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  571 |     semantic_error(80, t->line);
+      |                   ^
+semantic.c:580:25: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  580 |           semantic_error(81, id->line);
+      |                         ^
+semantic.c:592:23: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  592 |         semantic_error(82, t->line);
+      |                       ^
+semantic.c:599:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  599 |       semantic_error(83, t->line);
+      |                     ^
+semantic.c:623:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  623 |       semantic_error(85, t->line);
+      |                     ^
+semantic.c:637:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  637 |     semantic_error(90, t->line);
+      |                   ^
+semantic.c:659:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  659 |       semantic_error(86, id->line);
+      |                     ^
+semantic.c:679:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  679 |       semantic_error(84, id->line);
+      |                     ^
+semantic.c:712:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  712 |     semantic_error(89, id->line, id->name);
+      |                   ^
+semantic.c:654:13: warning: unused variable 'lit' [-Wunused-variable]
+  654 |   A_LITERAL lit;
+      |             ^~~
+semantic.c:728:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  728 |       semantic_error(58, node->line);
+      |                     ^
+semantic.c:733:23: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  733 |         semantic_error(87, node->line);
+      |                       ^
+semantic.c:812:33: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  812 |     node = makeNode(N_EXP_CAST, int_type, NIL, node);
+      |                                 ^~~~~~~~
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:822:33: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  822 |     node = makeNode(N_EXP_CAST, t1, NIL, node);
+      |                                 ^~
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:832:33: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  832 |     node = makeNode(N_EXP_CAST, t, NIL, node);
+      |                                 ^
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:837:33: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  837 |     node = makeNode(N_EXP_CAST, t, NIL, node);
+      |                                 ^
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:853:40: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  853 |     node->rlink = makeNode(N_EXP_CAST, t1, NIL, node->rlink);
+      |                                        ^~
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:858:40: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  858 |     node->llink = makeNode(N_EXP_CAST, t2, NIL, node->llink);
+      |                                        ^~
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:872:33: warning: incompatible pointer types passing 'A_TYPE *' (aka 'struct s_type *') to parameter of type 'A_NODE *' (aka 'struct s_node *') [-Wincompatible-pointer-types]
+  872 |     node = makeNode(N_EXP_CAST, t1, NIL, node);
+      |                                 ^~
+semantic.c:56:37: note: passing argument to parameter here
+   56 | A_NODE *makeNode(NODE_NAME, A_NODE *, A_NODE *, A_NODE *);
+      |                                     ^
+semantic.c:976:31: warning: '&&' within '||' [-Wlogical-op-parentheses]
+  976 |   if (result.type == int_type && int_type ||
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~ ~~
+semantic.c:976:31: note: place parentheses around the '&&' expression to silence this warning
+  976 |   if (result.type == int_type && int_type ||
+      |                               ^
+      |       (                                  )
+semantic.c:977:32: warning: '&&' within '||' [-Wlogical-op-parentheses]
+  976 |   if (result.type == int_type && int_type ||
+      |                                           ~~
+  977 |       result.type == char_type && t == char_type ||
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+semantic.c:977:32: note: place parentheses around the '&&' expression to silence this warning
+  977 |       result.type == char_type && t == char_type ||
+      |                                ^
+      |       (                                         )
+semantic.c:978:33: warning: '&&' within '||' [-Wlogical-op-parentheses]
+  977 |       result.type == char_type && t == char_type ||
+      |                                                  ~~
+  978 |       result.type == float_type && t == float_type)
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+semantic.c:978:33: note: place parentheses around the '&&' expression to silence this warning
+  978 |       result.type == float_type && t == float_type)
+      |                                 ^                 
+      |       (                                           )
+semantic.c:993:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  993 |     semantic_error(41, ll);
+      |                   ^
+semantic.c:1003:8: warning: incompatible pointer types assigning to 'A_ID *' (aka 'struct s_id *') from 'struct s_node *' [-Wincompatible-pointer-types]
+ 1003 |     id = node->clink;
+      |        ^ ~~~~~~~~~~~
+semantic.c:1005:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1005 |       semantic_error(19, node->line, id->name);
+      |                     ^
+semantic.c:1035:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1035 |     semantic_error(18, node->line);
+      |                   ^
+semantic.c:1044:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1044 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1053:33: warning: incompatible pointer types passing 'struct s_node *' to parameter of type 'A_TYPE *' (aka 'struct s_type *') [-Wincompatible-pointer-types]
+ 1053 |     result.value.i = sem_A_TYPE(node->clink);
+      |                                 ^~~~~~~~~~~
+semantic.c:561:24: note: passing argument to parameter 't' here
+  561 | int sem_A_TYPE(A_TYPE *t) {
+      |                        ^
+semantic.c:1076:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1076 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1094:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1094 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1113:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1113 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1117:23: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1117 |         semantic_error(18, node->line);
+      |                       ^
+semantic.c:1131:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1131 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1149:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1149 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1167:21: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1167 |       semantic_error(18, node->line);
+      |                     ^
+semantic.c:1179:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1179 |     semantic_error(18, node->line);
+      |                   ^
+semantic.c:1182:19: warning: passing arguments to 'semantic_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+ 1182 |     semantic_error(90, node->line);
+      |                   ^
+semantic.c:55:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   55 | void semantic_error();
+      |      ^
+semantic.c:1187:6: note: conflicting prototype is here
+ 1187 | void semantic_error(int i, int ll, char *s) {
+      |      ^
+109 warnings generated.
