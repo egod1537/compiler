@@ -1,0 +1,9 @@
+$ ./parser -o tests/ch9/type_recursion/generated/initializers/12_string_array_initializer/program.asm tests/ch9/initializers/cases/12_string_array_initializer.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented aggregate initializer for code generation
+[표준 오류]
+(없음)

@@ -1,0 +1,77 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/switch_removal/05_do_while_control/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L3	10
+   6:  L4	25
+   7:  L2	40
+   8:  L5	30
+   9:  L1	44
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  STO	0,1
+   7:  LDA	1,16
+   8:  LITI	0,0
+   9:  STO	0,1
+  10:  LDA	1,12
+  11:  LDA	1,20
+  12:  LOD	1,12
+  13:  LITI	0,1
+  14:  ADDI	0,0
+  15:  STO	0,0
+  16:  LOD	1,20
+  17:  STO	0,0
+  18:  LOD	1,20
+  19:  POP	0,1
+  20:  LOD	1,12
+  21:  LITI	0,1
+  22:  EQLI	0,0
+  23:  JPC	0,25
+  24:  JMP	0,40
+  25:  LOD	1,12
+  26:  LITI	0,4
+  27:  EQLI	0,0
+  28:  JPC	0,30
+  29:  JMP	0,44
+  30:  LDA	1,16
+  31:  LDA	1,20
+  32:  LOD	1,16
+  33:  LOD	1,12
+  34:  ADDI	0,0
+  35:  STO	0,0
+  36:  LOD	1,20
+  37:  STO	0,0
+  38:  LOD	1,20
+  39:  POP	0,1
+  40:  LOD	1,12
+  41:  LITI	0,5
+  42:  LSSI	0,0
+  43:  JPT	0,10
+  44:  INT	0,12
+  45:  LDA	0,12
+  46:  LOD	1,16
+  47:  LOD	1,12
+  48:  POP	0,6
+  49:  ADDR	0,-1
+  50:  CAL	0,0
+  51:  LDA	1,-4
+  52:  LITI	0,0
+  53:  STO	0,1
+  54:  RET	0,0
+  55:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+5,4
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

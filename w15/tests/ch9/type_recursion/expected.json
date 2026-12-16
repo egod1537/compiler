@@ -1,0 +1,62 @@
+[
+  {
+    "case": "01_self_pointer",
+    "feature": "재귀 포인터 구조체의 크기와 필드 접근",
+    "stdout": "8,4,4,7\n"
+  },
+  {
+    "case": "02_mutual_pointers",
+    "feature": "서로를 가리키는 구조체의 크기와 필드 접근",
+    "stdout": "8,12,9,3\n"
+  },
+  {
+    "case": "03_pointer_array_cycle",
+    "feature": "포인터가 끊는 순환과 값 배열의 크기",
+    "stdout": "8,20,16,23\n"
+  },
+  {
+    "case": "04_pointer_only_definition",
+    "feature": "포인터 선언에만 들어 있는 구조체 정의의 sizeof",
+    "stdout": "4,12\n"
+  },
+  {
+    "case": "05_layout_cache",
+    "feature": "일반 구조체·공용체·포인터·enum, 초기화 목록에서 배열 길이 추론",
+    "stdout": "16,4,4,4,12,24,3,9\n"
+  },
+  {
+    "case": "06_recursive_function",
+    "feature": "자기참조 포인터를 받는 재귀 함수",
+    "stdout": "8,12\n"
+  },
+  {
+    "case": "07_direct_value_cycle",
+    "feature": "음성: 값 필드가 직접 자신의 구조체를 포함",
+    "diagnostic": "recursive type requires a complete object size"
+  },
+  {
+    "case": "08_array_value_cycle",
+    "feature": "음성: 값 배열을 통해 자신의 구조체를 포함",
+    "diagnostic": "recursive type requires a complete object size"
+  },
+  {
+    "case": "09_mutual_value_arrays",
+    "feature": "음성: 두 구조체가 서로를 값 배열로 포함",
+    "diagnostic": "recursive type requires a complete object size"
+  },
+  {
+    "case": "10_invalid_pointer_target",
+    "feature": "음성: 포인터 선언을 통해서만 보이는 잘못된 값 순환 타입",
+    "diagnostic": "recursive type requires a complete object size"
+  },
+  {
+    "case": "11_sizeof_cycle",
+    "feature": "음성: 동일 구조체의 미완성 크기를 배열 길이 계산에 사용",
+    "diagnostic": "recursive type requires a complete object size"
+  },
+  {
+    "case": "12_sizeof_dependencies",
+    "feature": "미분석 대상의 sizeof와 자기참조 포인터의 고정 크기",
+    "stdout": "16,4,20,4\n"
+  }
+]

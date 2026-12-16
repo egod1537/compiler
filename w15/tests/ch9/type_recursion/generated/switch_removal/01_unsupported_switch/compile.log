@@ -1,0 +1,8 @@
+$ ./parser -o tests/ch9/type_recursion/generated/switch_removal/01_unsupported_switch/program.asm tests/ch9/switch_removal/cases/01_unsupported_switch.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 7: switch statement is not supported
+[표준 오류]
+(없음)

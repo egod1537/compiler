@@ -1,0 +1,8 @@
+$ ./parser -o tests/ch9/type_recursion/before/11_sizeof_cycle/program.asm tests/ch9/type_recursion/cases/11_sizeof_cycle.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: illegal array size of type
+[표준 오류]
+(없음)

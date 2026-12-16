@@ -218,6 +218,8 @@ A_TYPE *sem_expression(A_NODE *node) {
     break;
   case N_EXP_SIZE_EXP:
     t = sem_expression(node->clink);
+    if (isStructOrUnionType(t) || isArrayType(t))
+      sem_A_TYPE(t);
     if ((node->clink->name != N_EXP_IDENT ||
          ((A_ID *)node->clink->clink)->kind != ID_PARM) &&
         (isArrayType(t) && t->size == 0 || isFunctionType(t)))
@@ -591,14 +593,31 @@ int sem_statement_list(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN brk,
   node->value = size;
   return (size);
 }
+typedef struct pending_type {
+  A_TYPE *type;
+  struct pending_type *next;
+} PENDING_TYPE;
+
+static PENDING_TYPE *pending_types;
+static int layout_depth;
+
 int sem_A_TYPE(A_TYPE *t) {
   A_ID *id;
   A_TYPE *tt;
   A_LITERAL lit;
   int result = 0, i;
-  if (t->check)
+  PENDING_TYPE *previous = pending_types, *pending;
+  BOOLEAN needs_layout = t->kind == T_ENUM || t->kind == T_ARRAY ||
+                         t->kind == T_STRUCT || t->kind == T_UNION;
+  if (t->check == TYPE_CHECKED)
     return (t->size);
-  t->check = 1;
+  if (t->check == TYPE_CHECKING) {
+    semantic_error(94, t->line);
+    return (0);
+  }
+  t->check = TYPE_CHECKING;
+  if (needs_layout)
+    layout_depth++;
   switch (t->kind) {
   case T_NULL:
     semantic_error(80, t->line);
@@ -661,8 +680,21 @@ int sem_A_TYPE(A_TYPE *t) {
     t->local_var_size = i;
     break;
   case T_POINTER:
-    i = sem_A_TYPE(t->element_type);
     result = 4;
+    tt = t->element_type;
+    if (!tt)
+      semantic_error(80, t->line);
+    else if (tt->check == TYPE_UNCHECKED) {
+      /* The pointer's size is independent of its target's layout. */
+      pending = malloc(sizeof *pending);
+      if (!pending)
+        semantic_error(95, t->line);
+      else {
+        pending->type = tt;
+        pending->next = pending_types;
+        pending_types = pending;
+      }
+    }
     break;
   case T_VOID:
     break;
@@ -671,6 +703,18 @@ int sem_A_TYPE(A_TYPE *t) {
     break;
   }
   t->size = result;
+  t->check = TYPE_CHECKED;
+  if (needs_layout)
+    layout_depth--;
+  /* Finish pointees after layout calls return, including pointer-only types. */
+  while (layout_depth == 0 && pending_types != previous) {
+    pending = pending_types;
+    pending_types = pending->next;
+    tt = pending->type;
+    free(pending);
+    if (tt->check == TYPE_UNCHECKED)
+      sem_A_TYPE(tt);
+  }
   return (result);
 }
 int sem_declaration_list(A_ID *id, int addr) {
@@ -687,8 +731,8 @@ int sem_declaration(A_ID *id, int addr) {
   A_LITERAL lit;
   switch (id->kind) {
   case ID_VAR:
-    if (isArrayType(id->type) && !id->type->check && id->type->expr == NIL &&
-        id->init && id->init->name == N_INIT_LIST) {
+    if (isArrayType(id->type) && id->type->check == TYPE_UNCHECKED &&
+        id->type->expr == NIL && id->init && id->init->name == N_INIT_LIST) {
       A_NODE *node = id->init;
       int n = 0;
 
@@ -1140,7 +1184,10 @@ A_LITERAL getTypeAndValueOfExpression(A_NODE *node) {
   case N_EXP_SIZE_EXP:
     t = sem_expression(node->clink);
     result.type = int_type;
-    result.value.i = t->size;
+    if (isStructOrUnionType(t) || isArrayType(t))
+      result.value.i = sem_A_TYPE(t);
+    else
+      result.value.i = t->size;
     break;
   case N_EXP_SIZE_TYPE:
     result.type = int_type;
@@ -1410,6 +1457,12 @@ void semantic_error(int i, int ll, char *s) {
     break;
   case 93:
     printf("too many literals in source program \n");
+    break;
+  case 94:
+    printf("recursive type requires a complete object size\n");
+    break;
+  case 95:
+    printf("unable to defer pointer target type\n");
     break;
   default:
     printf("unknown \n");

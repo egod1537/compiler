@@ -1,0 +1,47 @@
+	      INT   0, 48
+	      SUP   0, main
+	      RET   0, 0
+.global_byte 12 71
+.global_word 16 11
+main:
+	      INT   0, 28
+	      LDA   1, 12
+	     LITI   0, 76
+	     STOB   0, 0
+	      LDA   1, 16
+	     LITI   0, 22
+	      STO   0, 1
+	      LDA   1, 20
+	     LITI   0, 0
+	      STO   0, 1
+	      INT   0, 12
+	      LDA   0, 24
+	      LDA   0, 12
+	     LDIB   0, 0
+	      LDA   0, 12
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 12
+	     LITI   0, 8
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LDIB   0, 0
+	      LDA   1, 12
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 8
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      POP   0, 10
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    24  "%c,%d,%d,%c,%d,%d\n"

@@ -89,7 +89,7 @@ A_TYPE *makeType(T_KIND k) {
   t->expr = NIL;
   t->prt = FALSE;
   t->local_var_size = 0;
-  t->check = FALSE;
+  t->check = TYPE_UNCHECKED;
   t->line = line_no;
   return (t);
 }
@@ -456,15 +456,15 @@ void initialize() {
                                          makeIdentifier("void"));
   string_type = setTypeElementType(makeType(T_POINTER), char_type);
   int_type->size = 4;
-  int_type->check = TRUE;
+  int_type->check = TYPE_CHECKED;
   float_type->size = 4;
-  float_type->check = TRUE;
+  float_type->check = TYPE_CHECKED;
   char_type->size = 1;
-  char_type->check = TRUE;
+  char_type->check = TYPE_CHECKED;
   void_type->size = 0;
-  void_type->check = TRUE;
+  void_type->check = TYPE_CHECKED;
   string_type->size = 4;
-  string_type->check = TRUE;
+  string_type->check = TYPE_CHECKED;
 
   setDeclaratorTypeAndKind(
       makeIdentifier("printf"),

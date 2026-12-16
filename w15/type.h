@@ -81,6 +81,7 @@ typedef enum {
   T_VOID
 } T_KIND;
 
+typedef enum { TYPE_UNCHECKED, TYPE_CHECKING, TYPE_CHECKED } TYPE_CHECK;
 typedef enum { Q_NULL, Q_CONST, Q_VOLATILE } Q_KIND;
 
 typedef enum {
@@ -122,7 +123,7 @@ typedef struct s_type {
   struct s_id *field;
   struct s_node *expr;
   int line;
-  BOOLEAN check;
+  TYPE_CHECK check;
   BOOLEAN prt;
 } A_TYPE;
 

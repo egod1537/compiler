@@ -1,0 +1,13 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+01_local_scalars	지역 int 중괄호와 char 저장	7,Q\n	7,Q\n	0	0	PASS	—
+02_local_float	지역 float 표현식과 워드 저장	3.75\n	3.750000\n	0	0	PASS	—
+03_local_partial_array	재사용 스택의 지역 배열 부분 초기화	28,4\n	28,4\n	0	0	PASS	—
+04_local_function_expression	매개변수와 함수 호출을 사용하는 초기화	17\n	17\n	0	0	PASS	—
+05_multidimensional	중첩 목록, 평탄 목록 및 부분 초기화	3,0,0,5,0,0\n	3,0,0,5,0,0\n	0	0	PASS	—
+06_struct_initializer	지역·전역 구조체의 필드 오프셋과 부분 초기화	G,11,0,L,22,0\n	G,11,0,L,22,0\n	0	0	PASS	—
+07_global_constants	전역 int·char·enum, 음수·상수식·sizeof·캐스트	12,Z,4,3,4,14\n	12,Z,4,3,4,14\n	0	0	PASS	—
+08_global_float	양수·음수·작은 전역 float의 로더 표현	3.750000,-2.250000,1\n	3.750000,-2.250000,1\n	0	0	PASS	—
+09_global_arrays	전역 int·char·float 배열 초기화	-1,6,0,A,B,0,1.500000,-1.750000,0.000000\n	-1,6,0,A,B,0,1.500000,-1.750000,0.000000\n	0	0	PASS	—
+10_global_pointers	전역 주소·배열 오프셋·문자열 리터럴·널 포인터	4,9,hello,1\n	4,9,hello,1\n	0	0	PASS	—
+11_nonconstant_global	음성: 전역 런타임 값 사용	컴파일 종료 코드 비0, not implemented global initializer constant	*** error at line 2: not implemented global initializer constant for code generation	1	미실행	PASS	—
+12_string_array_initializer	미지원 진단: 문자열을 이용한 배열 초기화	컴파일 종료 코드 비0, not implemented aggregate initializer	*** error at line 2: not implemented aggregate initializer for code generation	1	미실행	PASS	—

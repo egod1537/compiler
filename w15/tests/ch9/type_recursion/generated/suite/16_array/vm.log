@@ -1,0 +1,86 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/suite/16_array/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,28
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  LITI	0,4
+   7:  MULI	0,0
+   8:  OFFSET	0,0
+   9:  LDA	1,24
+  10:  LITI	0,2
+  11:  STO	0,0
+  12:  LOD	1,24
+  13:  STO	0,0
+  14:  LOD	1,24
+  15:  POP	0,1
+  16:  LDA	1,12
+  17:  LITI	0,1
+  18:  LITI	0,4
+  19:  MULI	0,0
+  20:  OFFSET	0,0
+  21:  LDA	1,24
+  22:  LITI	0,4
+  23:  STO	0,0
+  24:  LOD	1,24
+  25:  STO	0,0
+  26:  LOD	1,24
+  27:  POP	0,1
+  28:  LDA	1,12
+  29:  LITI	0,2
+  30:  LITI	0,4
+  31:  MULI	0,0
+  32:  OFFSET	0,0
+  33:  LDA	1,24
+  34:  LITI	0,6
+  35:  STO	0,0
+  36:  LOD	1,24
+  37:  STO	0,0
+  38:  LOD	1,24
+  39:  POP	0,1
+  40:  INT	0,12
+  41:  LDA	0,12
+  42:  LDA	1,12
+  43:  LITI	0,0
+  44:  LITI	0,4
+  45:  MULI	0,0
+  46:  OFFSET	0,0
+  47:  LDI	0,1
+  48:  LDA	1,12
+  49:  LITI	0,1
+  50:  LITI	0,4
+  51:  MULI	0,0
+  52:  OFFSET	0,0
+  53:  LDI	0,1
+  54:  ADDI	0,0
+  55:  LDA	1,12
+  56:  LITI	0,2
+  57:  LITI	0,4
+  58:  MULI	0,0
+  59:  OFFSET	0,0
+  60:  LDI	0,1
+  61:  ADDI	0,0
+  62:  POP	0,5
+  63:  ADDR	0,-1
+  64:  CAL	0,0
+  65:  LDA	1,-4
+  66:  LITI	0,0
+  67:  STO	0,1
+  68:  RET	0,0
+  69:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+12
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

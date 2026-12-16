@@ -1,0 +1,8 @@
+$ ./parser -o tests/ch9/type_recursion/before/07_direct_value_cycle/program.asm tests/ch9/type_recursion/cases/07_direct_value_cycle.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 3: illegal type in struct or union field
+[표준 오류]
+(없음)

@@ -1,0 +1,109 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/stx_removal/07_recursive_rhs/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	70
+   5:  compute	3
+   6:  L1	34
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,70
+   2:  RET	0,0
+   3:  INT	0,32
+   4:  LDA	1,16
+   5:  LITI	0,11
+   6:  STO	0,1
+   7:  LDA	1,20
+   8:  LITI	0,0
+   9:  STO	0,1
+  10:  LOD	1,12
+  11:  LITI	0,0
+  12:  EQLI	0,0
+  13:  JPC	0,34
+  14:  LDA	1,-4
+  15:  LDA	1,16
+  16:  LITI	0,1
+  17:  LITI	0,4
+  18:  MULI	0,0
+  19:  OFFSET	0,0
+  20:  LDA	1,28
+  21:  LDA	1,24
+  22:  LDA	1,28
+  23:  LITI	0,1
+  24:  STO	0,0
+  25:  LOD	1,28
+  26:  STO	0,0
+  27:  LOD	1,28
+  28:  STO	0,0
+  29:  LOD	1,28
+  30:  STO	0,0
+  31:  LOD	1,28
+  32:  STO	0,1
+  33:  RET	0,0
+  34:  LDA	1,-4
+  35:  LDA	1,16
+  36:  LITI	0,1
+  37:  LITI	0,4
+  38:  MULI	0,0
+  39:  OFFSET	0,0
+  40:  LDA	1,28
+  41:  LDA	1,24
+  42:  LDA	1,28
+  43:  INT	0,16
+  44:  LOD	1,12
+  45:  LITI	0,1
+  46:  SUBI	0,0
+  47:  POP	0,4
+  48:  ADDR	0,3
+  49:  CAL	0,0
+  50:  LOD	1,12
+  51:  ADDI	0,0
+  52:  STO	0,0
+  53:  LOD	1,28
+  54:  STO	0,0
+  55:  LOD	1,28
+  56:  STO	0,0
+  57:  LOD	1,28
+  58:  STO	0,0
+  59:  LOD	1,28
+  60:  LDA	1,16
+  61:  LITI	0,0
+  62:  LITI	0,4
+  63:  MULI	0,0
+  64:  OFFSET	0,0
+  65:  LDI	0,1
+  66:  ADDI	0,0
+  67:  STO	0,1
+  68:  RET	0,0
+  69:  RET	0,0
+  70:  INT	0,16
+  71:  INT	0,12
+  72:  LDA	0,12
+  73:  INT	0,16
+  74:  LITI	0,4
+  75:  POP	0,4
+  76:  ADDR	0,3
+  77:  CAL	0,0
+  78:  INT	0,16
+  79:  LITI	0,2
+  80:  POP	0,4
+  81:  ADDR	0,3
+  82:  CAL	0,0
+  83:  POP	0,6
+  84:  ADDR	0,-1
+  85:  CAL	0,0
+  86:  LDA	1,-4
+  87:  LITI	0,0
+  88:  STO	0,1
+  89:  RET	0,0
+  90:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+55,26
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

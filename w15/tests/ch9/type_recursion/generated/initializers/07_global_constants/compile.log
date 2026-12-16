@@ -1,0 +1,9 @@
+$ ./parser -o tests/ch9/type_recursion/generated/initializers/07_global_constants/program.asm tests/ch9/initializers/cases/07_global_constants.c
+[종료 상태 0]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+--- warning at line 4:incompatible types in assignment expression
+start code generation
+[표준 오류]
+(없음)

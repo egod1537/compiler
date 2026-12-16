@@ -1,0 +1,21 @@
+[이번 단계에서 생성한 수정 전후 ASM의 STX 검사]
+$ python3 tests/ch9/stx_removal/check_asm.py tests/ch9/type_recursion/before tests/ch9/type_recursion/generated
+tests/ch9/type_recursion/before: 9 ASM files
+tests/ch9/type_recursion/generated: 66 ASM files
+ASM files: 75, STX 0,1: 0, all STX: 0
+[종료 코드 0]
+
+[타입 진단 및 기존 회귀 전후 비교]
+07_direct_value_cycle — 명시 진단, 종료 코드 1, ASM 없음.
+08_array_value_cycle — 명시 진단, 종료 코드 1, ASM 없음.
+09_mutual_value_arrays — 명시 진단, 종료 코드 1, ASM 없음.
+10_invalid_pointer_target — 명시 진단, 종료 코드 1, ASM 없음.
+11_sizeof_cycle — 명시 진단, 종료 코드 1, ASM 없음.
+수정 전 6/12, 수정 후 12/12, 타임아웃 0건.
+suite — 결과표 34개와 생성 ASM이 이전 실행과 동일.
+initializers — 결과표 12개와 생성 ASM이 이전 실행과 동일.
+stx_removal — 결과표 12개와 생성 ASM이 이전 실행과 동일.
+switch_removal — 결과표 6개와 생성 ASM이 이전 실행과 동일.
+스모크 ASM도 이전 실행과 동일. 종료·피연산자 회귀 19/19.
+수정 전 ASM 9개, 수정 후 ASM 66개.
+[전후 비교 종료 코드 0]

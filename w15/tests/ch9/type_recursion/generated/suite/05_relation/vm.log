@@ -1,0 +1,48 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/suite/05_relation/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,36
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,3
+   7:  LITI	0,4
+   8:  LSSI	0,0
+   9:  LITI	0,3
+  10:  LITI	0,4
+  11:  GTRI	0,0
+  12:  LITI	0,3
+  13:  LITI	0,3
+  14:  EQLI	0,0
+  15:  LITI	0,3
+  16:  LITI	0,4
+  17:  NEQI	0,0
+  18:  LITI	0,3
+  19:  LITI	0,3
+  20:  LEQI	0,0
+  21:  LITI	0,4
+  22:  LITI	0,5
+  23:  GEQI	0,0
+  24:  POP	0,10
+  25:  ADDR	0,-1
+  26:  CAL	0,0
+  27:  LDA	1,-4
+  28:  LITI	0,0
+  29:  STO	0,1
+  30:  RET	0,0
+  31:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+1,0,1,1,1,0
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

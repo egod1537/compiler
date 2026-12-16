@@ -1,0 +1,36 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/initializers/07_global_constants/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,68
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,44
+   6:  LOD	0,12
+   7:  LOD	0,16
+   8:  LOD	0,20
+   9:  LOD	0,24
+  10:  LOD	0,28
+  11:  LOD	0,32
+  12:  POP	0,10
+  13:  ADDR	0,-1
+  14:  CAL	0,0
+  15:  LDA	1,-4
+  16:  LITI	0,0
+  17:  STO	0,1
+  18:  RET	0,0
+  19:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+12,Z,4,3,4,14
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

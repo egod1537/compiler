@@ -1,0 +1,71 @@
+$ ./interpreter/a.out tests/ch9/type_recursion/generated/suite/07_short_circuit/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	26
+   6:  L2	41
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LDA	1,16
+   6:  LITI	0,0
+   7:  STO	0,0
+   8:  LOD	1,16
+   9:  STO	0,0
+  10:  LOD	1,16
+  11:  POP	0,1
+  12:  LITI	0,0
+  13:  JPCR	0,26
+  14:  LDA	1,16
+  15:  LDA	1,12
+  16:  STO	0,0
+  17:  LOD	1,16
+  18:  LDA	1,16
+  19:  LOD	1,16
+  20:  LDI	0,0
+  21:  INCI	0,0
+  22:  STO	0,0
+  23:  LOD	1,16
+  24:  STO	0,0
+  25:  LOD	1,16
+  26:  POP	0,1
+  27:  LITI	0,1
+  28:  JPTR	0,41
+  29:  LDA	1,16
+  30:  LDA	1,12
+  31:  STO	0,0
+  32:  LOD	1,16
+  33:  LDA	1,16
+  34:  LOD	1,16
+  35:  LDI	0,0
+  36:  INCI	0,0
+  37:  STO	0,0
+  38:  LOD	1,16
+  39:  STO	0,0
+  40:  LOD	1,16
+  41:  POP	0,1
+  42:  INT	0,12
+  43:  LDA	0,12
+  44:  LOD	1,12
+  45:  POP	0,5
+  46:  ADDR	0,-1
+  47:  CAL	0,0
+  48:  LDA	1,-4
+  49:  LITI	0,0
+  50:  STO	0,1
+  51:  RET	0,0
+  52:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+0
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)
