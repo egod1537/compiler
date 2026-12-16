@@ -1,0 +1,8 @@
+$ ./parser -o tests/final/ch9/switch_removal/02_unsupported_case/program.asm tests/ch9/switch_removal/cases/02_unsupported_case.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 4: case label is not supported (case label not within a switch statement)
+[표준 오류]
+(없음)

@@ -1,0 +1,30 @@
+$ ./interpreter/a.out tests/ch9/operands/ldi-a0.asm
+[종료 상태 0]
+[기대 실행 구간]
+start execution
+result=42
+end execution
+[기대 종료 상태]
+0
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,0
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+[실행 구간]
+result=42
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

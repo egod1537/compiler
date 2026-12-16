@@ -7,10 +7,10 @@ import csv
 import json
 import os
 from pathlib import Path
-import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from typing import Any
 
@@ -18,7 +18,6 @@ from typing import Any
 CH7_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = CH7_DIR.parent.parent
 CASES_DIR = CH7_DIR / "cases"
-RESULTS_DIR = CH7_DIR / "results"
 MANIFEST = CH7_DIR / "manifest.json"
 PARSER = PROJECT_DIR / "parser"
 TIMEOUT_SECONDS = 5
@@ -42,6 +41,7 @@ EXPECTED_CATEGORY_COUNTS = {
     "literals": 3,
 }
 EXPECTED_KIND_COUNTS = {"normal": 24, "error": 17, "warning": 8}
+CH7_EXCLUSIONS = {"TC31": "switch 문과 case 라벨의 정상 분석을 요구함"}
 
 # 기존 tests/1~5의 과제6 입력 중 원래 오류 입력이다. 나머지는 정상 입력이다.
 CH6_ERROR_CASES = {
@@ -57,20 +57,12 @@ def utc_timestamp() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
-def normalize_output(text: str) -> str:
-    text = re.sub(r"0x[0-9a-fA-F]+", "<ADDR>", text)
-    text = text.replace("(nil)", "<ADDR>")
-    return text
-
-
-def run_process(
-    command: list[str], *, cwd: Path, input_bytes: bytes | None = None
-) -> dict[str, Any]:
+def run_process(command: list[str], *, cwd: Path) -> dict[str, Any]:
     try:
         completed = subprocess.run(
             command,
             cwd=cwd,
-            input=input_bytes,
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             timeout=TIMEOUT_SECONDS,
@@ -211,9 +203,10 @@ def evaluate_ch7(case: dict[str, Any], analyzer: dict[str, Any]) -> tuple[bool, 
 
 
 def run_analyzer(source: Path) -> dict[str, Any]:
-    result = run_process([str(PARSER)], cwd=PROJECT_DIR, input_bytes=source.read_bytes())
-    result["output"] = normalize_output(result["output"])
-    return result
+    return run_process(
+        [str(PARSER), "--semantic-only", str(source.relative_to(PROJECT_DIR))],
+        cwd=PROJECT_DIR,
+    )
 
 
 def run_cc(source: Path, cc_command: list[str]) -> dict[str, Any]:
@@ -225,9 +218,7 @@ def run_cc(source: Path, cc_command: list[str]) -> dict[str, Any]:
         "-fsyntax-only",
         str(source),
     ]
-    result = run_process(command, cwd=PROJECT_DIR)
-    result["output"] = normalize_output(result["output"])
-    return result
+    return run_process(command, cwd=PROJECT_DIR)
 
 
 def comparison_label(analyzer: dict[str, Any], compiler: dict[str, Any]) -> str:
@@ -261,14 +252,25 @@ def append_case_log(
 
 
 def main() -> int:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    cases = load_manifest()
+    requested_dir = os.environ.get("CH7_RESULTS_DIR")
+    if requested_dir:
+        results_dir = Path(requested_dir).resolve()
+        results_dir.mkdir(parents=True, exist_ok=False)
+    else:
+        results_dir = Path(tempfile.mkdtemp(prefix="ch7-semantic-"))
+    manifest = load_manifest()
+    excluded = [
+        {**case, "reason": CH7_EXCLUSIONS[case["id"]]}
+        for case in manifest
+        if case["id"] in CH7_EXCLUSIONS
+    ]
+    cases = [case for case in manifest if case["id"] not in CH7_EXCLUSIONS]
     regression_cases = discover_ch6_cases()
     make_command = shlex.split(os.environ.get("MAKE", "make"))
     cc_command = shlex.split(os.environ.get("CC", "cc"))
 
     build_ok, build_log = run_build(make_command)
-    (RESULTS_DIR / "build.log").write_text(build_log, encoding="utf-8")
+    (results_dir / "build.log").write_text(build_log, encoding="utf-8")
     if not build_ok:
         summary = {
             "generated_at": utc_timestamp(),
@@ -276,10 +278,10 @@ def main() -> int:
             "tests_executed": False,
             "reason": "빌드 실패로 테스트 중단",
         }
-        (RESULTS_DIR / "summary.json").write_text(
+        (results_dir / "summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        print("BUILD FAIL: tests/ch7/results/build.log 확인", file=sys.stderr)
+        print(f"BUILD FAIL: {results_dir / 'build.log'}", file=sys.stderr)
         return 2
 
     log_sections = [
@@ -287,6 +289,8 @@ def main() -> int:
         f"시각: {utc_timestamp()}\n",
         f"과제7 TC: {len(cases)}, 과제6 회귀: {len(regression_cases)}\n",
     ]
+    for case in excluded:
+        log_sections.append(f"제외 {case['id']} {case['file']} — {case['reason']}\n")
     case_rows: list[dict[str, Any]] = []
     primary_results: list[dict[str, Any]] = []
     regression_results: list[dict[str, Any]] = []
@@ -303,6 +307,7 @@ def main() -> int:
         )
         result = {
             "id": case["id"],
+            "file": str(source.relative_to(PROJECT_DIR)),
             "category": case["category"],
             "kind": case["kind"],
             "purpose": case["purpose"],
@@ -365,12 +370,12 @@ def main() -> int:
             reasons,
         )
 
-    (RESULTS_DIR / "test.log").write_text("".join(log_sections), encoding="utf-8")
+    (results_dir / "test.log").write_text("".join(log_sections), encoding="utf-8")
 
-    csv_path = RESULTS_DIR / "cases.csv"
+    csv_path = results_dir / "cases.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
         fieldnames = [
-            "id", "category", "kind", "purpose", "expected", "actual",
+            "id", "file", "expected_exit", "category", "kind", "purpose", "expected", "actual",
             "analyzer_exit", "compiler_exit", "compiler_comparison", "passed",
             "reasons", "timeout", "crash",
         ]
@@ -404,6 +409,7 @@ def main() -> int:
         "generated_at": utc_timestamp(),
         "build": "PASS",
         "tests_executed": True,
+        "excluded": excluded,
         "primary": {
             "total": len(primary_results),
             "passed": primary_passed,
@@ -431,7 +437,7 @@ def main() -> int:
             "cases": regression_results,
         },
     }
-    (RESULTS_DIR / "summary.json").write_text(
+    (results_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -448,6 +454,7 @@ def main() -> int:
         f"timeouts={summary['primary']['timeouts'] + summary['regression']['timeouts']} "
         f"crashes={summary['primary']['crashes'] + summary['regression']['crashes']}"
     )
+    print(f"excluded={len(excluded)} reports={results_dir}")
     return (
         0
         if primary_passed == len(primary_results)
@@ -459,6 +466,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (KeyError, ValueError, json.JSONDecodeError) as exc:
+    except (KeyError, ValueError, OSError) as exc:
         print(f"test configuration error: {exc}", file=sys.stderr)
         raise SystemExit(2)

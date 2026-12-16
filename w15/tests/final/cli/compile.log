@@ -1,0 +1,106 @@
+$ ./parser --semantic-only tests/ch9/type_recursion/cases/01_self_pointer.c
+[종료 상태 0]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,28)
+|  (ID="") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="value") TYPE:0x1007fe050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="next") TYPE:0x1007ffc20 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  (DONE:0x1007ffb70)
+|  (ID="main") TYPE:0x1007ffd80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,20)
+|  |  |  |  |  |  (ID="first") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x1007ffb70)
+|  |  |  |  |  |  (ID="second") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x1007ffb70)
+|  |  |  |  |  |  (ID="p") TYPE:0x1007ffeb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=28 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (DONE:0x1007ffb70)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1007feb10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffb70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="first") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x1007fe050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffb70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="first") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  (ID="value") TYPE:0x1007fe050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  INT=4
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1007ffc20,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x1007ffc20,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffb70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="first") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  (ID="next") TYPE:0x1007ffc20 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1007feb50,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffb70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="second") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x1007fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffb70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="second") TYPE:0x1007ffb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="value") TYPE:0x1007fe050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=7
+|  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1007fe6b0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1007feb90,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007fe7d0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="printf") TYPE:0x1007fe7d0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,20)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_STRING_LITERAL (0x1007fe740,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  LITERAL: "%d,%d,%d,%d\n"
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,16)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_SIZE_TYPE (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=8
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,12)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_SIZE_EXP (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=4
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,8)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ARROW (0x1007fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffeb0,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x1007ffeb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=28 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="value") TYPE:0x1007fe050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ARROW (0x1007fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ARROW (0x1007ffc20,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ffeb0,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x1007ffeb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=28 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="next") TYPE:0x1007ffc20 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="value") TYPE:0x1007fe050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+[표준 오류]
+(없음)

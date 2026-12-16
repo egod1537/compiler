@@ -1,0 +1,4354 @@
+과제7 시멘틱 분석기 전체 테스트 로그
+시각: 2026-12-16T23:30:10+09:00
+과제7 TC: 48, 과제6 회귀: 47
+제외 TC31 TC31_nested_switch_context.c — switch 문과 case 라벨의 정상 분석을 요구함
+
+==============================================================================
+TC01 [normal/변수 선언 및 초기화] 지역 정수 초기화와 주소 배치
+source: tests/ch7/cases/TC01_scalar_init.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC01_scalar_init.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x102affb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="a") TYPE:0x102afe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102afe050,0)
+|  |  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x102afe050,1)
+|  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x102afe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC01_scalar_init.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC01_scalar_init.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC02 [normal/변수 선언 및 초기화] 다중 선언자 초기화와 순차 주소 배치
+source: tests/ch7/cases/TC02_multi_init.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC02_multi_init.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x100b6bb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x100b6a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100b6a050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  (ID="b") TYPE:0x100b6a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x100b6a050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100b6a050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100b6a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100b6a050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x100b6a050,1)
+|  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x100b6a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC02_multi_init.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC02_multi_init.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC03 [normal/변수 선언 및 초기화] 전역·지역 초기화와 식별자 연결
+source: tests/ch7/cases/TC03_global_local_init.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC03_global_local_init.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="g") TYPE:0x1029ee050 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (int)
+|  |  INIT
+|  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  N_EXP_INT_CONST (0x1029ee050,0)
+|  |  |  |  |  INT=7
+|  (ID="main") TYPE:0x1029efc50 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="x") TYPE:0x1029ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029ee050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="g") TYPE:0x1029ee050 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029ee050,1)
+|  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x1029ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC03_global_local_init.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC03_global_local_init.c:3:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    3 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC04 [error/변수 선언 및 초기화] 초기화식의 미선언 식별자 검출
+source: tests/ch7/cases/TC04_undeclared_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC04_undeclared_initializer.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 2: syntax error: undefined identifier unknown near unknown
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC04_undeclared_initializer.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC04_undeclared_initializer.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC04_undeclared_initializer.c:2:11: error: use of undeclared identifier 'unknown'
+    2 |   int x = unknown;
+      |           ^
+1 warning and 1 error generated.
+
+==============================================================================
+TC05 [error/변수 선언 및 초기화] 스칼라의 과다 중괄호 초기값 검출
+source: tests/ch7/cases/TC05_excess_scalar_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC05_excess_scalar_initializer.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: excess elements in scalar initializer
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC05_excess_scalar_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC05_excess_scalar_initializer.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC05_excess_scalar_initializer.c:2:15: warning: excess elements in scalar initializer [-Wexcess-initializers]
+    2 |   int x = {1, 2};
+      |               ^
+2 warnings generated.
+
+==============================================================================
+TC06 [warning/변수 선언 및 초기화] float에서 int로의 초기화 변환
+source: tests/ch7/cases/TC06_float_to_int_init_warning.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC06_float_to_int_init_warning.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:incompatible types in assignment expression
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="main") TYPE:0x103377b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="x") TYPE:0x103376050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x103376050,0)
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x1033760e0,0)
+|  |  |  |  |  |  |  |  |  |  |  LITERAL: 1.500000
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x103376050,1)
+|  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x103376050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC06_float_to_int_init_warning.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC06_float_to_int_init_warning.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC06_float_to_int_init_warning.c:2:11: warning: implicit conversion from 'double' to 'int' changes value from 1.5 to 1 [-Wliteral-conversion]
+    2 |   int x = 1.5;
+      |       ~   ^~~
+2 warnings generated.
+
+==============================================================================
+TC07 [normal/배열 및 포인터] 고정 크기 배열과 원소 초기화
+source: tests/ch7/cases/TC07_array_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC07_array_initializer.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1027bbb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x1027bbc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1027ba050,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1027bbc60,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1027bbc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1027ba050,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1027bbc60,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1027bbc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1027ba050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1027bbc60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1027bbc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1027ba050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC07_array_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC07_array_initializer.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC08 [normal/배열 및 포인터] 빈 배열 크기의 초기화 원소 수 추론
+source: tests/ch7/cases/TC08_inferred_array_size.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC08_inferred_array_size.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1056c3b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x1056c3c30 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1056c2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=4
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1056c2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=5
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1056c2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=6
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1056c2050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1056c3c30,0)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1056c3c30 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1056c2050,0)
+|  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC08_inferred_array_size.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC08_inferred_array_size.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC09 [normal/배열 및 포인터] 포인터 주소 연산과 역참조
+source: tests/ch7/cases/TC09_pointer_dereference.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC09_pointer_dereference.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x100863b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="x") TYPE:0x100862050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100862050,0)
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  (ID="p") TYPE:0x100863cb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x100863cb0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100863cb0,1)
+|  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x100863cb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x100862b10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100862050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x100862050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STAR (0x100862050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100863cb0,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x100863cb0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC09_pointer_dereference.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC09_pointer_dereference.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC10 [error/배열 및 포인터] 0인 배열 크기 검출
+source: tests/ch7/cases/TC10_zero_array_size.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC10_zero_array_size.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: illegal array size of type
+*** semantic error at line 2: illegal array size or empty array 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC10_zero_array_size.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC10_zero_array_size.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC10_zero_array_size.c:2:9: warning: zero size arrays are an extension [-Wzero-length-array]
+    2 |   int a[0];
+      |         ^
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC10_zero_array_size.c:2:7: warning: unused variable 'a' [-Wunused-variable]
+    2 |   int a[0];
+      |       ^
+3 warnings generated.
+
+==============================================================================
+TC11 [error/배열 및 포인터] 배열 크기보다 많은 초기값 검출
+source: tests/ch7/cases/TC11_excess_array_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC11_excess_array_initializer.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: excess elements in array initializer
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC11_excess_array_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC11_excess_array_initializer.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC11_excess_array_initializer.c:2:21: warning: excess elements in array initializer [-Wexcess-initializers]
+    2 |   int a[2] = {1, 2, 3};
+      |                     ^
+2 warnings generated.
+
+==============================================================================
+TC12 [error/배열 및 포인터] 실수에서 포인터로의 잘못된 대입 검출
+source: tests/ch7/cases/TC12_incompatible_pointer_assignment.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC12_incompatible_pointer_assignment.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 4: not permitted type casting inexpression
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC12_incompatible_pointer_assignment.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC12_incompatible_pointer_assignment.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC12_incompatible_pointer_assignment.c:4:5: error: assigning to 'int *' from incompatible type 'float'
+    4 |   p = f;
+      |     ^ ~
+1 warning and 1 error generated.
+
+==============================================================================
+TC13 [normal/구조체·공용체·enum] 구조체 필드 타입과 주소 계산
+source: tests/ch7/cases/TC13_struct_fields.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC13_struct_fields.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="left") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="right") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  (ID="main") TYPE:0x104fd3d40 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="p") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x104fd3b70)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104fd2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x104fd2050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104fd3b70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  (ID="left") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104fd2050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104fd2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x104fd2050,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104fd3b70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  (ID="right") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104fd2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104fd2050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x104fd2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104fd3b70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="left") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x104fd2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104fd3b70,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x104fd3b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="right") TYPE:0x104fd2050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC13_struct_fields.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC13_struct_fields.c:6:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    6 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC14 [normal/구조체·공용체·enum] 공용체 필드 타입과 공용 주소 계산
+source: tests/ch7/cases/TC14_union_fields.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC14_union_fields.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="") TYPE:0x103617b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  UNION
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="i") TYPE:0x103616050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="f") TYPE:0x1036160e0 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (float)
+|  (ID="main") TYPE:0x103617d40 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="n") TYPE:0x103617b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x103617b70)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x103616050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x103616050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x103617b70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="n") TYPE:0x103617b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x103616050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x103616050,0)
+|  |  |  |  |  |  |  |  |  |  INT=4
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STRUCT (0x103616050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x103617b70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="n") TYPE:0x103617b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x103616050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC14_union_fields.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC14_union_fields.c:6:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    6 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC15 [normal/구조체·공용체·enum] enum 시프트 상수식과 자동 증가
+source: tests/ch7/cases/TC15_enum_shift_constant.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC15_enum_shift_constant.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="") TYPE:0x1047fbb70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  ENUM
+|  |  |  |  ENUMERATORS
+|  |  |  |  |  (ID="A") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=4
+|  |  |  |  |  (ID="B") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=5
+|  (ID="main") TYPE:0x1047fbdd0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x1047fa050,0)
+|  |  |  |  |  |  |  |  |  (ID="B") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC15_enum_shift_constant.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC15_enum_shift_constant.c:6:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    6 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC16 [error/구조체·공용체·enum] 존재하지 않는 구조체 필드 검출
+source: tests/ch7/cases/TC16_missing_struct_field.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC16_missing_struct_field.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 7: illegal struct field identifier in struct reference expr
+*** semantic error at line 7: not permitted type casting in expression
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC16_missing_struct_field.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC16_missing_struct_field.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC16_missing_struct_field.c:7:12: error: no member named 'missing' in 'struct Item'
+    7 |   return x.missing;
+      |          ~ ^
+1 warning and 1 error generated.
+
+==============================================================================
+TC17 [error/구조체·공용체·enum] enum의 비정수 초기값 검출
+source: tests/ch7/cases/TC17_float_enum_value.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC17_float_enum_value.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: integer type expression required in enumerator
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC17_float_enum_value.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC17_float_enum_value.c:2:9: error: integer constant expression must have integer type, not 'double'
+    2 |   BAD = 1.5
+      |         ^~~
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC17_float_enum_value.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning and 1 error generated.
+
+==============================================================================
+TC18 [normal/수식 및 형변환] 산술 우선순위와 이항 타입 결정
+source: tests/ch7/cases/TC18_arithmetic_precedence.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC18_arithmetic_precedence.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x101107b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x101106050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101106050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_EXP_MUL (0x101106050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101106050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101106050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC18_arithmetic_precedence.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC18_arithmetic_precedence.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC19 [normal/수식 및 형변환] 정수 좌·우 시프트 분석
+source: tests/ch7/cases/TC19_integer_shifts.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC19_integer_shifts.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1012ffb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=16
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1012fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC19_integer_shifts.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC19_integer_shifts.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC20 [normal/수식 및 형변환] 콤마 표현식 타입 전파
+source: tests/ch7/cases/TC20_comma_expression.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC20_comma_expression.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x101213b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="x") TYPE:0x101212050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x101212050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101212050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x101212050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x101212050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x101212050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101212050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101212050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101212050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101212050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x101212050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC20_comma_expression.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC20_comma_expression.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC20_comma_expression.c:3:8: warning: left operand of comma operator has no effect [-Wunused-value]
+    3 |   x = (1, 2, 3);
+      |        ^
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC20_comma_expression.c:3:11: warning: left operand of comma operator has no effect [-Wunused-value]
+    3 |   x = (1, 2, 3);
+      |           ^
+3 warnings generated.
+
+==============================================================================
+TC21 [normal/수식 및 형변환] 명시적 float-int 형변환
+source: tests/ch7/cases/TC21_explicit_cast.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC21_explicit_cast.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="main") TYPE:0x102cc7b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="f") TYPE:0x102cc60e0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (float)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x102cc60e0,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: 3.500000
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_CAST (0x102cc6050,0)
+|  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102cc60e0,1)
+|  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x102cc60e0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC21_explicit_cast.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC21_explicit_cast.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC22 [error/수식 및 형변환] 실수 시프트 피연산자 검출
+source: tests/ch7/cases/TC22_float_shift_error.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC22_float_shift_error.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: integral type expression required in expression
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC22_float_shift_error.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC22_float_shift_error.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC22_float_shift_error.c:2:14: error: invalid operands to binary expression ('double' and 'int')
+    2 |   return 1.0 << 2;
+      |          ~~~ ^  ~
+1 warning and 1 error generated.
+
+==============================================================================
+TC23 [error/수식 및 형변환] 실수 나머지 연산 피연산자 검출
+source: tests/ch7/cases/TC23_float_mod_error.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC23_float_mod_error.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: integral type expression required in expression
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC23_float_mod_error.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC23_float_mod_error.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC23_float_mod_error.c:2:14: error: invalid operands to binary expression ('double' and 'int')
+    2 |   return 5.0 % 2;
+      |          ~~~ ^ ~
+1 warning and 1 error generated.
+
+==============================================================================
+TC24 [warning/수식 및 형변환] 정수·실수 이항 산술 변환
+source: tests/ch7/cases/TC24_mixed_arithmetic_warning.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC24_mixed_arithmetic_warning.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:incompatible types in binary expression
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="add") TYPE:0x101343b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (float)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1013420e0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x1013420e0,0)
+|  |  |  |  |  |  |  |  |  |  (float)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101342050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x1013420e0,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: 2.500000
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x101343d90 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101342050,0)
+|  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC24_mixed_arithmetic_warning.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC24_mixed_arithmetic_warning.c:1:10: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | float add() {
+      |          ^
+      |           void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC24_mixed_arithmetic_warning.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+2 warnings generated.
+
+==============================================================================
+TC25 [normal/함수] 고정 매개변수 호출과 인자 크기
+source: tests/ch7/cases/TC25_fixed_parameter_call.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC25_fixed_parameter_call.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="add") TYPE:0x101067c60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="a") TYPE:0x101066050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="b") TYPE:0x101066050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x101066050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101066050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x101066050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101066050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x101066050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x101067e60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x101066050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x101066b10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101067c60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="add") TYPE:0x101067c60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,8)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101066050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101066050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC25_fixed_parameter_call.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC25_fixed_parameter_call.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC26 [normal/함수] 배열 인자의 포인터 decay
+source: tests/ch7/cases/TC26_array_parameter_decay.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC26_array_parameter_decay.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="first") TYPE:0x10193bc30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="a") TYPE:0x10193bbf0 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ARRAY (0x10193a050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10193bbf0,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10193bbf0 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10193a050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x10193be30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="values") TYPE:0x10193bf10 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10193a050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=7
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10193a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=8
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x10193a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x10193ab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10193bc30,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="first") TYPE:0x10193bc30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x10193ab80,0)
+|  |  |  |  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10193bf10,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="values") TYPE:0x10193bf10 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC26_array_parameter_decay.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC26_array_parameter_decay.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC27 [normal/함수] 포인터 함수 반환식과 호출
+source: tests/ch7/cases/TC27_pointer_return.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC27_pointer_return.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="identity") TYPE:0x1013d3c70 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="p") TYPE:0x1013d3be0 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  POINTER
+|  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x1013d3be0,1)
+|  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x1013d3be0 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x1013d3e10 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="x") TYPE:0x1013d2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1013d2050,0)
+|  |  |  |  |  |  |  |  |  |  INT=9
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_STAR (0x1013d2050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1013d3b30,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1013d2b10,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1013d3c70,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="identity") TYPE:0x1013d3c70 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1013d2b80,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1013d2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x1013d2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC27_pointer_return.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC27_pointer_return.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC28 [error/함수] 과다 함수 인자 검출
+source: tests/ch7/cases/TC28_too_many_arguments.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC28_too_many_arguments.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 6: too many arguments in function call
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC28_too_many_arguments.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC28_too_many_arguments.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC28_too_many_arguments.c:6:17: error: too many arguments to function call, expected single argument 'x', have 2 arguments
+    6 |   return one(1, 2);
+      |          ~~~    ^
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC28_too_many_arguments.c:1:5: note: 'one' declared here
+    1 | int one(int x) {
+      |     ^   ~~~~~
+1 warning and 1 error generated.
+
+==============================================================================
+TC29 [error/함수] 부족한 함수 인자 검출
+source: tests/ch7/cases/TC29_too_few_arguments.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC29_too_few_arguments.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 6: too few arguments in function call
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC29_too_few_arguments.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC29_too_few_arguments.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC29_too_few_arguments.c:6:15: error: too few arguments to function call, expected 2, have 1
+    6 |   return add(1);
+      |          ~~~  ^
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC29_too_few_arguments.c:1:5: note: 'add' declared here
+    1 | int add(int a, int b) {
+      |     ^   ~~~~~~~~~~~~
+1 warning and 1 error generated.
+
+==============================================================================
+TC30 [warning/함수] 함수 인자의 대입 호환 변환
+source: tests/ch7/cases/TC30_argument_conversion_warning.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC30_argument_conversion_warning.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 6:incompatible types in argument or return expr
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="take") TYPE:0x1052dbbf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="x") TYPE:0x1052da050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x1052da050,1)
+|  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x1052da050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x1052dbd90 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1052da050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1052dab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1052dbbf0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="take") TYPE:0x1052dbbf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x1052da050,0)
+|  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x1052da0e0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  LITERAL: 2.500000
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC30_argument_conversion_warning.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC30_argument_conversion_warning.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC30_argument_conversion_warning.c:6:15: warning: implicit conversion from 'double' to 'int' changes value from 2.5 to 2 [-Wliteral-conversion]
+    6 |   return take(2.5);
+      |          ~~~~ ^~~
+2 warnings generated.
+
+==============================================================================
+TC32 [normal/명령문] 반복문 내부 break·continue 문맥
+source: tests/ch7/cases/TC32_loop_break_continue.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC32_loop_break_continue.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1029b3b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_FOR (0x0,0)
+|  |  |  |  |  |  |  |  N_FOR_EXP (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1029b2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029b2050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1029b2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  N_EXP_LSS (0x1029b2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029b2050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1029b2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  N_EXP_POST_INC (0x1029b2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029b2050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_IF_ELSE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029b2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_CONTINUE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_BREAK (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1029b2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="i") TYPE:0x1029b2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC32_loop_break_continue.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC32_loop_break_continue.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+TC33 [normal/명령문] void 함수의 값 없는 return
+source: tests/ch7/cases/TC33_void_return.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC33_void_return.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="done") TYPE:0x105557b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (void)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x105557cf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1055566b0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x105556b10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x105557b80,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="done") TYPE:0x105557b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x105556050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC33_void_return.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC33_void_return.c:1:10: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | void done() {
+      |          ^
+      |           void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC33_void_return.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+2 warnings generated.
+
+==============================================================================
+TC34 [error/명령문] switch 밖 case 레이블 검출
+source: tests/ch7/cases/TC34_case_outside_switch.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC34_case_outside_switch.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 3: case label is not supported (case label not within a switch statement)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c:2:3: error: 'case' statement not in switch statement
+    2 |   case 1:
+      |   ^
+1 warning and 1 error generated.
+
+==============================================================================
+TC35 [error/명령문] 반복문 밖 continue 검출
+source: tests/ch7/cases/TC35_continue_outside_loop.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC35_continue_outside_loop.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: continue statement not within a loop 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC35_continue_outside_loop.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC35_continue_outside_loop.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC35_continue_outside_loop.c:2:3: error: 'continue' statement not in loop statement
+    2 |   continue;
+      |   ^
+1 warning and 1 error generated.
+
+==============================================================================
+TC36 [error/명령문] void 함수의 값 반환 검출
+source: tests/ch7/cases/TC36_value_return_from_void.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC36_value_return_from_void.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: return statement does not match function return type
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC36_value_return_from_void.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC36_value_return_from_void.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | void bad() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC36_value_return_from_void.c:2:3: error: void function 'bad' should not return a value [-Wreturn-mismatch]
+    2 |   return 1;
+      |   ^      ~
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC36_value_return_from_void.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+2 warnings and 1 error generated.
+
+==============================================================================
+TC37 [warning/명령문] 실수 조건식의 정수 변환
+source: tests/ch7/cases/TC37_float_condition_warning.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC37_float_condition_warning.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:integer type expression is required
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="main") TYPE:0x100f87b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_IF (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_CAST (0x100f86050,0)
+|  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x100f860e0,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: 1.500000
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100f86050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100f86050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC37_float_condition_warning.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC37_float_condition_warning.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC37_float_condition_warning.c:2:7: warning: implicit conversion from 'double' to '_Bool' changes value from 1.5 to true [-Wliteral-conversion]
+    2 |   if (1.5)
+      |   ~~  ^~~
+2 warnings generated.
+
+==============================================================================
+TC38 [normal/리터럴 테이블] float·string·char 리터럴 테이블
+source: tests/ch7/cases/TC38_literal_table.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC38_literal_table.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,24)
+|  (ID="main") TYPE:0x104a03b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="f") TYPE:0x104a020e0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (float)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x104a020e0,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: 1.250000
+|  |  |  |  |  |  (ID="s") TYPE:0x104a03cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (char 1)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_STRING_LITERAL (0x104a02740,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: "abc"
+|  |  |  |  |  |  (ID="c") TYPE:0x104a02120 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (char 1)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_CHAR_CONST (0x104a02120,0)
+|  |  |  |  |  |  |  |  |  |  INT=65
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_IF (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a02050,1)
+|  |  |  |  |  |  |  |  |  (ID="s") TYPE:0x104a03cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104a02050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104a02050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC38_literal_table.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC38_literal_table.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC38_literal_table.c:2:9: warning: unused variable 'f' [-Wunused-variable]
+    2 |   float f = 1.25;
+      |         ^
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC38_literal_table.c:4:8: warning: unused variable 'c' [-Wunused-variable]
+    4 |   char c = 'A';
+      |        ^
+3 warnings generated.
+
+==============================================================================
+TC39 [error/리터럴 테이블] 문자열 리터럴 간 덧셈 검출
+source: tests/ch7/cases/TC39_string_add_error.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC39_string_add_error.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: incompatible type in additive expression
+*** semantic error at line 2: not permitted type casting in expression
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC39_string_add_error.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC39_string_add_error.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC39_string_add_error.c:2:14: error: invalid operands to binary expression ('char[2]' and 'char[2]')
+    2 |   return "a" + "b";
+      |          ~~~ ^ ~~~
+1 warning and 1 error generated.
+
+==============================================================================
+TC40 [warning/리터럴 테이블] float 리터럴의 int 반환 변환
+source: tests/ch7/cases/TC40_float_return_warning.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC40_float_return_warning.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:incompatible types in argument or return expr
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="main") TYPE:0x105177b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_CAST (0x105176050,0)
+|  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x1051760e0,0)
+|  |  |  |  |  |  |  |  |  |  LITERAL: 3.750000
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC40_float_return_warning.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC40_float_return_warning.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC40_float_return_warning.c:2:10: warning: implicit conversion from 'double' to 'int' changes value from 3.75 to 3 [-Wliteral-conversion]
+    2 |   return 3.75;
+      |   ~~~~~~ ^~~~
+2 warnings generated.
+
+==============================================================================
+TC41 [normal/배열 및 포인터] 중첩 배열의 외측 크기 추론과 재귀 초기화
+source: tests/ch7/cases/TC41_nested_array_inferred_size.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC41_nested_array_inferred_size.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x10362fbe0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,16)
+|  |  |  |  |  |  (ID="a") TYPE:0x10362fc90 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=4
+|  |  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ARRAY (0x10362e050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x10362fd00,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10362fc90,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10362fc90 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10362e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC41_nested_array_inferred_size.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+TC42 [warning/배열 및 포인터] 중첩 배열 float 초기화의 재귀 분석
+source: tests/ch7/cases/TC42_nested_array_float_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC42_nested_array_float_initializer.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:incompatible types in assignment expression
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="main") TYPE:0x1007d3be0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="a") TYPE:0x1007d3cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x1007d2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x1007d20e0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  LITERAL: 1.500000
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1007d2050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1007d3d30,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007d3cc0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1007d3cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007d2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007d2050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC42_nested_array_float_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC42_nested_array_float_initializer.c:2:19: warning: implicit conversion from 'double' to 'int' changes value from 1.5 to 1 [-Wliteral-conversion]
+    2 |   int a[1][1] = {{1.5}};
+      |                  ~^~~
+1 warning generated.
+
+==============================================================================
+TC43 [warning/배열 및 포인터] 중괄호를 생략한 중첩 배열 초기화
+source: tests/ch7/cases/TC43_flat_nested_array_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC43_flat_nested_array_initializer.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 2:incompatible types in assignment expression
+--- warning at line 2:incompatible types in assignment expression
+=======  semantic tree  ==========
+N_PROGRAM (0x0,20)
+|  (ID="main") TYPE:0x100bbbbe0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x100bbbcc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x100bba050,0)
+|  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x100bba0e0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  LITERAL: 1.500000
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x100bba050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x100bba0e0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  LITERAL: 2.500000
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ARRAY (0x100bba050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x100bbbd30,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100bbbcc0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100bbbcc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100bba050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100bba050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC43_flat_nested_array_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC43_flat_nested_array_initializer.c:2:18: warning: suggest braces around initialization of subobject [-Wmissing-braces]
+    2 |   int a[1][2] = {1.5, 2.5};
+      |                  ^~~~~~~~
+      |                  {       }
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC43_flat_nested_array_initializer.c:2:23: warning: implicit conversion from 'double' to 'int' changes value from 2.5 to 2 [-Wliteral-conversion]
+    2 |   int a[1][2] = {1.5, 2.5};
+      |                  ~~~  ^~~
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC43_flat_nested_array_initializer.c:2:18: warning: implicit conversion from 'double' to 'int' changes value from 1.5 to 1 [-Wliteral-conversion]
+    2 |   int a[1][2] = {1.5, 2.5};
+      |                  ^~~
+3 warnings generated.
+
+==============================================================================
+TC44 [error/배열 및 포인터] 내측 배열의 과다 초기값 검출
+source: tests/ch7/cases/TC44_excess_inner_array_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC44_excess_inner_array_initializer.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: excess elements in array initializer
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC44_excess_inner_array_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC44_excess_inner_array_initializer.c:2:22: warning: excess elements in array initializer [-Wexcess-initializers]
+    2 |   int a[1][1] = {{1, 2}};
+      |                      ^
+1 warning generated.
+
+==============================================================================
+TC45 [normal/배열 및 포인터] 대입식에서 배열의 포인터 decay
+source: tests/ch7/cases/TC45_array_decay_assignment.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC45_array_decay_assignment.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x101607be0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,16)
+|  |  |  |  |  |  (ID="a") TYPE:0x101607cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="p") TYPE:0x101607d20 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x101607d20,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101607d20,1)
+|  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x101607d20 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x101606b10,0)
+|  |  |  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x101607cc0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x101607cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x101606050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC45_array_decay_assignment.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC45_array_decay_assignment.c:3:8: warning: variable 'p' set but not used [-Wunused-but-set-variable]
+    3 |   int *p;
+      |        ^
+1 warning generated.
+
+==============================================================================
+TC46 [normal/배열 및 포인터] 포인터 덧셈에서 배열 decay
+source: tests/ch7/cases/TC46_array_pointer_arithmetic.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC46_array_pointer_arithmetic.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x10330fbe0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,16)
+|  |  |  |  |  |  (ID="a") TYPE:0x10330fcc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="p") TYPE:0x10330fd20 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x10330fd20,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10330fd20,1)
+|  |  |  |  |  |  |  |  |  |  (ID="p") TYPE:0x10330fd20 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x10330eb10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x10330eb10,0)
+|  |  |  |  |  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10330fcc0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10330fcc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10330e050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10330e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC46_array_pointer_arithmetic.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC46_array_pointer_arithmetic.c:3:8: warning: variable 'p' set but not used [-Wunused-but-set-variable]
+    3 |   int *p;
+      |        ^
+1 warning generated.
+
+==============================================================================
+TC47 [normal/배열 및 포인터] 호환 포인터 냄셈의 정수 결과 타입
+source: tests/ch7/cases/TC47_pointer_subtraction.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC47_pointer_subtraction.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1015d3be0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,16)
+|  |  |  |  |  |  (ID="a") TYPE:0x1015d3cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="d") TYPE:0x1015d2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1015d2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1015d2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="d") TYPE:0x1015d2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  |  |  N_EXP_SUB (0x1015d2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1015d2b10,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1015d2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1015d3cc0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1015d3cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1015d2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1015d2b50,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1015d2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1015d3cc0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1015d3cc0 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1015d2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1015d2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="d") TYPE:0x1015d2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=24 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC47_pointer_subtraction.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+TC50 [error/변수 선언 및 초기화] 전역 변수의 비상수 초기화식 검출
+source: tests/ch7/cases/TC50_nonconstant_global_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC50_nonconstant_global_initializer.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 2: initializer element is not a compile-time constant
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC50_nonconstant_global_initializer.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC50_nonconstant_global_initializer.c:2:9: error: initializer element is not a compile-time constant
+    2 | int y = x;
+      |         ^
+1 error generated.
+
+==============================================================================
+TC51 [warning/구조체·공용체·enum] 구조체 필드 float→int 초기화 분석
+source: tests/ch7/cases/TC51_struct_float_initializer.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC51_struct_float_initializer.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 6:incompatible types in assignment expression
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="") TYPE:0x102c33b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="x") TYPE:0x102c32050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  (ID="main") TYPE:0x102c33d40 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="s") TYPE:0x102c33b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x102c33b70)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x102c32050,0)
+|  |  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_FLOAT_CONST (0x102c320e0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  LITERAL: 1.500000
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_STRUCT (0x102c32050,1)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102c33b70,1)
+|  |  |  |  |  |  |  |  |  |  (ID="s") TYPE:0x102c33b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x102c32050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC51_struct_float_initializer.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC51_struct_float_initializer.c:6:17: warning: implicit conversion from 'double' to 'int' changes value from 1.5 to 1 [-Wliteral-conversion]
+    6 |   struct S s = {1.5};
+      |                ~^~~
+1 warning generated.
+
+==============================================================================
+CH6-1-1 [과제6 회귀, expected exit=0]
+source: tests/1/1.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/1.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x102963b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x102962050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102962050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102962050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=16
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x102962050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102962050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102962050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x102962050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/1.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/1.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-1-2 [과제6 회귀, expected exit=0]
+source: tests/1/2.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/2.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x102803b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="c") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x102802050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=32
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_LSS (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=8
+|  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x102802050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102802050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x102802050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/2.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/2.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/1/2.c:3:11: warning: operator '<<' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]
+    3 |     a = 1 + 2 << 3;
+      |         ~~^~~ ~~
+/Users/yang/proj/compiler/w15/tests/1/2.c:3:11: note: place parentheses around the '+' expression to silence this warning
+    3 |     a = 1 + 2 << 3;
+      |           ^
+      |         (    )
+/Users/yang/proj/compiler/w15/tests/1/2.c:4:17: warning: operator '>>' has lower precedence than '+'; '+' will be evaluated first [-Wshift-op-parentheses]
+    4 |     b = 32 >> 1 + 2;
+      |            ~~ ~~^~~
+/Users/yang/proj/compiler/w15/tests/1/2.c:4:17: note: place parentheses around the '+' expression to silence this warning
+    4 |     b = 32 >> 1 + 2;
+      |                 ^  
+      |               (    )
+3 warnings generated.
+
+==============================================================================
+CH6-1-3 [과제6 회귀, expected exit=0]
+source: tests/1/3.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/3.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1001ffb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1001fe050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=64
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1001fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x1001fe050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1001fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1001fe050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1001fe050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/3.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/3.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-1-4 [과제6 회귀, expected exit=0]
+source: tests/1/4.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/4.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x104343b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104342050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104342050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104342050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=16
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104342050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104342050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104342050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104342050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/4.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/4.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-1-5 [과제6 회귀, expected exit=0]
+source: tests/1/5.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/5.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1053e3b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  INT=8
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_LSHIFT (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_SUB (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_IF (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_GTR (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_RSHIFT (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1053e2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1053e2050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1053e2050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/5.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/5.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-1-6 [과제6 회귀, expected exit=1]
+source: tests/1/6.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/6.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 3: syntax error near ; 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/6.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/6.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/1/6.c:3:14: error: expected expression
+    3 |     a = 1 << ;
+      |              ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-1-7 [과제6 회귀, expected exit=1]
+source: tests/1/7.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/7.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 3: syntax error near >> 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/7.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/7.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/1/7.c:3:14: error: expected expression
+    3 |     a = 1 << >> 2;
+      |              ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-1-8 [과제6 회귀, expected exit=1]
+source: tests/1/8.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/1/8.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 3: syntax error near >> 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/1/8.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/1/8.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/1/8.c:3:9: error: expected expression
+    3 |     a = >> 2;
+      |         ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-2-1 [과제6 회귀, expected exit=0]
+source: tests/2/1.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/1.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x104083b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104082050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104082050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104082050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104082050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104082050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104082050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104082050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104082050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/1.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/1.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-2-2 [과제6 회귀, expected exit=0]
+source: tests/2/2.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/2.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x10297bb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="a") TYPE:0x10297a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10297a050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10297a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10297a050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10297a050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10297a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/2.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/2.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/2/2.c:3:10: warning: left operand of comma operator has no effect [-Wunused-value]
+    3 |     a = (1, 2, 3);
+      |          ^
+/Users/yang/proj/compiler/w15/tests/2/2.c:3:13: warning: left operand of comma operator has no effect [-Wunused-value]
+    3 |     a = (1, 2, 3);
+      |             ^
+3 warnings generated.
+
+==============================================================================
+CH6-2-3 [과제6 회귀, expected exit=0]
+source: tests/2/3.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/3.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1031efb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  (ID="b") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x1031ee050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1031ee050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1031ee050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/3.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/3.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-2-4 [과제6 회귀, expected exit=0]
+source: tests/2/4.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/4.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="add") TYPE:0x1008b3c60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="a") TYPE:0x1008b2050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="b") TYPE:0x1008b2050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1008b2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1008b2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1008b2050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1008b2050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1008b2050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x1008b3e60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1008b2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1008b2b10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1008b3c60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="add") TYPE:0x1008b3c60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,8)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1008b2050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1008b2050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/4.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/4.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-2-5 [과제6 회귀, expected exit=0]
+source: tests/2/5.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/5.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="identity") TYPE:0x10124bbf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="a") TYPE:0x10124a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x10124a050,1)
+|  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10124a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x10124bd90 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x10124a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x10124ab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10124bbf0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="identity") TYPE:0x10124bbf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  N_EXP_COMMA (0x10124a050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10124a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10124a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/5.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/5.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/2/5.c:6:22: warning: left operand of comma operator has no effect [-Wunused-value]
+    6 |     return identity((1, 2));
+      |                      ^
+2 warnings generated.
+
+==============================================================================
+CH6-2-6 [과제6 회귀, expected exit=0]
+source: tests/2/6.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/6.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x10271bb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x10271a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10271a050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  (ID="b") TYPE:0x10271a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10271a050,0)
+|  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x10271a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10271a050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10271a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10271a050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x10271a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/6.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/6.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-2-7 [과제6 회귀, expected exit=1]
+source: tests/2/7.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/7.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 3: syntax error near ) 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/7.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/7.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/2/7.c:3:12: error: expected expression
+    3 |     a = (1,);
+      |            ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-2-8 [과제6 회귀, expected exit=1]
+source: tests/2/8.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/8.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 6: syntax error near ) 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/8.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/8.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/2/8.c:6:21: error: expected expression
+    6 |     return add(1, 2,);
+      |                     ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-2-9 [과제6 회귀, expected exit=0]
+source: tests/2/9.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/9.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 9:incompatible types in assignment expression
+--- warning at line 10:incompatible types in argument or return expr
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="") TYPE:0x1034ebb70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  ENUM
+|  |  |  |  ENUMERATORS
+|  |  |  |  |  (ID="RED") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=1
+|  |  |  |  |  (ID="GREEN") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=2
+|  |  |  |  |  (ID="BLUE") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=3
+|  (ID="main") TYPE:0x1034ebe30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="c") TYPE:0x1034ebb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x1034ebb70)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x1034ebb70,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1034ebb70,1)
+|  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1034ebb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x1034ebb70,0)
+|  |  |  |  |  |  |  |  |  |  (DONE:0x1034ebb70)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1034ea050,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="GREEN") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x1034ea050,0)
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1034ebb70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x1034ebb70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/9.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/9.c:7:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    7 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-2-10 [과제6 회귀, expected exit=1]
+source: tests/2/10.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/2/10.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 2: syntax error near , 
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/2/10.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/2/10.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/2/10.c:2:14: error: expected ']'
+    2 |     int arr[1, 2];
+      |              ^
+/Users/yang/proj/compiler/w15/tests/2/10.c:2:12: note: to match this '['
+    2 |     int arr[1, 2];
+      |            ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-3-1 [과제6 회귀, expected exit=0]
+source: tests/3/1.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/1.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x100e03b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x100e02050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100e02050,0)
+|  |  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  (ID="b") TYPE:0x100e02050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100e02050,0)
+|  |  |  |  |  |  |  |  |  |  INT=20
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x100e02050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100e02050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100e02050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100e02050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x100e02050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/1.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/1.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-2 [과제6 회귀, expected exit=0]
+source: tests/3/2.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/2.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x100b3fb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100b3e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  (ID="b") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100b3e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  (ID="c") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100b3e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x100b3e050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x100b3e050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100b3e050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100b3e050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100b3e050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x100b3e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/2.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/2.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-3 [과제6 회귀, expected exit=0]
+source: tests/3/3.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/3.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x100d0fb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100d0e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  (ID="b") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x100d0e050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100d0e050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x100d0e050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=20
+|  |  |  |  |  |  (ID="c") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_MUL (0x100d0e050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100d0e050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x100d0e050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x100d0e050,1)
+|  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x100d0e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/3.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/3.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-4 [과제6 회귀, expected exit=0]
+source: tests/3/4.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/4.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="add") TYPE:0x10137bc60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="x") TYPE:0x10137a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="y") TYPE:0x10137a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="result") TYPE:0x10137a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x10137a050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10137a050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x10137a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10137a050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="y") TYPE:0x10137a050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x10137a050,1)
+|  |  |  |  |  |  |  |  |  (ID="result") TYPE:0x10137a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x10137bf30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x10137a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x10137ab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10137bc60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="add") TYPE:0x10137bc60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,8)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10137a050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10137a050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=20
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/4.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/4.c:6:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    6 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-5 [과제6 회귀, expected exit=0]
+source: tests/3/5.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/5.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x1009abb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="arr") TYPE:0x1009abc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  ARRAY
+|  |  |  |  |  |  |  |  |  INDEX
+|  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=3
+|  |  |  |  |  |  |  |  |  |  |  N_INIT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1009aa050,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1009abc60,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="arr") TYPE:0x1009abc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=0
+|  |  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1009aa050,1)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1009abc60,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="arr") TYPE:0x1009abc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  N_EXP_ARRAY (0x1009aa050,1)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1009abc60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="arr") TYPE:0x1009abc60 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1009aa050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/5.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/5.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-6 [과제6 회귀, expected exit=0]
+source: tests/3/6.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/6.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="main") TYPE:0x104d8fb80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,12)
+|  |  |  |  |  |  (ID="a") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  N_STMT_LIST (0x0,8)
+|  |  |  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  |  |  (ID="b") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=2 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_ADD (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104d8e050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=5
+|  |  |  |  |  |  |  |  (ID="c") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=2 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_MUL (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104d8e050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=2 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x104d8e050,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104d8e050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104d8e050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=2 VAL=0 ADDR=20 
+|  |  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104d8e050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104d8e050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/6.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/6.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-7 [과제6 회귀, expected exit=0]
+source: tests/3/7.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/7.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x105587bf0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="x") TYPE:0x105586050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="a") TYPE:0x105586050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x105586050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x105586050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x105586050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x105586050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x105586050,1)
+|  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x105586050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="g") TYPE:0x105587f30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="x") TYPE:0x105586050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="b") TYPE:0x105586050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_ADD (0x105586050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x105586050,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x105586050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x105586050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x105586050,1)
+|  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x105586050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/7.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+CH6-3-8 [과제6 회귀, expected exit=0]
+source: tests/3/8.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/8.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="global") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (int)
+|  |  INIT
+|  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  N_EXP_INT_CONST (0x104a06050,0)
+|  |  |  |  |  INT=10
+|  (ID="square") TYPE:0x104a07cc0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="x") TYPE:0x104a06050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_MUL (0x104a06050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a06050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x104a06050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a06050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="x") TYPE:0x104a06050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x104a07ec0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,8)
+|  |  |  |  |  |  (ID="a") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a06050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="global") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  |  |  |  |  (ID="b") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  |  N_INIT_LIST_ONE (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x104a06050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x104a06b10,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a07cc0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="square") TYPE:0x104a07cc0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a06050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_IDENT (0x104a06050,1)
+|  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x104a06050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/8.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/8.c:7:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    7 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-3-9 [과제6 회귀, expected exit=1]
+source: tests/3/9.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/9.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 6: syntax error: undefined identifier x near x
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/9.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/9.c:5:6: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int g() {
+      |      ^
+      |       void
+/Users/yang/proj/compiler/w15/tests/3/9.c:6:12: error: use of undeclared identifier 'x'
+    6 |     return x;
+      |            ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-3-10 [과제6 회귀, expected exit=1]
+source: tests/3/10.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/3/10.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 2: syntax error: undefined identifier unknown near unknown
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/3/10.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/3/10.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/3/10.c:2:13: error: use of undeclared identifier 'unknown'
+    2 |     int a = unknown;
+      |             ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-4-1 [과제6 회귀, expected exit=0]
+source: tests/4/1.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/1.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x102d0bbe0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102d0a050,0)
+|  |  |  |  |  |  |  |  |  INT=10
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x102d0bd80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x102d0a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x102d0ab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102d0bbe0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x102d0bbe0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/1.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/1.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-4-2 [과제6 회귀, expected exit=0]
+source: tests/4/2.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/2.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x105283be0 KIND:FUNC SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  (ID="f") TYPE:0x105283ce0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x105282050,0)
+|  |  |  |  |  |  |  |  |  INT=20
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x105283e80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x105282050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x105282b10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x105283ce0,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x105283ce0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/2.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/2.c:7:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    7 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-4-3 [과제6 회귀, expected exit=0]
+source: tests/4/3.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/3.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x102ee3be0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102ee2050,0)
+|  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="g") TYPE:0x102ee3de0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102ee2050,0)
+|  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x102ee3f80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x102ee2050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x102ee2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x102ee2b10,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102ee3be0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x102ee3be0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x102ee2050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x102ee2b80,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102ee3de0,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="g") TYPE:0x102ee3de0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/3.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/3.c:9:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    9 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-4-4 [과제6 회귀, expected exit=0]
+source: tests/4/4.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/4.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 7:incompatible types in argument or return expr
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x10435bc30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="p") TYPE:0x10435bba0 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  (void)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x10435a050,0)
+|  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x10435bdd0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="a") TYPE:0x10435a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x10435a050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x10435ab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10435bc30,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x10435bc30 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  N_EXP_CAST (0x10435bba0,0)
+|  |  |  |  |  |  |  |  |  |  |  (DONE:0x10435bba0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x10435ab80,0)
+|  |  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x10435a050,1)
+|  |  |  |  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x10435a050 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/4.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/4.c:1:13: warning: unused parameter 'p' [-Wunused-parameter]
+    1 | int f(void *p) {
+      |             ^
+/Users/yang/proj/compiler/w15/tests/4/4.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+2 warnings generated.
+
+==============================================================================
+CH6-4-5 [과제6 회귀, expected exit=0]
+source: tests/4/5.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/5.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="add") TYPE:0x1007ebc60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  |  (ID="a") TYPE:0x1007ea050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="b") TYPE:0x1007ea050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x1007ea050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ea050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="a") TYPE:0x1007ea050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ea050,1)
+|  |  |  |  |  |  |  |  |  |  (ID="b") TYPE:0x1007ea050 KIND:PARM SPEC=NULL LEV=1 VAL=0 ADDR=16 
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x1007ebe60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x1007ea050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_AMP (0x1007eab10,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x1007ebc60,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="add") TYPE:0x1007ebc60 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,8)
+|  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007ea050,0)
+|  |  |  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST (0x0,4)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x1007ea050,0)
+|  |  |  |  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/5.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/5.c:5:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    5 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-4-6 [과제6 회귀, expected exit=1]
+source: tests/4/6.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/6.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: illegal type specifier in formal parameter near )
+line 1: syntax error: illegal type specifier in formal parameter near )
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/6.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/6.c:1:12: error: argument may not have 'void' type
+    1 | int f(void x) {
+      |            ^
+/Users/yang/proj/compiler/w15/tests/4/6.c:1:12: warning: unused parameter 'x' [-Wunused-parameter]
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-4-7 [과제6 회귀, expected exit=1]
+source: tests/4/7.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/7.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: illegal type specifier in formal parameter near )
+line 1: syntax error: empty parameter name near {
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/7.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/7.c:1:11: error: 'void' must be the first and only parameter if specified
+    1 | int f(void, int x) {
+      |           ^
+/Users/yang/proj/compiler/w15/tests/4/7.c:1:11: warning: omitting the parameter name in a function definition is a C23 extension [-Wc23-extensions]
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-4-8 [과제6 회귀, expected exit=1]
+source: tests/4/8.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/8.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: illegal type specifier in formal parameter near )
+line 1: syntax error: empty parameter name near {
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/8.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/8.c:1:18: error: 'void' must be the first and only parameter if specified
+    1 | int f(int x, void) {
+      |                  ^
+/Users/yang/proj/compiler/w15/tests/4/8.c:1:18: warning: omitting the parameter name in a function definition is a C23 extension [-Wc23-extensions]
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-4-9 [과제6 회귀, expected exit=1]
+source: tests/4/9.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/9.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: illegal type specifier in formal parameter near ...
+line 1: syntax error: empty parameter name near {
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/9.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/9.c:1:11: error: 'void' must be the first and only parameter if specified
+    1 | int f(void, ...) {
+      |           ^
+/Users/yang/proj/compiler/w15/tests/4/9.c:1:11: warning: omitting the parameter name in a function definition is a C23 extension [-Wc23-extensions]
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-4-10 [과제6 회귀, expected exit=0]
+source: tests/4/10.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/4/10.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="f") TYPE:0x102b83b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102b82050,0)
+|  |  |  |  |  |  |  |  |  INT=1
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="g") TYPE:0x102b83d80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_INT_CONST (0x102b82050,0)
+|  |  |  |  |  |  |  |  |  INT=2
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+|  (ID="main") TYPE:0x102b83f20 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,0)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ADD (0x102b82050,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x102b82050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x102b82b10,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102b83b80,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="f") TYPE:0x102b83b80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_FUNCTION_CALL (0x102b82050,0)
+|  |  |  |  |  |  |  |  |  |  N_EXP_AMP (0x102b82b80,0)
+|  |  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x102b83d80,0)
+|  |  |  |  |  |  |  |  |  |  |  |  (ID="g") TYPE:0x102b83d80 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  |  |  |  N_ARG_LIST_NIL (0x0,0)
+|  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/4/10.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/4/10.c:1:6: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int f() {
+      |      ^
+      |       void
+/Users/yang/proj/compiler/w15/tests/4/10.c:9:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    9 | int main() {
+      |         ^
+      |          void
+2 warnings generated.
+
+==============================================================================
+CH6-5-1 [과제6 회귀, expected exit=0]
+source: tests/5/1.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/1.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+--- warning at line 9:incompatible types in assignment expression
+--- warning at line 10:incompatible types in argument or return expr
+=======  semantic tree  ==========
+N_PROGRAM (0x0,12)
+|  (ID="") TYPE:0x103143b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  ENUM
+|  |  |  |  ENUMERATORS
+|  |  |  |  |  (ID="RED") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=0
+|  |  |  |  |  (ID="GREEN") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=1
+|  |  |  |  |  (ID="BLUE") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=2
+|  (ID="main") TYPE:0x103143da0 KIND:FUNC SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  FUNCTION
+|  |  |  |  PARAMETER
+|  |  |  |  TYPE
+|  |  |  |  |  (int)
+|  |  |  |  BODY
+|  |  |  |  |  N_STMT_COMPOUND (0x0,4)
+|  |  |  |  |  |  (ID="c") TYPE:0x103143b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  |  (DONE:0x103143b70)
+|  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  N_STMT_EXPRESSION (0x0,0)
+|  |  |  |  |  |  |  |  N_EXP_ASSIGN (0x103143b70,0)
+|  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x103143b70,1)
+|  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x103143b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x103143b70,0)
+|  |  |  |  |  |  |  |  |  |  (DONE:0x103143b70)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x103142050,0)
+|  |  |  |  |  |  |  |  |  |  |  (ID="RED") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  |  N_STMT_LIST (0x0,0)
+|  |  |  |  |  |  |  |  N_STMT_RETURN (0x0,0)
+|  |  |  |  |  |  |  |  |  N_EXP_CAST (0x103142050,0)
+|  |  |  |  |  |  |  |  |  |  (int)
+|  |  |  |  |  |  |  |  |  |  N_EXP_IDENT (0x103143b70,1)
+|  |  |  |  |  |  |  |  |  |  |  (ID="c") TYPE:0x103143b70 KIND:VAR SPEC=AUTO LEV=1 VAL=0 ADDR=12 
+|  |  |  |  |  |  |  |  N_STMT_LIST_NIL (0x0,0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/1.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/5/1.c:7:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    7 | int main() {
+      |         ^
+      |          void
+1 warning generated.
+
+==============================================================================
+CH6-5-2 [과제6 회귀, expected exit=0]
+source: tests/5/2.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/2.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,20)
+|  (ID="") TYPE:0x102883b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  ENUM
+|  |  |  |  ENUMERATORS
+|  |  |  |  |  (ID="RED") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=0
+|  |  |  |  |  (ID="GREEN") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=1
+|  (ID="a") TYPE:0x102883b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (DONE:0x102883b70)
+|  (ID="b") TYPE:0x102883b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=16 
+|  |  TYPE
+|  |  |  (DONE:0x102883b70)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/2.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+CH6-5-3 [과제6 회귀, expected exit=0]
+source: tests/5/3.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/3.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,20)
+|  (ID="") TYPE:0x105203b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="value") TYPE:0x105202050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  (ID="") TYPE:0x105203cd0 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  ENUM
+|  |  |  |  ENUMERATORS
+|  |  |  |  |  (ID="RED") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=0
+|  |  |  |  |  (ID="BLUE") TYPE:0x0 KIND:ENUM_LITERAL SPEC=NULL LEV=0 VAL=0 ADDR=0 
+|  |  |  |  |  |  INIT
+|  |  |  |  |  |  |  INT=1
+|  (ID="node") TYPE:0x105203b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (DONE:0x105203b70)
+|  (ID="color") TYPE:0x105203cd0 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=16 
+|  |  TYPE
+|  |  |  (DONE:0x105203cd0)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/3.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+CH6-5-4 [과제6 회귀, expected exit=1]
+source: tests/5/4.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/4.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: undefined type for identifier Color near ;
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/4.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/5/4.c:1:6: warning: ISO C forbids forward references to 'enum' types [-Wpedantic]
+    1 | enum Color;
+      |      ^
+1 warning generated.
+
+==============================================================================
+CH6-5-5 [과제6 회귀, expected exit=1]
+source: tests/5/5.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/5.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: undefined type for identifier Unknown near value
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/5.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/5/5.c:1:6: warning: ISO C forbids forward references to 'enum' types [-Wpedantic]
+    1 | enum Unknown value;
+      |      ^
+/Users/yang/proj/compiler/w15/tests/5/5.c:1:14: error: tentative definition has type 'enum Unknown' that is never completed
+    1 | enum Unknown value;
+      |              ^
+/Users/yang/proj/compiler/w15/tests/5/5.c:1:6: note: forward declaration of 'enum Unknown'
+    1 | enum Unknown value;
+      |      ^
+1 warning and 1 error generated.
+
+==============================================================================
+CH6-5-6 [과제6 회귀, expected exit=1]
+source: tests/5/6.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/6.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 1: syntax error: undefined type for identifier Color near a
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/6.c
+exit=0 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/5/6.c:1:6: warning: ISO C forbids forward references to 'enum' types [-Wpedantic]
+    1 | enum Color a;
+      |      ^
+1 warning generated.
+
+==============================================================================
+CH6-5-7 [과제6 회귀, expected exit=1]
+source: tests/5/7.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/7.c
+exit=1 timeout=False crash=False
+start syntax analysis
+line 5: syntax error: redeclaration of identifier Color near {
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/7.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/5/7.c:5:6: error: redefinition of 'Color'
+    5 | enum Color {
+      |      ^
+/Users/yang/proj/compiler/w15/tests/5/7.c:1:6: note: previous definition is here
+    1 | enum Color {
+      |      ^
+1 error generated.
+
+==============================================================================
+CH6-5-8 [과제6 회귀, expected exit=0]
+source: tests/5/8.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/8.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,16)
+|  (ID="") TYPE:0x1026afb20 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="value") TYPE:0x1026ae050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  (ID="") TYPE:0x1026afb20 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  (DONE:0x1026afb20)
+|  (ID="node") TYPE:0x1026afb20 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (DONE:0x1026afb20)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/8.c
+exit=0 timeout=False crash=False
+<no output>
+
+==============================================================================
+CH6-5-9 [과제6 회귀, expected exit=0]
+source: tests/5/9.c
+result: PASS
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/5/9.c
+exit=0 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+=======  semantic tree  ==========
+N_PROGRAM (0x0,20)
+|  (ID="") TYPE:0x100e47b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=0 
+|  |  TYPE
+|  |  |  STRUCT
+|  |  |  |  FIELD
+|  |  |  |  |  (ID="value") TYPE:0x100e46050 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=0 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  (int)
+|  |  |  |  |  (ID="next") TYPE:0x100e47c20 KIND:FIELD SPEC=NULL LEV=1 VAL=0 ADDR=4 
+|  |  |  |  |  |  TYPE
+|  |  |  |  |  |  |  POINTER
+|  |  |  |  |  |  |  |  ELEMENT_TYPE
+|  |  |  |  |  |  |  |  |  (DONE:0x100e47b70)
+|  (ID="node") TYPE:0x100e47b70 KIND:VAR SPEC=AUTO LEV=0 VAL=0 ADDR=12 
+|  |  TYPE
+|  |  |  (DONE:0x100e47b70)
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/5/9.c
+exit=0 timeout=False crash=False
+<no output>

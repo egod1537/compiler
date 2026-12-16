@@ -1,0 +1,65 @@
+$ ./interpreter/a.out tests/final/ch9/type_recursion/03_pointer_array_cycle/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,36
+   4:  LDA	1,12
+   5:  LITI	0,1
+   6:  LITI	0,8
+   7:  MULI	0,0
+   8:  OFFSET	0,0
+   9:  LITI	0,4
+  10:  OFFSET	0,0
+  11:  LDA	1,32
+  12:  LITI	0,23
+  13:  STO	0,0
+  14:  LOD	1,32
+  15:  STO	0,0
+  16:  LOD	1,32
+  17:  POP	0,1
+  18:  LDA	1,12
+  19:  LITI	0,16
+  20:  OFFSET	0,0
+  21:  LDA	1,32
+  22:  LITI	0,5
+  23:  STO	0,0
+  24:  LOD	1,32
+  25:  STO	0,0
+  26:  LOD	1,32
+  27:  POP	0,1
+  28:  INT	0,12
+  29:  LDA	0,12
+  30:  LITI	0,8
+  31:  LITI	0,20
+  32:  LITI	0,16
+  33:  LDA	1,12
+  34:  LITI	0,1
+  35:  LITI	0,8
+  36:  MULI	0,0
+  37:  OFFSET	0,0
+  38:  LITI	0,4
+  39:  OFFSET	0,0
+  40:  LDI	0,1
+  41:  POP	0,8
+  42:  ADDR	0,-1
+  43:  CAL	0,0
+  44:  LDA	1,-4
+  45:  LITI	0,0
+  46:  STO	0,1
+  47:  RET	0,0
+  48:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+8,20,16,23
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

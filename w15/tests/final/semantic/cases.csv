@@ -1,0 +1,49 @@
+id,file,expected_exit,category,kind,purpose,expected,actual,analyzer_exit,compiler_exit,compiler_comparison,passed,reasons,timeout,crash
+TC01,tests/ch7/cases/TC01_scalar_init.c,,variables,normal,지역 정수 초기화와 주소 배치,"정상 종료, int 타입·초기화·ADDR=12 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC02,tests/ch7/cases/TC02_multi_init.c,,variables,normal,다중 선언자 초기화와 순차 주소 배치,"정상 종료, a와 b 및 ADDR=16 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC03,tests/ch7/cases/TC03_global_local_init.c,,variables,normal,전역·지역 초기화와 식별자 연결,"정상 종료, g와 x의 초기화 트리 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC04,tests/ch7/cases/TC04_undeclared_initializer.c,,variables,error,초기화식의 미선언 식별자 검출,"오류 종료, undefined identifier unknown","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC05,tests/ch7/cases/TC05_excess_scalar_initializer.c,,variables,error,스칼라의 과다 중괄호 초기값 검출,"오류 종료, excess elements in scalar initializer","exit=1, warning=no, semantic_ast=no",1,0,차이,True,,False,False
+TC06,tests/ch7/cases/TC06_float_to_int_init_warning.c,,variables,warning,float에서 int로의 초기화 변환,"경고 후 정상 종료, assignment conversion cast","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC07,tests/ch7/cases/TC07_array_initializer.c,,arrays,normal,고정 크기 배열과 원소 초기화,"정상 종료, ARRAY와 INDEX=3 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC08,tests/ch7/cases/TC08_inferred_array_size.c,,arrays,normal,빈 배열 크기의 초기화 원소 수 추론,"정상 종료, 추론된 INDEX=3 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC09,tests/ch7/cases/TC09_pointer_dereference.c,,arrays,normal,포인터 주소 연산과 역참조,"정상 종료, POINTER·AMP·STAR 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC10,tests/ch7/cases/TC10_zero_array_size.c,,arrays,error,0인 배열 크기 검출,"오류 종료, illegal array size of type","exit=1, warning=no, semantic_ast=no",1,0,차이,True,,False,False
+TC11,tests/ch7/cases/TC11_excess_array_initializer.c,,arrays,error,배열 크기보다 많은 초기값 검출,"오류 종료, excess elements in array initializer","exit=1, warning=no, semantic_ast=no",1,0,차이,True,,False,False
+TC12,tests/ch7/cases/TC12_incompatible_pointer_assignment.c,,arrays,error,실수에서 포인터로의 잘못된 대입 검출,"오류 종료, not permitted type casting","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC13,tests/ch7/cases/TC13_struct_fields.c,,aggregates,normal,구조체 필드 타입과 주소 계산,"정상 종료, STRUCT와 N_EXP_STRUCT 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC14,tests/ch7/cases/TC14_union_fields.c,,aggregates,normal,공용체 필드 타입과 공용 주소 계산,"정상 종료, UNION과 n.i 참조 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC15,tests/ch7/cases/TC15_enum_shift_constant.c,,aggregates,normal,enum 시프트 상수식과 자동 증가,"정상 종료, A=4와 B=5 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC16,tests/ch7/cases/TC16_missing_struct_field.c,,aggregates,error,존재하지 않는 구조체 필드 검출,"오류 종료, illegal struct field identifier","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC17,tests/ch7/cases/TC17_float_enum_value.c,,aggregates,error,enum의 비정수 초기값 검출,"오류 종료, integer type expression required in enumerator","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC18,tests/ch7/cases/TC18_arithmetic_precedence.c,,expressions,normal,산술 우선순위와 이항 타입 결정,"정상 종료, ADD와 MUL AST 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC19,tests/ch7/cases/TC19_integer_shifts.c,,expressions,normal,정수 좌·우 시프트 분석,"정상 종료, LSHIFT와 RSHIFT 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC20,tests/ch7/cases/TC20_comma_expression.c,,expressions,normal,콤마 표현식 타입 전파,"정상 종료, N_EXP_COMMA 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC21,tests/ch7/cases/TC21_explicit_cast.c,,expressions,normal,명시적 float-int 형변환,"정상 종료, N_EXP_CAST와 int 타입 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC22,tests/ch7/cases/TC22_float_shift_error.c,,expressions,error,실수 시프트 피연산자 검출,"오류 종료, integral type expression required","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC23,tests/ch7/cases/TC23_float_mod_error.c,,expressions,error,실수 나머지 연산 피연산자 검출,"오류 종료, integral type expression required","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC24,tests/ch7/cases/TC24_mixed_arithmetic_warning.c,,expressions,warning,정수·실수 이항 산술 변환,"경고 후 정상 종료, binary conversion cast","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC25,tests/ch7/cases/TC25_fixed_parameter_call.c,,functions,normal,고정 매개변수 호출과 인자 크기,"정상 종료, 두 매개변수와 인자 목록 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC26,tests/ch7/cases/TC26_array_parameter_decay.c,,functions,normal,배열 인자의 포인터 decay,"정상 종료, 배열과 함수 호출 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC27,tests/ch7/cases/TC27_pointer_return.c,,functions,normal,포인터 함수 반환식과 호출,"정상 종료, POINTER와 함수 호출 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC28,tests/ch7/cases/TC28_too_many_arguments.c,,functions,error,과다 함수 인자 검출,"오류 종료, too many arguments","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC29,tests/ch7/cases/TC29_too_few_arguments.c,,functions,error,부족한 함수 인자 검출,"오류 종료, too few arguments","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC30,tests/ch7/cases/TC30_argument_conversion_warning.c,,functions,warning,함수 인자의 대입 호환 변환,"경고 후 정상 종료, argument conversion cast","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC32,tests/ch7/cases/TC32_loop_break_continue.c,,statements,normal,반복문 내부 break·continue 문맥,"정상 종료, FOR·BREAK·CONTINUE 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC33,tests/ch7/cases/TC33_void_return.c,,statements,normal,void 함수의 값 없는 return,"정상 종료, void 타입과 RETURN 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC34,tests/ch7/cases/TC34_case_outside_switch.c,,statements,error,switch 밖 case 레이블 검출,"오류 종료, case label not within a switch","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC35,tests/ch7/cases/TC35_continue_outside_loop.c,,statements,error,반복문 밖 continue 검출,"오류 종료, continue statement not within a loop","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC36,tests/ch7/cases/TC36_value_return_from_void.c,,statements,error,void 함수의 값 반환 검출,"오류 종료, return type mismatch","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC37,tests/ch7/cases/TC37_float_condition_warning.c,,statements,warning,실수 조건식의 정수 변환,"경고 후 정상 종료, integer expression warning","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC38,tests/ch7/cases/TC38_literal_table.c,,literals,normal,float·string·char 리터럴 테이블,"정상 종료, 세 리터럴 값 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC39,tests/ch7/cases/TC39_string_add_error.c,,literals,error,문자열 리터럴 간 덧셈 검출,"오류 종료, incompatible additive expression","exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC40,tests/ch7/cases/TC40_float_return_warning.c,,literals,warning,float 리터럴의 int 반환 변환,"경고 후 정상 종료, return conversion cast","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC41,tests/ch7/cases/TC41_nested_array_inferred_size.c,,arrays,normal,중첩 배열의 외측 크기 추론과 재귀 초기화,"정상 종료, 외측 크기 2와 내측 크기 2 출력","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC42,tests/ch7/cases/TC42_nested_array_float_initializer.c,,arrays,warning,중첩 배열 float 초기화의 재귀 분석,"경고 후 정상 종료, float→int cast와 리터럴 출력","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC43,tests/ch7/cases/TC43_flat_nested_array_initializer.c,,arrays,warning,중괄호를 생략한 중첩 배열 초기화,"두 개의 변환 경고 후 정상 종료, 두 리터럴 출력","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False
+TC44,tests/ch7/cases/TC44_excess_inner_array_initializer.c,,arrays,error,내측 배열의 과다 초기값 검출,"오류 종료, excess elements in array initializer","exit=1, warning=no, semantic_ast=no",1,0,차이,True,,False,False
+TC45,tests/ch7/cases/TC45_array_decay_assignment.c,,arrays,normal,대입식에서 배열의 포인터 decay,"GCC처럼 정상 종료, 배열→포인터 cast AST","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC46,tests/ch7/cases/TC46_array_pointer_arithmetic.c,,arrays,normal,포인터 덧셈에서 배열 decay,"GCC처럼 정상 종료, ADD와 배열→포인터 cast AST","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC47,tests/ch7/cases/TC47_pointer_subtraction.c,,arrays,normal,호환 포인터 냄셈의 정수 결과 타입,"GCC처럼 정상 종료, SUB 결과를 int에 대입","exit=0, warning=no, semantic_ast=yes",0,0,일치,True,,False,False
+TC50,tests/ch7/cases/TC50_nonconstant_global_initializer.c,,variables,error,전역 변수의 비상수 초기화식 검출,GCC처럼 compile-time constant 오류 종료,"exit=1, warning=no, semantic_ast=no",1,1,일치,True,,False,False
+TC51,tests/ch7/cases/TC51_struct_float_initializer.c,,aggregates,warning,구조체 필드 float→int 초기화 분석,"경고 후 정상 종료, cast와 리터럴 출력","exit=0, warning=yes, semantic_ast=yes",0,0,일치,True,,False,False

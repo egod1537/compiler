@@ -1,0 +1,7 @@
+$ ./parser -o tests/final/ch9/suite/33_missing_semicolon/program.asm tests/ch9/suite/cases/33_missing_semicolon.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+line 3: syntax error near x 
+[표준 오류]
+(없음)

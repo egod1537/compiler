@@ -1,0 +1,34 @@
+시멘틱 전용 CLI 연결 직후, 기존 TC34 진단 문자열을 보완하기 전의 검증입니다.
+$ CH7_RESULTS_DIR=/tmp/w15-final-semantic.PvjPCi/results make test
+BUILD PASS
+CH7: 47/48 PASS (97.92%)
+CH6 regression: 47/47 PASS (100.00%)
+timeouts=0 crashes=0
+excluded=1 reports=/private/tmp/w15-final-semantic.PvjPCi/results
+make: *** [test] Error 1
+[make 종료 코드 2]
+
+TC34 [error/명령문] switch 밖 case 레이블 검출
+source: tests/ch7/cases/TC34_case_outside_switch.c
+result: FAIL
+reasons:
+  - 필수 진단 누락: case label not within a switch statement
+
+[semantic analyzer] $ /Users/yang/proj/compiler/w15/parser --semantic-only tests/ch7/cases/TC34_case_outside_switch.c
+exit=1 timeout=False crash=False
+start syntax analysis
+start semantic analysis
+*** semantic error at line 3: case label is not supported
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c
+exit=1 timeout=False crash=False
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+      |          void
+/Users/yang/proj/compiler/w15/tests/ch7/cases/TC34_case_outside_switch.c:2:3: error: 'case' statement not in switch statement
+    2 |   case 1:
+      |   ^
+1 warning and 1 error generated.
+
+최종 진단과 통과 결과는 semantic/test.log의 TC34에 있습니다.

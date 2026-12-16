@@ -13,19 +13,25 @@ extern A_NODE *root;
 void initialize(void);
 int yyparse(void);
 void semantic_analysis(A_NODE *);
+void print_sem_ast(A_NODE *);
 void code_generation(A_NODE *);
 
 int main(int argc, char *argv[]) {
   char *input;
   char *output = "a.asm";
+  BOOLEAN semantic_only = FALSE;
 
   if (argc == 2) {
     input = argv[1];
+  } else if (argc == 3 && strcmp(argv[1], "--semantic-only") == 0) {
+    input = argv[2];
+    semantic_only = TRUE;
   } else if (argc == 4 && strcmp(argv[1], "-o") == 0) {
     output = argv[2];
     input = argv[3];
   } else {
-    printf("usage: %s [-o output] source\n", argv[0]);
+    printf("usage: %s [-o output] source\n       %s --semantic-only source\n",
+           argv[0], argv[0]);
     return 1;
   }
 
@@ -49,6 +55,11 @@ int main(int argc, char *argv[]) {
 
   if (semantic_err)
     return 1;
+
+  if (semantic_only) {
+    print_sem_ast(root);
+    return 0;
+  }
 
   fout = fopen(output, "w");
   if (fout == NULL) {

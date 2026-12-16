@@ -1,0 +1,78 @@
+$ ./interpreter/a.out tests/final/ch9/initializers/09_global_arrays/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,84
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,52
+   6:  LDA	0,12
+   7:  LITI	0,0
+   8:  LITI	0,4
+   9:  MULI	0,0
+  10:  OFFSET	0,0
+  11:  LDI	0,1
+  12:  LDA	0,12
+  13:  LITI	0,1
+  14:  LITI	0,4
+  15:  MULI	0,0
+  16:  OFFSET	0,0
+  17:  LDI	0,1
+  18:  LDA	0,12
+  19:  LITI	0,3
+  20:  LITI	0,4
+  21:  MULI	0,0
+  22:  OFFSET	0,0
+  23:  LDI	0,1
+  24:  LDA	0,28
+  25:  LITI	0,0
+  26:  OFFSET	0,0
+  27:  LDIB	0,0
+  28:  LDA	0,28
+  29:  LITI	0,1
+  30:  OFFSET	0,0
+  31:  LDIB	0,0
+  32:  LDA	0,28
+  33:  LITI	0,2
+  34:  OFFSET	0,0
+  35:  LDIB	0,0
+  36:  LDA	0,32
+  37:  LITI	0,0
+  38:  LITI	0,4
+  39:  MULI	0,0
+  40:  OFFSET	0,0
+  41:  LDI	0,1
+  42:  LDA	0,32
+  43:  LITI	0,1
+  44:  LITI	0,4
+  45:  MULI	0,0
+  46:  OFFSET	0,0
+  47:  LDI	0,1
+  48:  LDA	0,32
+  49:  LITI	0,2
+  50:  LITI	0,4
+  51:  MULI	0,0
+  52:  OFFSET	0,0
+  53:  LDI	0,1
+  54:  POP	0,13
+  55:  ADDR	0,-1
+  56:  CAL	0,0
+  57:  LDA	1,-4
+  58:  LITI	0,0
+  59:  STO	0,1
+  60:  RET	0,0
+  61:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+-1,6,0,A,B,0,1.500000,-1.750000,0.000000
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

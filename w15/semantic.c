@@ -1402,7 +1402,7 @@ void semantic_error(int i, int ll, char *s) {
     printf("switch statement is not supported\n");
     break;
   case 71:
-    printf("case label is not supported\n");
+    printf("case label is not supported (case label not within a switch statement)\n");
     break;
   case 72:
     printf("default label is not supported\n");

@@ -1,0 +1,46 @@
+$ ./interpreter/a.out tests/final/ch9/suite/04_global_assignment/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	13
+   5:  set_global	3
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,13
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	0,12
+   5:  LDA	1,12
+   6:  LITI	0,11
+   7:  STO	0,0
+   8:  LOD	1,12
+   9:  STO	0,0
+  10:  LOD	1,12
+  11:  POP	0,1
+  12:  RET	0,0
+  13:  INT	0,16
+  14:  INT	0,12
+  15:  POP	0,3
+  16:  ADDR	0,3
+  17:  CAL	0,0
+  18:  INT	0,12
+  19:  LDA	0,16
+  20:  LOD	0,12
+  21:  POP	0,5
+  22:  ADDR	0,-1
+  23:  CAL	0,0
+  24:  LDA	1,-4
+  25:  LITI	0,0
+  26:  STO	0,1
+  27:  RET	0,0
+  28:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+11
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,210 @@
+suite	case	source	expected	actual	result	compiler_exit	vm_exit	expected_compiler_exit	expected_vm_exit	stdin	asm	compiler_log	vm_log	detail
+CH7	TC01	tests/ch7/cases/TC01_scalar_init.c	정상 종료, int 타입·초기화·ADDR=12 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC02	tests/ch7/cases/TC02_multi_init.c	정상 종료, a와 b 및 ADDR=16 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC03	tests/ch7/cases/TC03_global_local_init.c	정상 종료, g와 x의 초기화 트리 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC04	tests/ch7/cases/TC04_undeclared_initializer.c	오류 종료, undefined identifier unknown	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC05	tests/ch7/cases/TC05_excess_scalar_initializer.c	오류 종료, excess elements in scalar initializer	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC06	tests/ch7/cases/TC06_float_to_int_init_warning.c	경고 후 정상 종료, assignment conversion cast	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC07	tests/ch7/cases/TC07_array_initializer.c	정상 종료, ARRAY와 INDEX=3 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC08	tests/ch7/cases/TC08_inferred_array_size.c	정상 종료, 추론된 INDEX=3 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC09	tests/ch7/cases/TC09_pointer_dereference.c	정상 종료, POINTER·AMP·STAR 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC10	tests/ch7/cases/TC10_zero_array_size.c	오류 종료, illegal array size of type	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC11	tests/ch7/cases/TC11_excess_array_initializer.c	오류 종료, excess elements in array initializer	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC12	tests/ch7/cases/TC12_incompatible_pointer_assignment.c	오류 종료, not permitted type casting	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC13	tests/ch7/cases/TC13_struct_fields.c	정상 종료, STRUCT와 N_EXP_STRUCT 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC14	tests/ch7/cases/TC14_union_fields.c	정상 종료, UNION과 n.i 참조 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC15	tests/ch7/cases/TC15_enum_shift_constant.c	정상 종료, A=4와 B=5 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC16	tests/ch7/cases/TC16_missing_struct_field.c	오류 종료, illegal struct field identifier	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC17	tests/ch7/cases/TC17_float_enum_value.c	오류 종료, integer type expression required in enumerator	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC18	tests/ch7/cases/TC18_arithmetic_precedence.c	정상 종료, ADD와 MUL AST 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC19	tests/ch7/cases/TC19_integer_shifts.c	정상 종료, LSHIFT와 RSHIFT 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC20	tests/ch7/cases/TC20_comma_expression.c	정상 종료, N_EXP_COMMA 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC21	tests/ch7/cases/TC21_explicit_cast.c	정상 종료, N_EXP_CAST와 int 타입 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC22	tests/ch7/cases/TC22_float_shift_error.c	오류 종료, integral type expression required	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC23	tests/ch7/cases/TC23_float_mod_error.c	오류 종료, integral type expression required	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC24	tests/ch7/cases/TC24_mixed_arithmetic_warning.c	경고 후 정상 종료, binary conversion cast	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC25	tests/ch7/cases/TC25_fixed_parameter_call.c	정상 종료, 두 매개변수와 인자 목록 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC26	tests/ch7/cases/TC26_array_parameter_decay.c	정상 종료, 배열과 함수 호출 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC27	tests/ch7/cases/TC27_pointer_return.c	정상 종료, POINTER와 함수 호출 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC28	tests/ch7/cases/TC28_too_many_arguments.c	오류 종료, too many arguments	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC29	tests/ch7/cases/TC29_too_few_arguments.c	오류 종료, too few arguments	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC30	tests/ch7/cases/TC30_argument_conversion_warning.c	경고 후 정상 종료, argument conversion cast	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC32	tests/ch7/cases/TC32_loop_break_continue.c	정상 종료, FOR·BREAK·CONTINUE 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC33	tests/ch7/cases/TC33_void_return.c	정상 종료, void 타입과 RETURN 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC34	tests/ch7/cases/TC34_case_outside_switch.c	오류 종료, case label not within a switch	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC35	tests/ch7/cases/TC35_continue_outside_loop.c	오류 종료, continue statement not within a loop	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC36	tests/ch7/cases/TC36_value_return_from_void.c	오류 종료, return type mismatch	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC37	tests/ch7/cases/TC37_float_condition_warning.c	경고 후 정상 종료, integer expression warning	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC38	tests/ch7/cases/TC38_literal_table.c	정상 종료, 세 리터럴 값 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC39	tests/ch7/cases/TC39_string_add_error.c	오류 종료, incompatible additive expression	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC40	tests/ch7/cases/TC40_float_return_warning.c	경고 후 정상 종료, return conversion cast	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC41	tests/ch7/cases/TC41_nested_array_inferred_size.c	정상 종료, 외측 크기 2와 내측 크기 2 출력	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC42	tests/ch7/cases/TC42_nested_array_float_initializer.c	경고 후 정상 종료, float→int cast와 리터럴 출력	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC43	tests/ch7/cases/TC43_flat_nested_array_initializer.c	두 개의 변환 경고 후 정상 종료, 두 리터럴 출력	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC44	tests/ch7/cases/TC44_excess_inner_array_initializer.c	오류 종료, excess elements in array initializer	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC45	tests/ch7/cases/TC45_array_decay_assignment.c	GCC처럼 정상 종료, 배열→포인터 cast AST	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC46	tests/ch7/cases/TC46_array_pointer_arithmetic.c	GCC처럼 정상 종료, ADD와 배열→포인터 cast AST	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC47	tests/ch7/cases/TC47_pointer_subtraction.c	GCC처럼 정상 종료, SUB 결과를 int에 대입	exit=0, warning=no, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC50	tests/ch7/cases/TC50_nonconstant_global_initializer.c	GCC처럼 compile-time constant 오류 종료	exit=1, warning=no, semantic_ast=no	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC51	tests/ch7/cases/TC51_struct_float_initializer.c	경고 후 정상 종료, cast와 리터럴 출력	exit=0, warning=yes, semantic_ast=yes	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-1	tests/1/1.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-2	tests/1/2.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-3	tests/1/3.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-4	tests/1/4.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-5	tests/1/5.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-6	tests/1/6.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-7	tests/1/7.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-1-8	tests/1/8.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-1	tests/2/1.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-2	tests/2/2.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-3	tests/2/3.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-4	tests/2/4.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-5	tests/2/5.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-6	tests/2/6.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-7	tests/2/7.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-8	tests/2/8.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-9	tests/2/9.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-2-10	tests/2/10.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-1	tests/3/1.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-2	tests/3/2.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-3	tests/3/3.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-4	tests/3/4.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-5	tests/3/5.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-6	tests/3/6.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-7	tests/3/7.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-8	tests/3/8.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-9	tests/3/9.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-3-10	tests/3/10.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-1	tests/4/1.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-2	tests/4/2.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-3	tests/4/3.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-4	tests/4/4.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-5	tests/4/5.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-6	tests/4/6.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-7	tests/4/7.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-8	tests/4/8.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-9	tests/4/9.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-4-10	tests/4/10.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-1	tests/5/1.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-2	tests/5/2.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-3	tests/5/3.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-4	tests/5/4.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-5	tests/5/5.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-6	tests/5/6.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-7	tests/5/7.c	시멘틱 분석 종료 코드 1	시멘틱 분석 종료 코드 1	PASS	1	—	1	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-8	tests/5/8.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH6	CH6-5-9	tests/5/9.c	시멘틱 분석 종료 코드 0	시멘틱 분석 종료 코드 0	PASS	0	—	0	—	—	—	tests/final/semantic/test.log	—	—
+CH7	TC31	tests/ch7/cases/TC31_nested_switch_context.c	정상 종료, case 문맥 오류 없이 SWITCH·IF·WHILE 출력	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 문과 case 라벨의 정상 분석을 요구함
+CLI	semantic_only_recursive_ast	tests/ch9/type_recursion/cases/01_self_pointer.c	재귀 타입 시멘틱 AST, ASM 없음, 종료 코드 0	=======  semantic tree  ==========, STRUCT, POINTER, (DONE:	PASS	0	—	0	—	—	—	tests/final/cli/compile.log	—	—
+CH9	01_arithmetic	tests/ch9/suite/cases/01_arithmetic.c	31,3,2\n	31,3,2\n	PASS	0	0	0	0	—	tests/final/ch9/suite/01_arithmetic/program.asm	tests/final/ch9/suite/01_arithmetic/compile.log	tests/final/ch9/suite/01_arithmetic/vm.log	—
+CH9	02_signed_arithmetic	tests/ch9/suite/cases/02_signed_arithmetic.c	-4,-21\n	-4,-21\n	PASS	0	0	0	0	—	tests/final/ch9/suite/02_signed_arithmetic/program.asm	tests/final/ch9/suite/02_signed_arithmetic/compile.log	tests/final/ch9/suite/02_signed_arithmetic/vm.log	—
+CH9	03_local_assignment	tests/ch9/suite/cases/03_local_assignment.c	21\n	21\n	PASS	0	0	0	0	—	tests/final/ch9/suite/03_local_assignment/program.asm	tests/final/ch9/suite/03_local_assignment/compile.log	tests/final/ch9/suite/03_local_assignment/vm.log	—
+CH9	04_global_assignment	tests/ch9/suite/cases/04_global_assignment.c	11\n	11\n	PASS	0	0	0	0	—	tests/final/ch9/suite/04_global_assignment/program.asm	tests/final/ch9/suite/04_global_assignment/compile.log	tests/final/ch9/suite/04_global_assignment/vm.log	—
+CH9	05_relation	tests/ch9/suite/cases/05_relation.c	1,0,1,1,1,0\n	1,0,1,1,1,0\n	PASS	0	0	0	0	—	tests/final/ch9/suite/05_relation/program.asm	tests/final/ch9/suite/05_relation/compile.log	tests/final/ch9/suite/05_relation/vm.log	—
+CH9	06_logical	tests/ch9/suite/cases/06_logical.c	1,0,1\n	1,0,1\n	PASS	0	0	0	0	—	tests/final/ch9/suite/06_logical/program.asm	tests/final/ch9/suite/06_logical/compile.log	tests/final/ch9/suite/06_logical/vm.log	—
+CH9	07_short_circuit	tests/ch9/suite/cases/07_short_circuit.c	0\n	0\n	PASS	0	0	0	0	—	tests/final/ch9/suite/07_short_circuit/program.asm	tests/final/ch9/suite/07_short_circuit/compile.log	tests/final/ch9/suite/07_short_circuit/vm.log	—
+CH9	08_if_else	tests/ch9/suite/cases/08_if_else.c	1\n	1\n	PASS	0	0	0	0	—	tests/final/ch9/suite/08_if_else/program.asm	tests/final/ch9/suite/08_if_else/compile.log	tests/final/ch9/suite/08_if_else/vm.log	—
+CH9	09_while_loop	tests/ch9/suite/cases/09_while_loop.c	15\n	15\n	PASS	0	0	0	0	—	tests/final/ch9/suite/09_while_loop/program.asm	tests/final/ch9/suite/09_while_loop/compile.log	tests/final/ch9/suite/09_while_loop/vm.log	—
+CH9	10_do_while	tests/ch9/suite/cases/10_do_while.c	3\n	3\n	PASS	0	0	0	0	—	tests/final/ch9/suite/10_do_while/program.asm	tests/final/ch9/suite/10_do_while/compile.log	tests/final/ch9/suite/10_do_while/vm.log	—
+CH9	11_for_loop	tests/ch9/suite/cases/11_for_loop.c	24\n	24\n	PASS	0	0	0	0	—	tests/final/ch9/suite/11_for_loop/program.asm	tests/final/ch9/suite/11_for_loop/compile.log	tests/final/ch9/suite/11_for_loop/vm.log	—
+CH9	12_break_continue	tests/ch9/suite/cases/12_break_continue.c	12\n	12\n	PASS	0	0	0	0	—	tests/final/ch9/suite/12_break_continue/program.asm	tests/final/ch9/suite/12_break_continue/compile.log	tests/final/ch9/suite/12_break_continue/vm.log	—
+CH9	13_increment	tests/ch9/suite/cases/13_increment.c	5,7,7,5,5\n	5,7,7,5,5\n	PASS	0	0	0	0	—	tests/final/ch9/suite/13_increment/program.asm	tests/final/ch9/suite/13_increment/compile.log	tests/final/ch9/suite/13_increment/vm.log	—
+CH9	14_function_call	tests/ch9/suite/cases/14_function_call.c	15\n	15\n	PASS	0	0	0	0	—	tests/final/ch9/suite/14_function_call/program.asm	tests/final/ch9/suite/14_function_call/compile.log	tests/final/ch9/suite/14_function_call/vm.log	—
+CH9	15_recursion	tests/ch9/suite/cases/15_recursion.c	120\n	120\n	PASS	0	0	0	0	—	tests/final/ch9/suite/15_recursion/program.asm	tests/final/ch9/suite/15_recursion/compile.log	tests/final/ch9/suite/15_recursion/vm.log	—
+CH9	16_array	tests/ch9/suite/cases/16_array.c	12\n	12\n	PASS	0	0	0	0	—	tests/final/ch9/suite/16_array/program.asm	tests/final/ch9/suite/16_array/compile.log	tests/final/ch9/suite/16_array/vm.log	—
+CH9	17_multi_array	tests/ch9/suite/cases/17_multi_array.c	17\n	17\n	PASS	0	0	0	0	—	tests/final/ch9/suite/17_multi_array/program.asm	tests/final/ch9/suite/17_multi_array/compile.log	tests/final/ch9/suite/17_multi_array/vm.log	—
+CH9	18_pointer	tests/ch9/suite/cases/18_pointer.c	9\n	9\n	PASS	0	0	0	0	—	tests/final/ch9/suite/18_pointer/program.asm	tests/final/ch9/suite/18_pointer/compile.log	tests/final/ch9/suite/18_pointer/vm.log	—
+CH9	19_char	tests/ch9/suite/cases/19_char.c	A\n	A\n	PASS	0	0	0	0	—	tests/final/ch9/suite/19_char/program.asm	tests/final/ch9/suite/19_char/compile.log	tests/final/ch9/suite/19_char/vm.log	—
+CH9	20_float	tests/ch9/suite/cases/20_float.c	3.75\n	3.750000\n	PASS	0	0	0	0	—	tests/final/ch9/suite/20_float/program.asm	tests/final/ch9/suite/20_float/compile.log	tests/final/ch9/suite/20_float/vm.log	—
+CH9	21_cast_sizeof	tests/ch9/suite/cases/21_cast_sizeof.c	3,4\n	3,4\n	PASS	0	0	0	0	—	tests/final/ch9/suite/21_cast_sizeof/program.asm	tests/final/ch9/suite/21_cast_sizeof/compile.log	tests/final/ch9/suite/21_cast_sizeof/vm.log	—
+CH9	22_enum	tests/ch9/suite/cases/22_enum.c	3,4\n	3,4\n	PASS	0	0	0	0	—	tests/final/ch9/suite/22_enum/program.asm	tests/final/ch9/suite/22_enum/compile.log	tests/final/ch9/suite/22_enum/vm.log	—
+CH9	24_string	tests/ch9/suite/cases/24_string.c	hello\n	hello\n	PASS	0	0	0	0	—	tests/final/ch9/suite/24_string/program.asm	tests/final/ch9/suite/24_string/compile.log	tests/final/ch9/suite/24_string/vm.log	—
+CH9	25_initializer_local	tests/ch9/suite/cases/25_initializer_local.c	10\n	10\n	PASS	0	0	0	0	—	tests/final/ch9/suite/25_initializer_local/program.asm	tests/final/ch9/suite/25_initializer_local/compile.log	tests/final/ch9/suite/25_initializer_local/vm.log	—
+CH9	26_initializer_global	tests/ch9/suite/cases/26_initializer_global.c	8\n	8\n	PASS	0	0	0	0	—	tests/final/ch9/suite/26_initializer_global/program.asm	tests/final/ch9/suite/26_initializer_global/compile.log	tests/final/ch9/suite/26_initializer_global/vm.log	—
+CH9	27_struct_fields	tests/ch9/suite/cases/27_struct_fields.c	7\n	7\n	PASS	0	0	0	0	—	tests/final/ch9/suite/27_struct_fields/program.asm	tests/final/ch9/suite/27_struct_fields/compile.log	tests/final/ch9/suite/27_struct_fields/vm.log	—
+CH9	28_scanf_int	tests/ch9/suite/cases/28_scanf_int.c	17\n	17\n	PASS	0	0	0	0	tests/ch9/suite/inputs/28_scanf_int.txt	tests/final/ch9/suite/28_scanf_int/program.asm	tests/final/ch9/suite/28_scanf_int/compile.log	tests/final/ch9/suite/28_scanf_int/vm.log	—
+CH9	29_scanf_float	tests/ch9/suite/cases/29_scanf_float.c	2.5\n	2.500000\n	PASS	0	0	0	0	tests/ch9/suite/inputs/29_scanf_float.txt	tests/final/ch9/suite/29_scanf_float/program.asm	tests/final/ch9/suite/29_scanf_float/compile.log	tests/final/ch9/suite/29_scanf_float/vm.log	—
+CH9	30_scanf_char	tests/ch9/suite/cases/30_scanf_char.c	K\n	K\n	PASS	0	0	0	0	tests/ch9/suite/inputs/30_scanf_char.txt	tests/final/ch9/suite/30_scanf_char/program.asm	tests/final/ch9/suite/30_scanf_char/compile.log	tests/final/ch9/suite/30_scanf_char/vm.log	—
+CH9	31_scanf_string	tests/ch9/suite/cases/31_scanf_string.c	hello\n	hello\n	PASS	0	0	0	0	tests/ch9/suite/inputs/31_scanf_string.txt	tests/final/ch9/suite/31_scanf_string/program.asm	tests/final/ch9/suite/31_scanf_string/compile.log	tests/final/ch9/suite/31_scanf_string/vm.log	—
+CH9	32_malloc_pointer	tests/ch9/suite/cases/32_malloc_pointer.c	19\n	19\n	PASS	0	0	0	0	—	tests/final/ch9/suite/32_malloc_pointer/program.asm	tests/final/ch9/suite/32_malloc_pointer/compile.log	tests/final/ch9/suite/32_malloc_pointer/vm.log	—
+CH9	33_missing_semicolon	tests/ch9/suite/cases/33_missing_semicolon.c	컴파일 종료 코드 비0, syntax error	line 3: syntax error near x	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/suite/33_missing_semicolon/compile.log	—	—
+CH9	34_undeclared	tests/ch9/suite/cases/34_undeclared.c	컴파일 종료 코드 비0, undefined identifier missing	line 2: syntax error: undefined identifier missing near missing	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/suite/34_undeclared/compile.log	—	—
+CH9	35_invalid_break	tests/ch9/suite/cases/35_invalid_break.c	컴파일 종료 코드 비0, break statement not within	*** semantic error at line 2: break statement not within a loop	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/suite/35_invalid_break/compile.log	—	—
+CH9	23_switch	tests/ch9/suite/cases/23_switch.c	20\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 정상 실행을 기대하는 과거 케이스
+초기화	01_local_scalars	tests/ch9/initializers/cases/01_local_scalars.c	7,Q\n	7,Q\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/01_local_scalars/program.asm	tests/final/ch9/initializers/01_local_scalars/compile.log	tests/final/ch9/initializers/01_local_scalars/vm.log	—
+초기화	02_local_float	tests/ch9/initializers/cases/02_local_float.c	3.75\n	3.750000\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/02_local_float/program.asm	tests/final/ch9/initializers/02_local_float/compile.log	tests/final/ch9/initializers/02_local_float/vm.log	—
+초기화	03_local_partial_array	tests/ch9/initializers/cases/03_local_partial_array.c	28,4\n	28,4\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/03_local_partial_array/program.asm	tests/final/ch9/initializers/03_local_partial_array/compile.log	tests/final/ch9/initializers/03_local_partial_array/vm.log	—
+초기화	04_local_function_expression	tests/ch9/initializers/cases/04_local_function_expression.c	17\n	17\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/04_local_function_expression/program.asm	tests/final/ch9/initializers/04_local_function_expression/compile.log	tests/final/ch9/initializers/04_local_function_expression/vm.log	—
+초기화	05_multidimensional	tests/ch9/initializers/cases/05_multidimensional.c	3,0,0,5,0,0\n	3,0,0,5,0,0\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/05_multidimensional/program.asm	tests/final/ch9/initializers/05_multidimensional/compile.log	tests/final/ch9/initializers/05_multidimensional/vm.log	—
+초기화	06_struct_initializer	tests/ch9/initializers/cases/06_struct_initializer.c	G,11,0,L,22,0\n	G,11,0,L,22,0\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/06_struct_initializer/program.asm	tests/final/ch9/initializers/06_struct_initializer/compile.log	tests/final/ch9/initializers/06_struct_initializer/vm.log	—
+초기화	07_global_constants	tests/ch9/initializers/cases/07_global_constants.c	12,Z,4,3,4,14\n	12,Z,4,3,4,14\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/07_global_constants/program.asm	tests/final/ch9/initializers/07_global_constants/compile.log	tests/final/ch9/initializers/07_global_constants/vm.log	—
+초기화	08_global_float	tests/ch9/initializers/cases/08_global_float.c	3.750000,-2.250000,1\n	3.750000,-2.250000,1\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/08_global_float/program.asm	tests/final/ch9/initializers/08_global_float/compile.log	tests/final/ch9/initializers/08_global_float/vm.log	—
+초기화	09_global_arrays	tests/ch9/initializers/cases/09_global_arrays.c	-1,6,0,A,B,0,1.500000,-1.750000,0.000000\n	-1,6,0,A,B,0,1.500000,-1.750000,0.000000\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/09_global_arrays/program.asm	tests/final/ch9/initializers/09_global_arrays/compile.log	tests/final/ch9/initializers/09_global_arrays/vm.log	—
+초기화	10_global_pointers	tests/ch9/initializers/cases/10_global_pointers.c	4,9,hello,1\n	4,9,hello,1\n	PASS	0	0	0	0	—	tests/final/ch9/initializers/10_global_pointers/program.asm	tests/final/ch9/initializers/10_global_pointers/compile.log	tests/final/ch9/initializers/10_global_pointers/vm.log	—
+초기화	11_nonconstant_global	tests/ch9/initializers/cases/11_nonconstant_global.c	컴파일 종료 코드 비0, not implemented global initializer constant	*** error at line 2: not implemented global initializer constant for code generation	PASS	1	미실행	비0	미실행	—	tests/final/ch9/initializers/11_nonconstant_global/program.asm	tests/final/ch9/initializers/11_nonconstant_global/compile.log	—	—
+초기화	12_string_array_initializer	tests/ch9/initializers/cases/12_string_array_initializer.c	컴파일 종료 코드 비0, not implemented aggregate initializer	*** error at line 2: not implemented aggregate initializer for code generation	PASS	1	미실행	비0	미실행	—	tests/final/ch9/initializers/12_string_array_initializer/program.asm	tests/final/ch9/initializers/12_string_array_initializer/compile.log	—	—
+STX 제거	01_chain	tests/ch9/stx_removal/cases/01_chain.c	7,7,7,8\n	7,7,7,8\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/01_chain/program.asm	tests/final/ch9/stx_removal/01_chain/compile.log	tests/final/ch9/stx_removal/01_chain/vm.log	—
+STX 제거	02_prefix_values	tests/ch9/stx_removal/cases/02_prefix_values.c	6,5,5\n	6,5,5\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/02_prefix_values/program.asm	tests/final/ch9/stx_removal/02_prefix_values/compile.log	tests/final/ch9/stx_removal/02_prefix_values/vm.log	—
+STX 제거	03_assignment_effects	tests/ch9/stx_removal/cases/03_assignment_effects.c	42,42,11,1,3\n	42,42,11,1,3\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/03_assignment_effects/program.asm	tests/final/ch9/stx_removal/03_assignment_effects/compile.log	tests/final/ch9/stx_removal/03_assignment_effects/vm.log	—
+STX 제거	04_prefix_lvalue_effects	tests/ch9/stx_removal/cases/04_prefix_lvalue_effects.c	11,19,1,1,11,19\n	11,19,1,1,11,19\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/04_prefix_lvalue_effects/program.asm	tests/final/ch9/stx_removal/04_prefix_lvalue_effects/compile.log	tests/final/ch9/stx_removal/04_prefix_lvalue_effects/vm.log	—
+STX 제거	05_postfix_lvalue_effects	tests/ch9/stx_removal/cases/05_postfix_lvalue_effects.c	10,20,2,11,19,30,40\n	10,20,2,11,19,30,40\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/05_postfix_lvalue_effects/program.asm	tests/final/ch9/stx_removal/05_postfix_lvalue_effects/compile.log	tests/final/ch9/stx_removal/05_postfix_lvalue_effects/vm.log	—
+STX 제거	06_pointer_updates	tests/ch9/stx_removal/cases/06_pointer_updates.c	33,22,22,33,22\n	33,22,22,33,22\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/06_pointer_updates/program.asm	tests/final/ch9/stx_removal/06_pointer_updates/compile.log	tests/final/ch9/stx_removal/06_pointer_updates/vm.log	—
+STX 제거	07_recursive_rhs	tests/ch9/stx_removal/cases/07_recursive_rhs.c	55,26\n	55,26\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/07_recursive_rhs/program.asm	tests/final/ch9/stx_removal/07_recursive_rhs/compile.log	tests/final/ch9/stx_removal/07_recursive_rhs/vm.log	—
+STX 제거	08_float_values	tests/ch9/stx_removal/cases/08_float_values.c	1.500000,2.500000,2.500000,1.500000\n	1.500000,2.500000,2.500000,1.500000\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/08_float_values/program.asm	tests/final/ch9/stx_removal/08_float_values/compile.log	tests/final/ch9/stx_removal/08_float_values/vm.log	—
+STX 제거	09_byte_values	tests/ch9/stx_removal/cases/09_byte_values.c	A,B,B,A,A\n	A,B,B,A,A\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/09_byte_values/program.asm	tests/final/ch9/stx_removal/09_byte_values/compile.log	tests/final/ch9/stx_removal/09_byte_values/vm.log	—
+STX 제거	10_field_assignment	tests/ch9/stx_removal/cases/10_field_assignment.c	7,12,12\n	7,12,12\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/10_field_assignment/program.asm	tests/final/ch9/stx_removal/10_field_assignment/compile.log	tests/final/ch9/stx_removal/10_field_assignment/vm.log	—
+STX 제거	11_repeated_assignments	tests/ch9/stx_removal/cases/11_repeated_assignments.c	24000,24000\n	24000,24000\n	PASS	0	0	0	0	—	tests/final/ch9/stx_removal/11_repeated_assignments/program.asm	tests/final/ch9/stx_removal/11_repeated_assignments/compile.log	tests/final/ch9/stx_removal/11_repeated_assignments/vm.log	—
+STX 제거	12_aggregate_diagnostic	tests/ch9/stx_removal/cases/12_aggregate_diagnostic.c	컴파일 종료 코드 비0, not implemented aggregate assignment	*** error at line 9: not implemented aggregate assignment for code generation	PASS	1	미실행	비0	미실행	—	tests/final/ch9/stx_removal/12_aggregate_diagnostic/program.asm	tests/final/ch9/stx_removal/12_aggregate_diagnostic/compile.log	—	—
+재귀 타입	01_self_pointer	tests/ch9/type_recursion/cases/01_self_pointer.c	8,4,4,7\n	8,4,4,7\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/01_self_pointer/program.asm	tests/final/ch9/type_recursion/01_self_pointer/compile.log	tests/final/ch9/type_recursion/01_self_pointer/vm.log	—
+재귀 타입	02_mutual_pointers	tests/ch9/type_recursion/cases/02_mutual_pointers.c	8,12,9,3\n	8,12,9,3\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/02_mutual_pointers/program.asm	tests/final/ch9/type_recursion/02_mutual_pointers/compile.log	tests/final/ch9/type_recursion/02_mutual_pointers/vm.log	—
+재귀 타입	03_pointer_array_cycle	tests/ch9/type_recursion/cases/03_pointer_array_cycle.c	8,20,16,23\n	8,20,16,23\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/03_pointer_array_cycle/program.asm	tests/final/ch9/type_recursion/03_pointer_array_cycle/compile.log	tests/final/ch9/type_recursion/03_pointer_array_cycle/vm.log	—
+재귀 타입	04_pointer_only_definition	tests/ch9/type_recursion/cases/04_pointer_only_definition.c	4,12\n	4,12\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/04_pointer_only_definition/program.asm	tests/final/ch9/type_recursion/04_pointer_only_definition/compile.log	tests/final/ch9/type_recursion/04_pointer_only_definition/vm.log	—
+재귀 타입	05_layout_cache	tests/ch9/type_recursion/cases/05_layout_cache.c	16,4,4,4,12,24,3,9\n	16,4,4,4,12,24,3,9\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/05_layout_cache/program.asm	tests/final/ch9/type_recursion/05_layout_cache/compile.log	tests/final/ch9/type_recursion/05_layout_cache/vm.log	—
+재귀 타입	06_recursive_function	tests/ch9/type_recursion/cases/06_recursive_function.c	8,12\n	8,12\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/06_recursive_function/program.asm	tests/final/ch9/type_recursion/06_recursive_function/compile.log	tests/final/ch9/type_recursion/06_recursive_function/vm.log	—
+재귀 타입	07_direct_value_cycle	tests/ch9/type_recursion/cases/07_direct_value_cycle.c	컴파일 종료 코드 비0, recursive type requires a complete object size	*** semantic error at line 1: recursive type requires a complete object size\n*** semantic error at line 3: illegal type in struct or union field	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/type_recursion/07_direct_value_cycle/compile.log	—	—
+재귀 타입	08_array_value_cycle	tests/ch9/type_recursion/cases/08_array_value_cycle.c	컴파일 종료 코드 비0, recursive type requires a complete object size	*** semantic error at line 1: recursive type requires a complete object size	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/type_recursion/08_array_value_cycle/compile.log	—	—
+재귀 타입	09_mutual_value_arrays	tests/ch9/type_recursion/cases/09_mutual_value_arrays.c	컴파일 종료 코드 비0, recursive type requires a complete object size	*** semantic error at line 1: recursive type requires a complete object size	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/type_recursion/09_mutual_value_arrays/compile.log	—	—
+재귀 타입	10_invalid_pointer_target	tests/ch9/type_recursion/cases/10_invalid_pointer_target.c	컴파일 종료 코드 비0, recursive type requires a complete object size	*** semantic error at line 1: recursive type requires a complete object size	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/type_recursion/10_invalid_pointer_target/compile.log	—	—
+재귀 타입	11_sizeof_cycle	tests/ch9/type_recursion/cases/11_sizeof_cycle.c	컴파일 종료 코드 비0, recursive type requires a complete object size	*** semantic error at line 1: recursive type requires a complete object size\n*** semantic error at line 2: illegal array size of type	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/type_recursion/11_sizeof_cycle/compile.log	—	—
+재귀 타입	12_sizeof_dependencies	tests/ch9/type_recursion/cases/12_sizeof_dependencies.c	16,4,20,4\n	16,4,20,4\n	PASS	0	0	0	0	—	tests/final/ch9/type_recursion/12_sizeof_dependencies/program.asm	tests/final/ch9/type_recursion/12_sizeof_dependencies/compile.log	tests/final/ch9/type_recursion/12_sizeof_dependencies/vm.log	—
+switch 미지원	01_unsupported_switch	tests/ch9/switch_removal/cases/01_unsupported_switch.c	컴파일 종료 코드 비0, switch statement is not supported	*** semantic error at line 7: switch statement is not supported	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/switch_removal/01_unsupported_switch/compile.log	—	—
+switch 미지원	02_unsupported_case	tests/ch9/switch_removal/cases/02_unsupported_case.c	컴파일 종료 코드 비0, case label is not supported	*** semantic error at line 4: case label is not supported (case label not within a switch statement)	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/switch_removal/02_unsupported_case/compile.log	—	—
+switch 미지원	03_unsupported_default	tests/ch9/switch_removal/cases/03_unsupported_default.c	컴파일 종료 코드 비0, default label is not supported	*** semantic error at line 4: default label is not supported	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/switch_removal/03_unsupported_default/compile.log	—	—
+switch 미지원	04_nested_loop_control	tests/ch9/switch_removal/cases/04_nested_loop_control.c	248,3,4\n	248,3,4\n	PASS	0	0	0	0	—	tests/final/ch9/switch_removal/04_nested_loop_control/program.asm	tests/final/ch9/switch_removal/04_nested_loop_control/compile.log	tests/final/ch9/switch_removal/04_nested_loop_control/vm.log	—
+switch 미지원	05_do_while_control	tests/ch9/switch_removal/cases/05_do_while_control.c	5,4\n	5,4\n	PASS	0	0	0	0	—	tests/final/ch9/switch_removal/05_do_while_control/program.asm	tests/final/ch9/switch_removal/05_do_while_control/compile.log	tests/final/ch9/switch_removal/05_do_while_control/vm.log	—
+switch 미지원	06_continue_outside_loop	tests/ch9/switch_removal/cases/06_continue_outside_loop.c	컴파일 종료 코드 비0, continue statement not within a loop	*** semantic error at line 3: continue statement not within a loop	PASS	1	미실행	비0	미실행	—	—	tests/final/ch9/switch_removal/06_continue_outside_loop/compile.log	—	—
+과거 switch	01_match_break	tests/ch9/switches/cases/01_match_break.c	20\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	02_default	tests/ch9/switches/cases/02_default.c	77\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	03_no_default	tests/ch9/switches/cases/03_no_default.c	8\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	04_fall_through	tests/ch9/switches/cases/04_fall_through.c	7\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	05_default_first	tests/ch9/switches/cases/05_default_first.c	20,90\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	06_selector_once	tests/ch9/switches/cases/06_selector_once.c	20,3\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	07_nested	tests/ch9/switches/cases/07_nested.c	20\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	08_loop_control	tests/ch9/switches/cases/08_loop_control.c	64,7\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	09_recursive_selector	tests/ch9/switches/cases/09_recursive_selector.c	2,4,9\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	10_case_constants_and_stack	tests/ch9/switches/cases/10_case_constants_and_stack.c	48000\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	11_control_body_labels	tests/ch9/switches/cases/11_control_body_labels.c	11,22,16,18,20\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	12_char_selector_and_layout	tests/ch9/switches/cases/12_char_selector_and_layout.c	20,11,layout\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	13_duplicate_case	tests/ch9/switches/cases/13_duplicate_case.c	duplicate case label	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	14_duplicate_default	tests/ch9/switches/cases/14_duplicate_default.c	duplicate default label	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	15_case_table_limit	tests/ch9/switches/cases/15_case_table_limit.c	too many switch labels	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+과거 switch	16_reused_char_selector	tests/ch9/switches/cases/16_reused_char_selector.c	256,20\n	미실행	EXCLUDED	—	—	—	—	—	—	—	—	switch 코드 생성에 의존한 정상 동작 또는 중복·표 한도 진단
+VM	default_output	tests/ch9/smoke.c	start execution\nresult=42\nend execution\n	start execution\nresult=42\nend execution\n	PASS	0	0	0	0	—	tests/final/vm/default_output/program.asm	tests/final/vm/default_output/compile.log	tests/final/vm/default_output/vm.log	—
+VM	explicit_output	tests/ch9/smoke.c	start execution\nresult=42\nend execution\n	start execution\nresult=42\nend execution\n	PASS	0	0	0	0	—	tests/final/vm/explicit_output/program.asm	tests/final/vm/explicit_output/compile.log	tests/final/vm/explicit_output/vm.log	—
+VM	interpreter_smoke	interpreter/smoke.asm	start execution\nresult=42\nend execution\n	start execution\nresult=42\nend execution\n	PASS	—	0	—	0	—	interpreter/smoke.asm	—	tests/final/vm/interpreter_smoke/vm.log	—
+VM	ldi-a0	tests/ch9/operands/ldi-a0.asm	start execution\nresult=42\nend execution\n	start execution\nresult=42\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/ldi-a0.asm	—	tests/final/vm/ldi-a0/vm.log	기존 VM 수동 작성 입력
+VM	ldi-a1	tests/ch9/operands/ldi-a1.asm	start execution\nresult=42\nend execution\n	start execution\nresult=42\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/ldi-a1.asm	—	tests/final/vm/ldi-a1/vm.log	기존 VM 수동 작성 입력
+VM	ldi-a2	tests/ch9/operands/ldi-a2.asm	start execution\nruntime error at pc 4 : illegal operand\n	start execution\nruntime error at pc 4 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/ldi-a2.asm	—	tests/final/vm/ldi-a2/vm.log	기존 VM 수동 작성 입력
+VM	ldi-a-neg1	tests/ch9/operands/ldi-a-neg1.asm	start execution\nruntime error at pc 4 : illegal operand\n	start execution\nruntime error at pc 4 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/ldi-a-neg1.asm	—	tests/final/vm/ldi-a-neg1/vm.log	기존 VM 수동 작성 입력
+VM	ldx-a0	tests/ch9/operands/ldx-a0.asm	start execution\naddr=48 result=42\nend execution\n	start execution\naddr=48 result=42\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/ldx-a0.asm	—	tests/final/vm/ldx-a0/vm.log	기존 VM 수동 작성 입력
+VM	ldx-a1	tests/ch9/operands/ldx-a1.asm	start execution\naddr=48 result=42\nend execution\n	start execution\naddr=48 result=42\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/ldx-a1.asm	—	tests/final/vm/ldx-a1/vm.log	기존 VM 수동 작성 입력
+VM	ldx-a2	tests/ch9/operands/ldx-a2.asm	start execution\nruntime error at pc 4 : illegal operand\n	start execution\nruntime error at pc 4 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/ldx-a2.asm	—	tests/final/vm/ldx-a2/vm.log	기존 VM 수동 작성 입력
+VM	ldx-a-neg1	tests/ch9/operands/ldx-a-neg1.asm	start execution\nruntime error at pc 4 : illegal operand\n	start execution\nruntime error at pc 4 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/ldx-a-neg1.asm	—	tests/final/vm/ldx-a-neg1/vm.log	기존 VM 수동 작성 입력
+VM	sto-a0	tests/ch9/operands/sto-a0.asm	start execution\nstored=42 next=99\nend execution\n	start execution\nstored=42 next=99\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/sto-a0.asm	—	tests/final/vm/sto-a0/vm.log	기존 VM 수동 작성 입력
+VM	sto-a1	tests/ch9/operands/sto-a1.asm	start execution\nstored=42 next=99\nend execution\n	start execution\nstored=42 next=99\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/sto-a1.asm	—	tests/final/vm/sto-a1/vm.log	기존 VM 수동 작성 입력
+VM	sto-a2	tests/ch9/operands/sto-a2.asm	start execution\nruntime error at pc 5 : illegal operand\n	start execution\nruntime error at pc 5 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/sto-a2.asm	—	tests/final/vm/sto-a2/vm.log	기존 VM 수동 작성 입력
+VM	sto-a-neg1	tests/ch9/operands/sto-a-neg1.asm	start execution\nruntime error at pc 5 : illegal operand\n	start execution\nruntime error at pc 5 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/sto-a-neg1.asm	—	tests/final/vm/sto-a-neg1/vm.log	기존 VM 수동 작성 입력
+VM	stx-a0	tests/ch9/operands/stx-a0.asm	start execution\nvalue=42 stored=42 next=99\nend execution\n	start execution\nvalue=42 stored=42 next=99\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/stx-a0.asm	—	tests/final/vm/stx-a0/vm.log	기존 VM 수동 작성 입력
+VM	stx-a1	tests/ch9/operands/stx-a1.asm	start execution\nvalue=42 stored=42 next=99\nend execution\n	start execution\nvalue=42 stored=42 next=99\nend execution\n	PASS	—	0	—	0	—	tests/ch9/operands/stx-a1.asm	—	tests/final/vm/stx-a1/vm.log	기존 VM 수동 작성 입력
+VM	stx-a2	tests/ch9/operands/stx-a2.asm	start execution\nruntime error at pc 5 : illegal operand\n	start execution\nruntime error at pc 5 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/stx-a2.asm	—	tests/final/vm/stx-a2/vm.log	기존 VM 수동 작성 입력
+VM	stx-a-neg1	tests/ch9/operands/stx-a-neg1.asm	start execution\nruntime error at pc 5 : illegal operand\n	start execution\nruntime error at pc 5 : illegal operand\n	PASS	—	1	—	1	—	tests/ch9/operands/stx-a-neg1.asm	—	tests/final/vm/stx-a-neg1/vm.log	기존 VM 수동 작성 입력

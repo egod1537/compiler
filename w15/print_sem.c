@@ -282,26 +282,26 @@ void prt_sem_A_TYPE(A_TYPE *t, int s) {
     printf("(void)\n");
   else if (t->kind == T_NULL)
     printf("(null)\n");
-  else if (t->prt == FALSE)
+  else if (t->prt)
     printf("(DONE:%p)\n", (void *)t);
   else
     switch (t->kind) {
     case T_ENUM:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("ENUM\n");
       print_space(s);
       printf("|  ENUMERATORS\n");
       prt_sem_A_ID_LIST(t->field, s + 2);
       break;
     case T_POINTER:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("POINTER\n");
       print_space(s);
       printf("|  ELEMENT_TYPE\n");
       prt_sem_A_TYPE(t->element_type, s + 2);
       break;
     case T_ARRAY:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("ARRAY\n");
       print_space(s);
       printf("|  INDEX\n");
@@ -311,21 +311,21 @@ void prt_sem_A_TYPE(A_TYPE *t, int s) {
       prt_sem_A_TYPE(t->element_type, s + 2);
       break;
     case T_STRUCT:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("STRUCT\n");
       print_space(s);
       printf("|  FIELD\n");
       prt_sem_A_ID_LIST(t->field, s + 2);
       break;
     case T_UNION:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("UNION\n");
       print_space(s);
       printf("|  FIELD\n");
       prt_sem_A_ID_LIST(t->field, s + 2);
       break;
     case T_FUNC:
-      t->prt = FALSE;
+      t->prt = TRUE;
       printf("FUNCTION\n");
       print_space(s);
       printf("|  PARAMETER\n");
