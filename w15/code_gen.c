@@ -188,7 +188,7 @@ void gen_expression(A_NODE *node) {
       }
       break;
     case ID_ENUM_LITERAL:
-      gen_code_i(LITI, 0, id->init);
+      gen_code_i(LITI, 0, NODE_TO_INT(id->init));
       break;
     default:
       gen_error(11, node->line);
@@ -196,17 +196,17 @@ void gen_expression(A_NODE *node) {
     }
     break;
   case N_EXP_INT_CONST:
-    gen_code_i(LITI, 0, node->clink);
+    gen_code_i(LITI, 0, NODE_TO_INT(node->clink));
     break;
   case N_EXP_FLOAT_CONST:
-    i = node->clink;
+    i = NODE_TO_INT(node->clink);
     gen_code_i(LOD, 0, literal_table[i].addr);
     break;
   case N_EXP_CHAR_CONST:
-    gen_code_i(LITI, 0, node->clink);
+    gen_code_i(LITI, 0, NODE_TO_INT(node->clink));
     break;
   case N_EXP_STRING_LITERAL:
-    i = node->clink;
+    i = NODE_TO_INT(node->clink);
     gen_code_i(LDA, 0, literal_table[i].addr);
     break;
   case N_EXP_ARRAY:
@@ -376,10 +376,10 @@ void gen_expression(A_NODE *node) {
       gen_code_i(LDI, 0, i % 4 ? i / 4 + 1 : i / 4);
     break;
   case N_EXP_SIZE_EXP:
-    gen_code_i(LITI, 0, node->clink);
+    gen_code_i(LITI, 0, NODE_TO_INT(node->clink));
     break;
   case N_EXP_SIZE_TYPE:
-    gen_code_i(LITI, 0, node->clink);
+    gen_code_i(LITI, 0, NODE_TO_INT(node->clink));
     break;
   case N_EXP_CAST:
     gen_expression(node->rlink);
@@ -649,7 +649,7 @@ void gen_statement(A_NODE *node, int cont_label, int break_label, A_SWITCH sw[],
     if (sw) {
       *sn = *sn + 1;
       sw[*sn].kind = SW_VALUE;
-      sw[*sn].val = node->llink;
+      sw[*sn].val = NODE_TO_INT(node->llink);
       sw[*sn].label = l1 = get_label();
       gen_label_number(l1);
     } else

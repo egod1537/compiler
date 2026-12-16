@@ -737,51 +737,15 @@ code_gen.c:179:18: warning: passing arguments to 'gen_error' without a prototype
 code_gen.c:186:18: warning: passing arguments to 'gen_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
   186 |         gen_error(11, id->line);
       |                  ^
-code_gen.c:191:27: error: incompatible pointer to integer conversion passing 'A_NODE *' (aka 'struct s_node *') to parameter of type 'int' [-Wint-conversion]
-  191 |       gen_code_i(LITI, 0, id->init);
-      |                           ^~~~~~~~
-code_gen.c:104:33: note: passing argument to parameter here
-  104 | void gen_code_i(OPCODE, int, int);
-      |                                 ^
 code_gen.c:194:16: warning: passing arguments to 'gen_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
   194 |       gen_error(11, node->line);
       |                ^
-code_gen.c:199:25: error: incompatible pointer to integer conversion passing 'struct s_node *' to parameter of type 'int' [-Wint-conversion]
-  199 |     gen_code_i(LITI, 0, node->clink);
-      |                         ^~~~~~~~~~~
-code_gen.c:104:33: note: passing argument to parameter here
-  104 | void gen_code_i(OPCODE, int, int);
-      |                                 ^
-code_gen.c:202:7: error: incompatible pointer to integer conversion assigning to 'int' from 'struct s_node *' [-Wint-conversion]
-  202 |     i = node->clink;
-      |       ^ ~~~~~~~~~~~
-code_gen.c:206:25: error: incompatible pointer to integer conversion passing 'struct s_node *' to parameter of type 'int' [-Wint-conversion]
-  206 |     gen_code_i(LITI, 0, node->clink);
-      |                         ^~~~~~~~~~~
-code_gen.c:104:33: note: passing argument to parameter here
-  104 | void gen_code_i(OPCODE, int, int);
-      |                                 ^
-code_gen.c:209:7: error: incompatible pointer to integer conversion assigning to 'int' from 'struct s_node *' [-Wint-conversion]
-  209 |     i = node->clink;
-      |       ^ ~~~~~~~~~~~
 code_gen.c:244:14: warning: passing arguments to 'gen_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
   244 |     gen_error(24, node->line, "N_EXP_STRUCT");
       |              ^
 code_gen.c:262:8: warning: incompatible pointer types assigning to 'A_ID *' (aka 'struct s_id *') from 'struct s_node *' [-Wincompatible-pointer-types]
   262 |     id = node->rlink;
       |        ^ ~~~~~~~~~~~
-code_gen.c:379:25: error: incompatible pointer to integer conversion passing 'struct s_node *' to parameter of type 'int' [-Wint-conversion]
-  379 |     gen_code_i(LITI, 0, node->clink);
-      |                         ^~~~~~~~~~~
-code_gen.c:104:33: note: passing argument to parameter here
-  104 | void gen_code_i(OPCODE, int, int);
-      |                                 ^
-code_gen.c:382:25: error: incompatible pointer to integer conversion passing 'struct s_node *' to parameter of type 'int' [-Wint-conversion]
-  382 |     gen_code_i(LITI, 0, node->clink);
-      |                         ^~~~~~~~~~~
-code_gen.c:104:33: note: passing argument to parameter here
-  104 | void gen_code_i(OPCODE, int, int);
-      |                                 ^
 code_gen.c:389:7: warning: add explicit braces to avoid dangling else [-Wdangling-else]
   389 |       else if (isFloatType(node->rlink->type))
       |       ^
@@ -825,9 +789,6 @@ code_gen.c:636:14: warning: a function declaration without a prototype is deprec
   636 | int get_label() {
       |              ^
       |               void
-code_gen.c:652:19: error: incompatible pointer to integer conversion assigning to 'int' from 'struct s_node *' [-Wint-conversion]
-  652 |       sw[*sn].val = node->llink;
-      |                   ^ ~~~~~~~~~~~
 code_gen.c:656:16: warning: passing arguments to 'gen_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
   656 |       gen_error(21, node->line);
       |                ^
@@ -897,5 +858,4 @@ code_gen.c:110:6: warning: a function declaration without a prototype is depreca
 code_gen.c:849:6: note: conflicting prototype is here
   849 | void gen_error(int i, int ll, char *s) {
       |      ^
-51 warnings and 8 errors generated.
-make: *** [code_gen.o] Error 1
+51 warnings generated.
