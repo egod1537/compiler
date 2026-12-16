@@ -1,0 +1,51 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_03/07_short_circuit/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	14
+   6:  L2	21
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LITI	0,0
+   9:  JPCR	0,14
+  10:  LDA	1,12
+  11:  LDX	0,1
+  12:  INCI	0,0
+  13:  STX	0,1
+  14:  POP	0,1
+  15:  LITI	0,1
+  16:  JPTR	0,21
+  17:  LDA	1,12
+  18:  LDX	0,1
+  19:  INCI	0,0
+  20:  STX	0,1
+  21:  POP	0,1
+  22:  INT	0,12
+  23:  LDA	0,12
+  24:  LOD	1,12
+  25:  POP	0,5
+  26:  ADDR	0,-1
+  27:  CAL	0,0
+  28:  LDA	1,-4
+  29:  LITI	0,0
+  30:  STO	0,1
+  31:  RET	0,0
+  32:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+0
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

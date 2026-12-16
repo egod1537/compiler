@@ -1,0 +1,68 @@
+$ ./interpreter/a.out tests/ch9/switches/artifacts/02_default/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	27
+   6:  L3	11
+   7:  L2	36
+   8:  L4	16
+   9:  L5	21
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  STO	0,1
+   7:  LDA	0,20
+   8:  LITI	0,9
+   9:  STO	0,1
+  10:  JMP	0,27
+  11:  LDA	1,12
+  12:  LITI	0,11
+  13:  STX	0,1
+  14:  POP	0,1
+  15:  JMP	0,36
+  16:  LDA	1,12
+  17:  LITI	0,22
+  18:  STX	0,1
+  19:  POP	0,1
+  20:  JMP	0,36
+  21:  LDA	1,12
+  22:  LITI	0,77
+  23:  STX	0,1
+  24:  POP	0,1
+  25:  JMP	0,36
+  26:  JMP	0,36
+  27:  LOD	0,20
+  28:  LITI	0,1
+  29:  EQLI	0,0
+  30:  JPT	0,11
+  31:  LOD	0,20
+  32:  LITI	0,2
+  33:  EQLI	0,0
+  34:  JPT	0,16
+  35:  JMP	0,21
+  36:  INT	0,12
+  37:  LDA	0,12
+  38:  LOD	1,12
+  39:  POP	0,5
+  40:  ADDR	0,-1
+  41:  CAL	0,0
+  42:  LDA	1,-4
+  43:  LITI	0,0
+  44:  STO	0,1
+  45:  RET	0,0
+  46:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+77
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

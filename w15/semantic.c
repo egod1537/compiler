@@ -462,7 +462,7 @@ int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
       semantic_error(71, node->line);
     lit = getTypeAndValueOfExpression(node->llink);
     if (isIntegralType(lit.type))
-      node->llink = INT_TO_NODE(lit.value.i);
+      node->llink = INT_TO_NODE(lit.type == char_type ? lit.value.c : lit.value.i);
     else
       semantic_error(51, node->line);
     local_size = sem_statement(node->rlink, addr, ret, sw, brk, cnt);

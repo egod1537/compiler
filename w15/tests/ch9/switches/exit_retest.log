@@ -1,0 +1,813 @@
+Step 9 최종 클린 빌드 후 기존 종료 및 단일 워드 피연산자 회귀
+
+[기본 출력]
+
+$ ./parser tests/ch9/smoke.c
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+생성 ASM 전문
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 12
+	     LITI   0, 40
+	     LITI   0, 2
+	     ADDI   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "result=%d\n"
+
+보존된 ASM과 바이트 비교 — 동일
+기대 종료 코드 0
+기대 실행 구간
+start execution
+result=42
+end execution
+
+
+$ ./interpreter/a.out a.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,12
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,40
+   7:  LITI	0,2
+   8:  ADDI	0,0
+   9:  POP	0,5
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+result=42
+end execution
+
+판정 — PASS
+
+[지정 출력]
+
+$ ./parser -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-step9-regression-_usuqu2z/smoke.asm tests/ch9/smoke.c
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+생성 ASM 전문
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 12
+	     LITI   0, 40
+	     LITI   0, 2
+	     ADDI   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "result=%d\n"
+
+보존된 ASM과 바이트 비교 — 동일
+기대 종료 코드 0
+기대 실행 구간
+start execution
+result=42
+end execution
+
+
+$ ./interpreter/a.out /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-step9-regression-_usuqu2z/smoke.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,12
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,40
+   7:  LITI	0,2
+   8:  ADDI	0,0
+   9:  POP	0,5
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+result=42
+end execution
+
+판정 — PASS
+
+[인터프리터 단독]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+result=42
+end execution
+
+
+$ ./interpreter/a.out interpreter/smoke.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,40
+   4:  LITI	0,2
+   5:  ADDI	0,0
+   6:  POP	0,5
+   7:  ADDR	0,-1
+   8:  CAL	0,0
+   9:  RET	0,0
+start execution
+result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+result=42
+end execution
+
+판정 — PASS
+
+[ldi-a0]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+result=42
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,0
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+result=42
+end execution
+
+판정 — PASS
+
+[ldi-a1]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+result=42
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,1
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+result=42
+end execution
+
+판정 — PASS
+
+[ldi-a2]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,2
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+판정 — PASS
+
+[ldi-a-neg1]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,-1
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+판정 — PASS
+LDI a0·a1 실행 구간 동등성 — PASS
+
+[ldx-a0]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+addr=48 result=42
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,0
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+addr=48 result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+addr=48 result=42
+end execution
+
+판정 — PASS
+
+[ldx-a1]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+addr=48 result=42
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,1
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+addr=48 result=42
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+addr=48 result=42
+end execution
+
+판정 — PASS
+
+[ldx-a2]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,2
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+판정 — PASS
+
+[ldx-a-neg1]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,-1
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+
+판정 — PASS
+LDX a0·a1 실행 구간 동등성 — PASS
+
+[sto-a0]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+stored=42 next=99
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,0
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+stored=42 next=99
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+stored=42 next=99
+end execution
+
+판정 — PASS
+
+[sto-a1]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+stored=42 next=99
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+stored=42 next=99
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+stored=42 next=99
+end execution
+
+판정 — PASS
+
+[sto-a2]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,2
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+판정 — PASS
+
+[sto-a-neg1]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,-1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+판정 — PASS
+STO a0·a1 실행 구간 동등성 — PASS
+
+[stx-a0]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,0
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+value=42 stored=42 next=99
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+
+판정 — PASS
+
+[stx-a1]
+기대 종료 코드 0
+기대 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+value=42 stored=42 next=99
+end execution
+
+[표준 오류]
+(없음)
+[종료 코드 0]
+실제 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+
+판정 — PASS
+
+[stx-a2]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,2
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+판정 — PASS
+
+[stx-a-neg1]
+기대 종료 코드 1
+기대 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,-1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+
+[표준 오류]
+(없음)
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+
+판정 — PASS
+STX a0·a1 실행 구간 동등성 — PASS
+
+회귀 판정 — PASS 19/19, FAIL 0/19
+a0·a1 동등성 — PASS 4/4

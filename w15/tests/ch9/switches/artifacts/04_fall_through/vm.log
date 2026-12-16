@@ -1,0 +1,64 @@
+$ ./interpreter/a.out tests/ch9/switches/artifacts/04_fall_through/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	24
+   6:  L3	11
+   7:  L4	17
+   8:  L2	33
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  STO	0,1
+   7:  LDA	0,20
+   8:  LITI	0,1
+   9:  STO	0,1
+  10:  JMP	0,24
+  11:  LDA	1,12
+  12:  LOD	1,12
+  13:  LITI	0,2
+  14:  ADDI	0,0
+  15:  STX	0,1
+  16:  POP	0,1
+  17:  LDA	1,12
+  18:  LOD	1,12
+  19:  LITI	0,5
+  20:  ADDI	0,0
+  21:  STX	0,1
+  22:  POP	0,1
+  23:  JMP	0,33
+  24:  LOD	0,20
+  25:  LITI	0,1
+  26:  EQLI	0,0
+  27:  JPT	0,11
+  28:  LOD	0,20
+  29:  LITI	0,2
+  30:  EQLI	0,0
+  31:  JPT	0,17
+  32:  JMP	0,33
+  33:  INT	0,12
+  34:  LDA	0,12
+  35:  LOD	1,12
+  36:  POP	0,5
+  37:  ADDR	0,-1
+  38:  CAL	0,0
+  39:  LDA	1,-4
+  40:  LITI	0,0
+  41:  STO	0,1
+  42:  RET	0,0
+  43:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+7
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

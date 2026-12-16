@@ -1,0 +1,41 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_03/03_local_assignment/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,7
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LDA	1,12
+   9:  LOD	1,12
+  10:  LITI	0,3
+  11:  MULI	0,0
+  12:  STX	0,1
+  13:  POP	0,1
+  14:  INT	0,12
+  15:  LDA	0,12
+  16:  LOD	1,12
+  17:  POP	0,5
+  18:  ADDR	0,-1
+  19:  CAL	0,0
+  20:  LDA	1,-4
+  21:  LITI	0,0
+  22:  STO	0,1
+  23:  RET	0,0
+  24:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+21
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

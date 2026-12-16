@@ -1,0 +1,4 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+10_case_constants_and_stack	음수·char·enum case, 24,000회 스택 균형	48000\n	832000\n	0	0	FAIL	vm_output
+12_char_selector_and_layout	char 선택자, 전역 초기화 및 문자열 배치 보존	20,11,layout\n	90,11,layout\n	0	0	FAIL	vm_output
+13_duplicate_case	음성: char와 int의 동일한 case 값	컴파일 종료 코드 비0, duplicate case label		0	미실행	FAIL	compiler_accepted_invalid

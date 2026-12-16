@@ -1,0 +1,45 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_03/14_function_call/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	11
+   5:  add	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,11
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,-4
+   5:  LOD	1,12
+   6:  LOD	1,16
+   7:  ADDI	0,0
+   8:  STO	0,1
+   9:  RET	0,0
+  10:  RET	0,0
+  11:  INT	0,12
+  12:  INT	0,12
+  13:  LDA	0,12
+  14:  INT	0,16
+  15:  LITI	0,9
+  16:  LITI	0,6
+  17:  POP	0,5
+  18:  ADDR	0,3
+  19:  CAL	0,0
+  20:  POP	0,5
+  21:  ADDR	0,-1
+  22:  CAL	0,0
+  23:  LDA	1,-4
+  24:  LITI	0,0
+  25:  STO	0,1
+  26:  RET	0,0
+  27:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+15
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

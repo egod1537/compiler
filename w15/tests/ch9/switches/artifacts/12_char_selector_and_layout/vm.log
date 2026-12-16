@@ -1,0 +1,70 @@
+$ ./interpreter/a.out tests/ch9/switches/artifacts/12_char_selector_and_layout/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	27
+   6:  L3	12
+   7:  L2	36
+   8:  L4	17
+   9:  L5	22
+========  code ==========
+   0:  INT	0,56
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,0
+   6:  STO	0,1
+   7:  LDA	0,52
+   8:  LDA	0,16
+   9:  LDIB	0,0
+  10:  STO	0,1
+  11:  JMP	0,27
+  12:  LDA	1,12
+  13:  LITI	0,10
+  14:  STX	0,1
+  15:  POP	0,1
+  16:  JMP	0,36
+  17:  LDA	1,12
+  18:  LITI	0,20
+  19:  STX	0,1
+  20:  POP	0,1
+  21:  JMP	0,36
+  22:  LDA	1,12
+  23:  LITI	0,90
+  24:  STX	0,1
+  25:  POP	0,1
+  26:  JMP	0,36
+  27:  LOD	0,52
+  28:  LITI	0,80
+  29:  EQLI	0,0
+  30:  JPT	0,12
+  31:  LOD	0,52
+  32:  LITI	0,81
+  33:  EQLI	0,0
+  34:  JPT	0,17
+  35:  JMP	0,22
+  36:  INT	0,12
+  37:  LDA	0,36
+  38:  LOD	1,12
+  39:  LOD	0,12
+  40:  LOD	0,20
+  41:  POP	0,7
+  42:  ADDR	0,-1
+  43:  CAL	0,0
+  44:  LDA	1,-4
+  45:  LITI	0,0
+  46:  STO	0,1
+  47:  RET	0,0
+  48:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+20,11,layout
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

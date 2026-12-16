@@ -1,0 +1,36 @@
+$ ./interpreter/a.out tests/ch9/switches/initializers_retest/02_local_float/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LOD	0,12
+   6:  LOD	0,16
+   7:  ADDF	0,0
+   8:  STO	0,1
+   9:  INT	0,12
+  10:  LDA	0,20
+  11:  LOD	1,12
+  12:  POP	0,5
+  13:  ADDR	0,-1
+  14:  CAL	0,0
+  15:  LDA	1,-4
+  16:  LITI	0,0
+  17:  STO	0,1
+  18:  RET	0,0
+  19:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+3.750000
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,82 @@
+[
+  {
+    "case": "01_match_break",
+    "feature": "일치하는 case 및 switch break",
+    "stdout": "20\n"
+  },
+  {
+    "case": "02_default",
+    "feature": "일치 없음 및 default 선택",
+    "stdout": "77\n"
+  },
+  {
+    "case": "03_no_default",
+    "feature": "일치 없음 및 default 없이 후속 실행",
+    "stdout": "8\n"
+  },
+  {
+    "case": "04_fall_through",
+    "feature": "case와 본문 끝에서 fall-through",
+    "stdout": "7\n"
+  },
+  {
+    "case": "05_default_first",
+    "feature": "앞쪽 default보다 일치 case 우선",
+    "stdout": "20,90\n"
+  },
+  {
+    "case": "06_selector_once",
+    "feature": "후위 증가 선택식 한 번 평가",
+    "stdout": "20,3\n"
+  },
+  {
+    "case": "07_nested",
+    "feature": "중첩 switch의 라벨·break 독립성",
+    "stdout": "20\n"
+  },
+  {
+    "case": "08_loop_control",
+    "feature": "반복문 속 switch의 break 및 continue",
+    "stdout": "64,7\n"
+  },
+  {
+    "case": "09_recursive_selector",
+    "feature": "선택식 평가 중 같은 switch 재귀 호출",
+    "stdout": "2,4,9\n"
+  },
+  {
+    "case": "10_case_constants_and_stack",
+    "feature": "음수·char·enum case, 24,000회 스택 균형",
+    "stdout": "48000\n"
+  },
+  {
+    "case": "11_control_body_labels",
+    "feature": "if/else, while, do, for 내부 case 라벨",
+    "stdout": "11,22,16,18,20\n"
+  },
+  {
+    "case": "12_char_selector_and_layout",
+    "feature": "char 선택자, 전역 초기화 및 문자열 배치 보존",
+    "stdout": "20,11,layout\n"
+  },
+  {
+    "case": "13_duplicate_case",
+    "feature": "음성: char와 int의 동일한 case 값",
+    "diagnostic": "duplicate case label"
+  },
+  {
+    "case": "14_duplicate_default",
+    "feature": "음성: 동일 switch의 두 default",
+    "diagnostic": "duplicate default label"
+  },
+  {
+    "case": "15_case_table_limit",
+    "feature": "음성: 1부터 사용하는 100칸 case 표의 한도 초과",
+    "diagnostic": "too many switch labels"
+  },
+  {
+    "case": "16_reused_char_selector",
+    "feature": "재사용한 스택의 지역 char 선택자를 바이트로 읽기",
+    "stdout": "256,20\n"
+  }
+]

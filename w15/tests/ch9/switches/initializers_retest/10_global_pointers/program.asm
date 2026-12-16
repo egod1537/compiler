@@ -1,0 +1,32 @@
+	      INT   0, 64
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 1
+.global_word 16 4
+.global_word 20 9
+.global_word 24 16
+.global_word 28 20
+.global_word 32 40
+.global_word 36 0
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 48
+	      LOD   0, 24
+	      LDI   0, 1
+	      LOD   0, 28
+	      LDI   0, 1
+	      LOD   0, 32
+	      LOD   0, 36
+	     LITI   0, 0
+	     EQLI   0, 0
+	      POP   0, 8
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    40  "hello"
+.literal    48  "%d,%d,%s,%d\n"

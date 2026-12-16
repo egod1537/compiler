@@ -1,0 +1,96 @@
+$ ./interpreter/a.out tests/ch9/switches/artifacts/09_recursive_selector/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	47
+   5:  choose	3
+   6:  L1	12
+   7:  L2	37
+   8:  L4	24
+   9:  L5	28
+  10:  L6	32
+  11:  L3	46
+========  code ==========
+   0:  INT	0,32
+   1:  SUP	0,47
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LOD	1,12
+   5:  LITI	0,0
+   6:  LEQI	0,0
+   7:  JPC	0,12
+   8:  LDA	1,-4
+   9:  LITI	0,0
+  10:  STO	0,1
+  11:  RET	0,0
+  12:  LDA	0,28
+  13:  INT	0,16
+  14:  LOD	1,12
+  15:  LITI	0,1
+  16:  SUBI	0,0
+  17:  POP	0,4
+  18:  ADDR	0,3
+  19:  CAL	0,0
+  20:  LITI	0,1
+  21:  ADDI	0,0
+  22:  STO	0,1
+  23:  JMP	0,37
+  24:  LDA	1,-4
+  25:  LITI	0,2
+  26:  STO	0,1
+  27:  RET	0,0
+  28:  LDA	1,-4
+  29:  LITI	0,4
+  30:  STO	0,1
+  31:  RET	0,0
+  32:  LDA	1,-4
+  33:  LITI	0,9
+  34:  STO	0,1
+  35:  RET	0,0
+  36:  JMP	0,46
+  37:  LOD	0,28
+  38:  LITI	0,1
+  39:  EQLI	0,0
+  40:  JPT	0,24
+  41:  LOD	0,28
+  42:  LITI	0,3
+  43:  EQLI	0,0
+  44:  JPT	0,28
+  45:  JMP	0,32
+  46:  RET	0,0
+  47:  INT	0,12
+  48:  INT	0,12
+  49:  LDA	0,12
+  50:  INT	0,16
+  51:  LITI	0,1
+  52:  POP	0,4
+  53:  ADDR	0,3
+  54:  CAL	0,0
+  55:  INT	0,16
+  56:  LITI	0,2
+  57:  POP	0,4
+  58:  ADDR	0,3
+  59:  CAL	0,0
+  60:  INT	0,16
+  61:  LITI	0,3
+  62:  POP	0,4
+  63:  ADDR	0,3
+  64:  CAL	0,0
+  65:  POP	0,7
+  66:  ADDR	0,-1
+  67:  CAL	0,0
+  68:  LDA	1,-4
+  69:  LITI	0,0
+  70:  STO	0,1
+  71:  RET	0,0
+  72:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+2,4,9
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

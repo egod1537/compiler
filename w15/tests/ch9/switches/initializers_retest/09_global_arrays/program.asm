@@ -1,0 +1,72 @@
+	      INT   0, 84
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 -1
+.global_word 16 6
+.global_byte 28 65
+.global_byte 29 66
+.global_word 32 1.5
+.global_word 36 -1075838976
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 52
+	      LDA   0, 12
+	     LITI   0, 0
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 12
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 12
+	     LITI   0, 3
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 28
+	     LITI   0, 0
+	   OFFSET   0, 0
+	     LDIB   0, 0
+	      LDA   0, 28
+	     LITI   0, 1
+	   OFFSET   0, 0
+	     LDIB   0, 0
+	      LDA   0, 28
+	     LITI   0, 2
+	   OFFSET   0, 0
+	     LDIB   0, 0
+	      LDA   0, 32
+	     LITI   0, 0
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 32
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 32
+	     LITI   0, 2
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      POP   0, 13
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    44  1.500000
+.literal    48  1.750000
+.literal    52  "%d,%d,%d,%c,%c,%d,%f,%f,%f\n"

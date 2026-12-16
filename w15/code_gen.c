@@ -90,6 +90,7 @@ typedef struct sw {
   int val;
   int label;
 } A_SWITCH;
+#define SWITCH_TABLE_SIZE 100
 
 void code_generation(A_NODE *);
 
@@ -111,11 +112,13 @@ void gen_code_l(OPCODE, int, int);
 void gen_label_number(int);
 void gen_label_name(char *);
 void gen_error();
+static void gen_switch_label(A_SWITCH[], int *, SW_KIND, int, int);
 
 int get_label();
 
 int label_no = 0;
 int gen_err = 0;
+static int switch_addr;
 
 extern FILE *fout;
 extern A_TYPE *int_type, *float_type, *char_type, *void_type, *string_type;
@@ -142,10 +145,42 @@ void gen_literal_table() {
   }
 }
 
+static BOOLEAN has_switch(A_NODE *node) {
+  if (!node)
+    return FALSE;
+  switch (node->name) {
+  case N_STMT_SWITCH:
+    return TRUE;
+  case N_STMT_COMPOUND:
+  case N_STMT_IF:
+  case N_STMT_WHILE:
+  case N_STMT_FOR:
+    return has_switch(node->rlink);
+  case N_STMT_DO:
+    return has_switch(node->llink);
+  case N_STMT_IF_ELSE:
+    return has_switch(node->clink) || has_switch(node->rlink);
+  case N_STMT_LIST:
+    return has_switch(node->llink) || has_switch(node->rlink);
+  default:
+    return FALSE;
+  }
+}
+
 void gen_program(A_NODE *node) {
+  A_ID *id;
+  int size = node->value;
   switch (node->name) {
   case N_PROGRAM:
-    gen_code_i(INT, 0, node->value);
+    for (id = node->clink; id; id = id->link) {
+      if (id->kind == ID_FUNC && has_switch(id->type->expr)) {
+        /* Semantic analysis has already placed all globals and literals. */
+        switch_addr = (size + 3) / 4 * 4;
+        size = switch_addr + 4;
+        break;
+      }
+    }
+    gen_code_i(INT, 0, size);
     gen_code_s(SUP, 0, "main");
     gen_code_i(RET, 0, 0);
     gen_declaration_list(node->clink);
@@ -637,29 +672,20 @@ int get_label() {
 
 void gen_statement(A_NODE *node, int cont_label, int break_label, A_SWITCH sw[],
                    int *sn) {
-  A_SWITCH switch_table[100];
-  int switch_no = 0;
   A_NODE *n;
   int i, l1, l2, l3;
   switch (node->name) {
   case N_STMT_LABEL_CASE:
-    if (sw) {
-      *sn = *sn + 1;
-      sw[*sn].kind = SW_VALUE;
-      sw[*sn].val = NODE_TO_INT(node->llink);
-      sw[*sn].label = l1 = get_label();
-      gen_label_number(l1);
-    } else
+    if (sw)
+      gen_switch_label(sw, sn, SW_VALUE, NODE_TO_INT(node->llink), node->line);
+    else
       gen_error(21, node->line);
     gen_statement(node->rlink, cont_label, break_label, sw, sn);
     break;
   case N_STMT_LABEL_DEFAULT:
-    if (sw) {
-      *sn = *sn + 1;
-      sw[*sn].kind = SW_DEFAULT;
-      sw[*sn].label = l1 = get_label();
-      gen_label_number(l1);
-    } else
+    if (sw)
+      gen_switch_label(sw, sn, SW_DEFAULT, 0, node->line);
+    else
       gen_error(20, node->line);
     gen_statement(node->clink, cont_label, break_label, sw, sn);
     break;
@@ -680,41 +706,58 @@ void gen_statement(A_NODE *node, int cont_label, int break_label, A_SWITCH sw[],
   case N_STMT_IF:
     gen_expression(node->llink);
     gen_code_l(JPC, 0, l1 = get_label());
-    gen_statement(node->rlink, cont_label, break_label, 0, 0);
+    gen_statement(node->rlink, cont_label, break_label, sw, sn);
     gen_label_number(l1);
     break;
   case N_STMT_IF_ELSE:
     gen_expression(node->llink);
     gen_code_l(JPC, 0, l1 = get_label());
-    gen_statement(node->clink, cont_label, break_label, 0, 0);
+    gen_statement(node->clink, cont_label, break_label, sw, sn);
     gen_code_l(JMP, 0, l2 = get_label());
     gen_label_number(l1);
-    gen_statement(node->rlink, cont_label, break_label, 0, 0);
+    gen_statement(node->rlink, cont_label, break_label, sw, sn);
     gen_label_number(l2);
     break;
-  case N_STMT_SWITCH:
-    gen_error(24, node->line, "N_STMT_SWITCH");
-    /*			gen_expression(node->llink);
-                            gen_code_l(SWITCH, 0,l1=get_label());
-                            gen_code_l(JMP,0,l2=get_label());
-                            gen_statement(node->rlink,cont_label,l2,switch_table,&switch_no);
-                            gen_label_number(l1);
-                            for (i=1;i<=switch_no;i++) {
-                                    if (switch_table[i].kind==SW_VALUE)
-                                            gen_code_i(SWVALUE,0,switch_table[i].val);
-                                    else
-                                            gen_code_i(SWDEFAULT,0,0);
-                                    gen_code_l(SWLABEL,0,switch_table[i].label);
-                            }
-                            gen_code_i(SWEND,0,0);
-                            gen_label_number(l2);*/
+  case N_STMT_SWITCH: {
+    A_SWITCH switch_table[SWITCH_TABLE_SIZE];
+    int switch_no = 0;
+    l1 = get_label();
+    l2 = get_label();
+    l3 = l2;
+
+    n = node->llink;
+    gen_code_i(LDA, 0, switch_addr);
+    if (n->name == N_EXP_IDENT && n->type == char_type) {
+      /* A reused stack word may contain bytes outside the char object. */
+      gen_expression_left(n);
+      gen_code_i(LDIB, 0, 0);
+    } else
+      gen_expression(n);
+    gen_code_i(STO, 0, 1);
+    gen_code_l(JMP, 0, l1);
+    gen_statement(node->rlink, cont_label, l2, switch_table, &switch_no);
+    gen_code_l(JMP, 0, l2);
+
+    gen_label_number(l1);
+    for (i = 1; i <= switch_no; i++) {
+      if (switch_table[i].kind == SW_VALUE) {
+        gen_code_i(LOD, 0, switch_addr);
+        gen_code_i(LITI, 0, switch_table[i].val);
+        gen_code_i(EQLI, 0, 0);
+        gen_code_l(JPT, 0, switch_table[i].label);
+      } else
+        l3 = switch_table[i].label;
+    }
+    gen_code_l(JMP, 0, l3);
+    gen_label_number(l2);
     break;
+  }
   case N_STMT_WHILE:
     l3 = get_label();
     gen_label_number(l1 = get_label());
     gen_expression(node->llink);
     gen_code_l(JPC, 0, l2 = get_label());
-    gen_statement(node->rlink, l3, l2, 0, 0);
+    gen_statement(node->rlink, l3, l2, sw, sn);
     gen_label_number(l3);
     gen_code_l(JMP, 0, l1);
     gen_label_number(l2);
@@ -723,7 +766,7 @@ void gen_statement(A_NODE *node, int cont_label, int break_label, A_SWITCH sw[],
     l3 = get_label();
     l2 = get_label();
     gen_label_number(l1 = get_label());
-    gen_statement(node->llink, l2, l3, 0, 0);
+    gen_statement(node->llink, l2, l3, sw, sn);
     gen_label_number(l2);
     gen_expression(node->rlink);
     gen_code_l(JPT, 0, l1);
@@ -744,7 +787,7 @@ void gen_statement(A_NODE *node, int cont_label, int break_label, A_SWITCH sw[],
       gen_expression(n->clink);
       gen_code_l(JPC, 0, l2);
     }
-    gen_statement(node->rlink, l3, l2, 0, 0);
+    gen_statement(node->rlink, l3, l2, sw, sn);
     gen_label_number(l3);
     if (n->rlink) {
       gen_expression(n->rlink);
@@ -869,6 +912,15 @@ void gen_error(int i, int ll, char *s) {
   case 24:
     printf("not implemented %s for code generation\n", s);
     break;
+  case 25:
+    printf("duplicate case label\n");
+    break;
+  case 26:
+    printf("duplicate default label\n");
+    break;
+  case 27:
+    printf("too many switch labels\n");
+    break;
   case 100:
     printf("fatal compiler error during code generation\n");
     break;
@@ -876,6 +928,26 @@ void gen_error(int i, int ll, char *s) {
     printf("unknown \n");
     break;
   }
+}
+
+static void gen_switch_label(A_SWITCH sw[], int *sn, SW_KIND kind, int val,
+                             int line) {
+  int i;
+  for (i = 1; i <= *sn; i++) {
+    if (sw[i].kind == kind && (kind == SW_DEFAULT || sw[i].val == val)) {
+      gen_error(kind == SW_DEFAULT ? 26 : 25, line, NULL);
+      return;
+    }
+  }
+  if (*sn >= SWITCH_TABLE_SIZE - 1) {
+    gen_error(27, line, NULL);
+    return;
+  }
+  *sn = *sn + 1;
+  sw[*sn].kind = kind;
+  sw[*sn].val = val;
+  sw[*sn].label = get_label();
+  gen_label_number(sw[*sn].label);
 }
 
 void gen_code_i(OPCODE op, int l, int a) {
