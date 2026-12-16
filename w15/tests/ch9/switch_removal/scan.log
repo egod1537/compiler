@@ -1,0 +1,20 @@
+[생성 ASM의 STX 검사]
+$ python3 tests/ch9/stx_removal/check_asm.py tests/ch9/switch_removal/generated/{targeted,suite,initializers,stx_removal,smoke}
+tests/ch9/switch_removal/generated/targeted: 2 ASM files
+tests/ch9/switch_removal/generated/suite: 31 ASM files
+tests/ch9/switch_removal/generated/initializers: 12 ASM files
+tests/ch9/switch_removal/generated/stx_removal: 12 ASM files
+tests/ch9/switch_removal/generated/smoke: 2 ASM files
+ASM files: 59, STX 0,1: 0, all STX: 0
+[종료 코드 0]
+
+[회귀 결과 및 생성물 전후 비교]
+종합 결과 34개. 23_switch 제외 및 35_invalid_break 오류 문구 갱신 외에 동일.
+initializers 결과표 12개 바이트 단위 동일.
+stx_removal 결과표 12개 바이트 단위 동일.
+기존 지원 입력 ASM 57개 바이트 단위 동일.
+01_unsupported_switch — *** semantic error at line 7: switch statement is not supported, ASM 없음, VM 미실행.
+02_unsupported_case — *** semantic error at line 4: case label is not supported, ASM 없음, VM 미실행.
+03_unsupported_default — *** semantic error at line 4: default label is not supported, ASM 없음, VM 미실행.
+신규 반복문 테스트 2개를 포함해 생성 ASM 59개 확인.
+[전후 비교 종료 코드 0]

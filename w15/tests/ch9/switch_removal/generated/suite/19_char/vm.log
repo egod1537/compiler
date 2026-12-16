@@ -1,0 +1,39 @@
+$ ./interpreter/a.out tests/ch9/switch_removal/generated/suite/19_char/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LDA	1,16
+   6:  LITI	0,65
+   7:  STO	0,0
+   8:  LOD	1,16
+   9:  STOB	0,0
+  10:  LOD	1,16
+  11:  POP	0,1
+  12:  INT	0,12
+  13:  LDA	0,12
+  14:  LOD	1,12
+  15:  POP	0,5
+  16:  ADDR	0,-1
+  17:  CAL	0,0
+  18:  LDA	1,-4
+  19:  LITI	0,0
+  20:  STO	0,1
+  21:  RET	0,0
+  22:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+A
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

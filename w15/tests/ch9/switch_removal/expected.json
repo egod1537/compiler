@@ -1,0 +1,32 @@
+[
+  {
+    "case": "01_unsupported_switch",
+    "feature": "switch 문 의미 분석에서 거부",
+    "diagnostic": "switch statement is not supported"
+  },
+  {
+    "case": "02_unsupported_case",
+    "feature": "조건문 안의 독립 case 레이블 거부",
+    "diagnostic": "case label is not supported"
+  },
+  {
+    "case": "03_unsupported_default",
+    "feature": "반복문 안의 독립 default 레이블 거부",
+    "diagnostic": "default label is not supported"
+  },
+  {
+    "case": "04_nested_loop_control",
+    "feature": "중첩 while·for와 조건문의 break·continue",
+    "stdout": "248,3,4\n"
+  },
+  {
+    "case": "05_do_while_control",
+    "feature": "do/while의 조건 검사와 break·continue",
+    "stdout": "5,4\n"
+  },
+  {
+    "case": "06_continue_outside_loop",
+    "feature": "반복문 밖 continue 거부",
+    "diagnostic": "continue statement not within a loop"
+  }
+]

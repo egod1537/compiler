@@ -10,8 +10,8 @@ void set_literal_address(A_NODE *);
 int put_literal(A_LITERAL, int);
 void sem_program(A_NODE *);
 A_TYPE *sem_expression(A_NODE *);
-int sem_statement(A_NODE *, int, A_TYPE *, BOOLEAN, BOOLEAN, BOOLEAN);
-int sem_statement_list(A_NODE *, int, A_TYPE *, BOOLEAN, BOOLEAN, BOOLEAN);
+int sem_statement(A_NODE *, int, A_TYPE *, BOOLEAN, BOOLEAN);
+int sem_statement_list(A_NODE *, int, A_TYPE *, BOOLEAN, BOOLEAN);
 void sem_for_expression(A_NODE *);
 int sem_A_TYPE(A_TYPE *);
 int sem_declaration_list(A_ID *, int);
@@ -451,32 +451,24 @@ BOOLEAN isModifiableLvalue(A_NODE *node) {
   else
     return (TRUE);
 }
-int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
-                  BOOLEAN cnt) {
+int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN brk, BOOLEAN cnt) {
   int local_size = 0, i;
-  A_LITERAL lit;
   A_TYPE *t;
   switch (node->name) {
+  case N_STMT_SWITCH:
+    semantic_error(70, node->line);
+    break;
   case N_STMT_LABEL_CASE:
-    if (sw == FALSE)
-      semantic_error(71, node->line);
-    lit = getTypeAndValueOfExpression(node->llink);
-    if (isIntegralType(lit.type))
-      node->llink = INT_TO_NODE(lit.type == char_type ? lit.value.c : lit.value.i);
-    else
-      semantic_error(51, node->line);
-    local_size = sem_statement(node->rlink, addr, ret, sw, brk, cnt);
+    semantic_error(71, node->line);
     break;
   case N_STMT_LABEL_DEFAULT:
-    if (sw == FALSE)
-      semantic_error(72, node->line);
-    local_size = sem_statement(node->clink, addr, ret, sw, brk, cnt);
+    semantic_error(72, node->line);
     break;
   case N_STMT_COMPOUND:
     if (node->llink)
       local_size = sem_declaration_list(node->llink, addr);
     local_size +=
-        sem_statement_list(node->rlink, local_size + addr, ret, sw, brk, cnt);
+        sem_statement_list(node->rlink, local_size + addr, ret, brk, cnt);
     break;
   case N_STMT_EMPTY:
     break;
@@ -489,7 +481,7 @@ int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
       node->llink = convertScalarToInteger(node->llink);
     else
       semantic_error(50, node->line);
-    local_size = sem_statement(node->rlink, addr, ret, sw, brk, cnt);
+    local_size = sem_statement(node->rlink, addr, ret, brk, cnt);
     break;
   case N_STMT_IF_ELSE:
     t = sem_expression(node->llink);
@@ -497,16 +489,10 @@ int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
       node->llink = convertScalarToInteger(node->llink);
     else
       semantic_error(50, node->line);
-    local_size = sem_statement(node->clink, addr, ret, sw, brk, cnt);
-    i = sem_statement(node->rlink, addr, ret, sw, brk, cnt);
+    local_size = sem_statement(node->clink, addr, ret, brk, cnt);
+    i = sem_statement(node->rlink, addr, ret, brk, cnt);
     if (local_size < i)
       local_size = i;
-    break;
-  case N_STMT_SWITCH:
-    t = sem_expression(node->llink);
-    if (!isIntegralType(t))
-      semantic_error(50, node->line);
-    local_size = sem_statement(node->rlink, addr, ret, TRUE, TRUE, cnt);
     break;
   case N_STMT_WHILE:
     t = sem_expression(node->llink);
@@ -514,10 +500,10 @@ int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
       node->llink = convertScalarToInteger(node->llink);
     else
       semantic_error(50, node->line);
-    local_size = sem_statement(node->rlink, addr, ret, sw, TRUE, TRUE);
+    local_size = sem_statement(node->rlink, addr, ret, TRUE, TRUE);
     break;
   case N_STMT_DO:
-    local_size = sem_statement(node->llink, addr, ret, sw, TRUE, TRUE);
+    local_size = sem_statement(node->llink, addr, ret, TRUE, TRUE);
     t = sem_expression(node->rlink);
     if (isScalarType(t))
       node->rlink = convertScalarToInteger(node->rlink);
@@ -526,7 +512,7 @@ int sem_statement(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw, BOOLEAN brk,
     break;
   case N_STMT_FOR:
     sem_for_expression(node->llink);
-    local_size = sem_statement(node->rlink, addr, ret, sw, TRUE, TRUE);
+    local_size = sem_statement(node->rlink, addr, ret, TRUE, TRUE);
     break;
   case N_STMT_CONTINUE:
     if (cnt == FALSE)
@@ -585,13 +571,13 @@ void sem_for_expression(A_NODE *node) {
     break;
   }
 }
-int sem_statement_list(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN sw,
-                       BOOLEAN brk, BOOLEAN cnt) {
+int sem_statement_list(A_NODE *node, int addr, A_TYPE *ret, BOOLEAN brk,
+                       BOOLEAN cnt) {
   int size, i;
   switch (node->name) {
   case N_STMT_LIST:
-    size = sem_statement(node->llink, addr, ret, sw, brk, cnt);
-    i = sem_statement_list(node->rlink, addr, ret, sw, brk, cnt);
+    size = sem_statement(node->llink, addr, ret, brk, cnt);
+    i = sem_statement_list(node->rlink, addr, ret, brk, cnt);
     if (size < i)
       size = i;
     break;
@@ -670,7 +656,7 @@ int sem_A_TYPE(A_TYPE *t) {
       semantic_error(85, t->line);
     i = sem_declaration_list(t->field, 12) + 12;
     if (t->expr) {
-      i = i + sem_statement(t->expr, i, t->element_type, FALSE, FALSE, FALSE);
+      i = i + sem_statement(t->expr, i, t->element_type, FALSE, FALSE);
     }
     t->local_var_size = i;
     break;
@@ -1353,9 +1339,6 @@ void semantic_error(int i, int ll, char *s) {
   case 50:
     printf("integral type expression required in statement\n");
     break;
-  case 51:
-    printf("illegal expression type in case label\n");
-    break;
   case 57:
     printf("not permitted type casting in expression\n");
     break;
@@ -1368,14 +1351,17 @@ void semantic_error(int i, int ll, char *s) {
   case 60:
     printf("expression is not an lvalue\n");
     break;
+  case 70:
+    printf("switch statement is not supported\n");
+    break;
   case 71:
-    printf("case label not within a switch statement\n");
+    printf("case label is not supported\n");
     break;
   case 72:
-    printf("default label not within a switch statement \n");
+    printf("default label is not supported\n");
     break;
   case 73:
-    printf("break statement not within a switch statement \n");
+    printf("break statement not within a loop\n");
     break;
   case 74:
     printf("continue statement not within a loop \n");

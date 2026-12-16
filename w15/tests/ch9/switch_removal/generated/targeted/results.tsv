@@ -1,0 +1,7 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+01_unsupported_switch	switch 문 의미 분석에서 거부	컴파일 종료 코드 비0, switch statement is not supported	*** semantic error at line 7: switch statement is not supported	1	미실행	PASS	—
+02_unsupported_case	조건문 안의 독립 case 레이블 거부	컴파일 종료 코드 비0, case label is not supported	*** semantic error at line 4: case label is not supported	1	미실행	PASS	—
+03_unsupported_default	반복문 안의 독립 default 레이블 거부	컴파일 종료 코드 비0, default label is not supported	*** semantic error at line 4: default label is not supported	1	미실행	PASS	—
+04_nested_loop_control	중첩 while·for와 조건문의 break·continue	248,3,4\n	248,3,4\n	0	0	PASS	—
+05_do_while_control	do/while의 조건 검사와 break·continue	5,4\n	5,4\n	0	0	PASS	—
+06_continue_outside_loop	반복문 밖 continue 거부	컴파일 종료 코드 비0, continue statement not within a loop	*** semantic error at line 3: continue statement not within a loop	1	미실행	PASS	—

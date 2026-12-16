@@ -113,7 +113,8 @@
   {
     "case": "23_switch",
     "feature": "switch의 case 및 break",
-    "stdout": "20\n"
+    "stdout": "20\n",
+    "historical": true
   },
   {
     "case": "24_string",

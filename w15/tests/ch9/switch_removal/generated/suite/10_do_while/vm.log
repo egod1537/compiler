@@ -1,0 +1,56 @@
+$ ./interpreter/a.out tests/ch9/switch_removal/generated/suite/10_do_while/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L3	12
+   6:  L2	22
+   7:  L1	26
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LDA	1,16
+   6:  LITI	0,0
+   7:  STO	0,0
+   8:  LOD	1,16
+   9:  STO	0,0
+  10:  LOD	1,16
+  11:  POP	0,1
+  12:  LDA	1,12
+  13:  LDA	1,16
+  14:  LOD	1,12
+  15:  LITI	0,1
+  16:  ADDI	0,0
+  17:  STO	0,0
+  18:  LOD	1,16
+  19:  STO	0,0
+  20:  LOD	1,16
+  21:  POP	0,1
+  22:  LOD	1,12
+  23:  LITI	0,3
+  24:  LSSI	0,0
+  25:  JPT	0,12
+  26:  INT	0,12
+  27:  LDA	0,12
+  28:  LOD	1,12
+  29:  POP	0,5
+  30:  ADDR	0,-1
+  31:  CAL	0,0
+  32:  LDA	1,-4
+  33:  LITI	0,0
+  34:  STO	0,1
+  35:  RET	0,0
+  36:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+3
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

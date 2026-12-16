@@ -1,0 +1,56 @@
+$ ./interpreter/a.out tests/ch9/switch_removal/generated/initializers/08_global_float/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	17
+   6:  L2	25
+========  code ==========
+   0:  INT	0,64
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LOD	0,20
+   5:  LOD	0,44
+   6:  GTRF	0,0
+   7:  JPC	0,17
+   8:  LDA	1,12
+   9:  LDA	1,16
+  10:  LITI	0,1
+  11:  STO	0,0
+  12:  LOD	1,16
+  13:  STO	0,0
+  14:  LOD	1,16
+  15:  POP	0,1
+  16:  JMP	0,25
+  17:  LDA	1,12
+  18:  LDA	1,16
+  19:  LITI	0,0
+  20:  STO	0,0
+  21:  LOD	1,16
+  22:  STO	0,0
+  23:  LOD	1,16
+  24:  POP	0,1
+  25:  INT	0,12
+  26:  LDA	0,48
+  27:  LOD	0,12
+  28:  LOD	0,16
+  29:  LOD	1,12
+  30:  POP	0,7
+  31:  ADDR	0,-1
+  32:  CAL	0,0
+  33:  LDA	1,-4
+  34:  LITI	0,0
+  35:  STO	0,1
+  36:  RET	0,0
+  37:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+3.750000,-2.250000,1
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -178,6 +178,8 @@ def main() -> int:
         if unknown:
             parser.error("알 수 없는 케이스 " + ", ".join(sorted(unknown)))
         manifest = [spec for spec in manifest if spec["case"] in selected]
+    else:
+        manifest = [spec for spec in manifest if not spec.get("historical", False)]
 
     output = options.output.resolve() if options.output else Path(tempfile.mkdtemp(prefix="ch9-suite-"))
     results = options.results.resolve() if options.results else output / "results.tsv"
