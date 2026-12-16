@@ -3,8 +3,10 @@
 typedef long YYSTYPE;
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "type.h"
-float atof();
+int yylex(void);
+void yyerror(char *s);
 extern FILE *yyin;
 extern char *yytext;
 extern int line_no;
@@ -38,38 +40,39 @@ int base();
 
 %}
 
-%token  NEW_LINE COLON COMMA 
+%token  NEW_LINE COLON COMMA
 	IDENTIFIER INST1 INST2 INTEGER FLOAT STRING CHAR
 	GLOBAL_WORD_SYM GLOBAL_BYTE_SYM LITERAL_SYM
 
 %%
-program
-	: command_list
-	;
-command_list
-	: command
-	| command_list command
-command
-	: NEW_LINE
-	| IDENTIFIER COLON NEW_LINE	
-		{ put_symbol($1,pc);}
-	| INST1 INTEGER COMMA INTEGER NEW_LINE
-		{ gen_code($1,$2,$4);}
-	| INST2 INTEGER COMMA IDENTIFIER NEW_LINE
-		{ gen_code($1,$2,get_symbol($4));}
-	| directive INTEGER INTEGER NEW_LINE
-		{ put_data($2,1,$3);}
-	| directive INTEGER FLOAT NEW_LINE
-		{ put_data($2,2,$3);}
-	| directive INTEGER STRING NEW_LINE
-		{ put_data($2,3,$3);}
-	| GLOBAL_BYTE_SYM INTEGER INTEGER NEW_LINE
-		{ put_data($2,4,$3);}
-	;
-directive
-	: GLOBAL_WORD_SYM
-	| LITERAL_SYM
-	;
+
+  program
+  : command_list
+  ;
+  command_list
+  : command
+  | command_list command
+  command
+  : NEW_LINE
+  | IDENTIFIER COLON NEW_LINE
+    { put_symbol($1,pc);}
+  | INST1 INTEGER COMMA INTEGER NEW_LINE
+    { gen_code($1,$2,$4);}
+  | INST2 INTEGER COMMA IDENTIFIER NEW_LINE
+    { gen_code($1,$2,get_symbol($4));}
+  | directive INTEGER INTEGER NEW_LINE
+    { put_data($2,1,$3);}
+  | directive INTEGER FLOAT NEW_LINE
+    { put_data($2,2,$3);}
+  | directive INTEGER STRING NEW_LINE
+    { put_data($2,3,$3);}
+  | GLOBAL_BYTE_SYM INTEGER INTEGER NEW_LINE
+    { put_data($2,4,$3);}
+  ;
+  directive
+  : GLOBAL_WORD_SYM
+  | LITERAL_SYM
+  ;
 
 %%
 
@@ -228,7 +231,7 @@ void main(int argc, char *argv[])
 
 }
 
-yyerror (char *s)
+void yyerror (char *s)
 {
 	syntax_err++;
 	printf("syntax error at line %d: near %s\n",line_no,yytext);
