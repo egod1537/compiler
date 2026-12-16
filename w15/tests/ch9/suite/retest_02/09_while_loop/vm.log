@@ -1,0 +1,59 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_02/09_while_loop/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L2	12
+   6:  L3	29
+   7:  L1	28
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LITI	0,1
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LDA	1,16
+   9:  LITI	0,0
+  10:  STX	0,1
+  11:  POP	0,1
+  12:  LOD	1,12
+  13:  LITI	0,5
+  14:  LEQI	0,0
+  15:  JPC	0,29
+  16:  LDA	1,16
+  17:  LOD	1,16
+  18:  LOD	1,12
+  19:  ADDI	0,0
+  20:  STX	0,1
+  21:  POP	0,1
+  22:  LDA	1,12
+  23:  LOD	1,12
+  24:  LITI	0,1
+  25:  ADDI	0,0
+  26:  STX	0,1
+  27:  POP	0,1
+  28:  JMP	0,12
+  29:  INT	0,12
+  30:  LDA	0,12
+  31:  LOD	1,16
+  32:  POP	0,5
+  33:  ADDR	0,-1
+  34:  CAL	0,0
+  35:  LDA	1,-4
+  36:  LITI	0,0
+  37:  STO	0,1
+  38:  RET	0,0
+  39:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+15
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,47 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_01/27_struct_fields/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LITI	0,3
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LDA	1,12
+   9:  LITI	0,4
+  10:  OFFSET	0,0
+  11:  LITI	0,4
+  12:  STX	0,1
+  13:  POP	0,1
+  14:  INT	0,12
+  15:  LDA	0,12
+  16:  LDA	1,12
+  17:  LDI	0,1
+  18:  LDA	1,12
+  19:  LITI	0,4
+  20:  OFFSET	0,0
+  21:  LDI	0,1
+  22:  ADDI	0,0
+  23:  POP	0,5
+  24:  ADDR	0,-1
+  25:  CAL	0,0
+  26:  LDA	1,-4
+  27:  LITI	0,0
+  28:  STO	0,1
+  29:  RET	0,0
+  30:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+7
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

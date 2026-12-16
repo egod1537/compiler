@@ -1,0 +1,9 @@
+$ ./parser -o tests/ch9/initializers/artifacts/11_nonconstant_global/program.asm tests/ch9/initializers/cases/11_nonconstant_global.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented global initializer constant for code generation
+[표준 오류]
+(없음)

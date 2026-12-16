@@ -3,6 +3,9 @@
 BOOLEAN isArrayType(A_TYPE *);
 BOOLEAN isFloatType(A_TYPE *);
 #include "type.h"
+#include <float.h>
+#include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 typedef enum op {
@@ -797,9 +800,6 @@ void gen_statement_list(A_NODE *node, int cont_label, int break_label,
   }
 }
 
-void gen_initializer_global(A_NODE *node, A_TYPE *t, int addr) {}
-void gen_initializer_local(A_NODE *node, A_TYPE *t, int addr) {}
-
 void gen_declaration_list(A_ID *id) {
   while (id) {
     gen_declaration(id);
@@ -897,3 +897,280 @@ void gen_code_l(OPCODE op, int l, int a) {
 void gen_label_number(int i) { fprintf(fout, "L%d:\n", i); }
 
 void gen_label_name(char *s) { fprintf(fout, "%s:\n", s); }
+
+static BOOLEAN initializer_constant(A_NODE *node, double *value);
+
+static BOOLEAN initializer_number(A_TYPE *t, double n, double *value) {
+  if (isFloatType(t)) {
+    if (!(n >= -FLT_MAX && n <= FLT_MAX))
+      return FALSE;
+    *value = (float)n;
+  } else {
+    if (!(n > (double)INT_MIN - 1 && n < (double)INT_MAX + 1))
+      return FALSE;
+    *value = (int)n;
+  }
+  return TRUE;
+}
+
+static BOOLEAN initializer_address(A_NODE *node, double *value) {
+  A_ID *id;
+  double base, index;
+
+  switch (node->name) {
+  case N_EXP_IDENT:
+    id = (A_ID *)node->clink;
+    if (id->kind != ID_VAR || id->level != 0)
+      return FALSE;
+    *value = id->address;
+    return TRUE;
+  case N_EXP_ARRAY:
+    if (!initializer_constant(node->llink, &base) ||
+        !initializer_constant(node->rlink, &index))
+      return FALSE;
+    return initializer_number(int_type, base + index * node->type->size, value);
+  case N_EXP_STRUCT:
+    if (!initializer_address(node->llink, &base))
+      return FALSE;
+    id = (A_ID *)node->rlink;
+    return initializer_number(int_type, base + id->address, value);
+  case N_EXP_STAR:
+    return initializer_constant(node->clink, value);
+  default:
+    return FALSE;
+  }
+}
+
+static BOOLEAN initializer_binary(A_NODE *node, double *value) {
+  double left, right, result;
+
+  if (!initializer_constant(node->llink, &left))
+    return FALSE;
+  if ((node->name == N_EXP_AND && left == 0) ||
+      (node->name == N_EXP_OR && left != 0)) {
+    *value = left != 0;
+    return TRUE;
+  }
+  if (!initializer_constant(node->rlink, &right))
+    return FALSE;
+
+  if (node->type->kind == T_POINTER) {
+    if (node->llink->type->kind == T_POINTER)
+      right *= node->llink->type->element_type->size;
+    else
+      left *= node->rlink->type->element_type->size;
+  }
+  switch (node->name) {
+  case N_EXP_ADD: result = left + right; break;
+  case N_EXP_SUB:
+    if (node->rlink->type->kind == T_POINTER)
+      return FALSE;
+    result = left - right;
+    break;
+  case N_EXP_MUL: result = left * right; break;
+  case N_EXP_DIV:
+  case N_EXP_MOD:
+    if (right == 0 || (!isFloatType(node->type) && left == INT_MIN && right == -1))
+      return FALSE;
+    result = node->name == N_EXP_DIV ? left / right : (int)left % (int)right;
+    break;
+  case N_EXP_LSHIFT:
+  case N_EXP_RSHIFT:
+    if (right < 0 || right >= 32)
+      return FALSE;
+    if (node->name == N_EXP_LSHIFT) {
+      if (left < 0 || left > (INT_MAX >> (int)right))
+        return FALSE;
+      result = (int)left << (int)right;
+    } else
+      result = (int)left >> (int)right;
+    break;
+  case N_EXP_LSS: result = left < right; break;
+  case N_EXP_GTR: result = left > right; break;
+  case N_EXP_LEQ: result = left <= right; break;
+  case N_EXP_GEQ: result = left >= right; break;
+  case N_EXP_NEQ: result = left != right; break;
+  case N_EXP_EQL: result = left == right; break;
+  case N_EXP_AND:
+  case N_EXP_OR: result = right != 0; break;
+  default:
+    return FALSE;
+  }
+  return initializer_number(node->type, result, value);
+}
+
+/* Initializer expressions have already been normalized by semantic analysis. */
+static BOOLEAN initializer_constant(A_NODE *node, double *value) {
+  A_ID *id;
+  int index;
+
+  if (!node || !node->type)
+    return FALSE;
+  switch (node->name) {
+  case N_EXP_INT_CONST:
+  case N_EXP_CHAR_CONST:
+  case N_EXP_SIZE_EXP:
+  case N_EXP_SIZE_TYPE:
+    *value = NODE_TO_INT(node->clink);
+    return TRUE;
+  case N_EXP_FLOAT_CONST:
+  case N_EXP_STRING_LITERAL:
+    index = NODE_TO_INT(node->clink);
+    if (index < 1 || index > literal_no)
+      return FALSE;
+    if (node->name == N_EXP_STRING_LITERAL) {
+      *value = literal_table[index].addr;
+      return TRUE;
+    }
+    return initializer_number(float_type, literal_table[index].value.f, value);
+  case N_EXP_IDENT:
+    id = (A_ID *)node->clink;
+    if (id->kind == ID_ENUM_LITERAL) {
+      *value = NODE_TO_INT(id->init);
+      return TRUE;
+    }
+    return isArrayType(node->type) && initializer_address(node, value);
+  case N_EXP_AMP:
+    return initializer_address(node->clink, value);
+  case N_EXP_PLUS:
+    return initializer_constant(node->clink, value);
+  case N_EXP_MINUS:
+    if (!initializer_constant(node->clink, value))
+      return FALSE;
+    return initializer_number(node->type, -*value, value);
+  case N_EXP_NOT:
+    if (!initializer_constant(node->clink, value))
+      return FALSE;
+    *value = *value == 0;
+    return TRUE;
+  case N_EXP_CAST:
+    if (!initializer_constant(node->rlink, value) ||
+        !initializer_number(node->type, *value, value))
+      return FALSE;
+    if (node->type == char_type)
+      *value = (char)(int)*value;
+    return TRUE;
+  case N_EXP_ADD:
+  case N_EXP_SUB:
+  case N_EXP_MUL:
+  case N_EXP_DIV:
+  case N_EXP_MOD:
+  case N_EXP_LSHIFT:
+  case N_EXP_RSHIFT:
+  case N_EXP_LSS:
+  case N_EXP_GTR:
+  case N_EXP_LEQ:
+  case N_EXP_GEQ:
+  case N_EXP_NEQ:
+  case N_EXP_EQL:
+  case N_EXP_AND:
+  case N_EXP_OR:
+    return initializer_binary(node, value);
+  default:
+    return FALSE;
+  }
+}
+
+static void gen_global_initializer_value(A_NODE *node, A_TYPE *t, int addr) {
+  double value;
+
+  if (!initializer_constant(node, &value) || !initializer_number(t, value, &value)) {
+    gen_error(24, node->line, "global initializer constant");
+    return;
+  }
+  if (isFloatType(t)) {
+    float f = (float)value;
+    if (signbit(f)) {
+      int word;
+      /* The VM lexer accepts a sign on integer tokens only. */
+      memcpy(&word, &f, sizeof word);
+      fprintf(fout, ".global_word %d %d\n", addr, word);
+    } else {
+      /* Fixed decimal notation also preserves small values without exponents. */
+      char text[96];
+      char *end;
+      snprintf(text, sizeof text, "%.50f", f);
+      end = text + strlen(text) - 1;
+      while (*end == '0' && end[-1] != '.')
+        *end-- = '\0';
+      fprintf(fout, ".global_word %d %s\n", addr, text);
+    }
+  } else if (t->size == 1)
+    fprintf(fout, ".global_byte %d %d\n", addr, (unsigned char)(int)value);
+  else
+    fprintf(fout, ".global_word %d %d\n", addr, (int)value);
+}
+
+static void gen_initializer(A_NODE *node, A_TYPE *t, int addr, BOOLEAN global) {
+  int i, count, line = node ? node->line : t->line;
+  A_TYPE *element;
+  A_ID *field;
+
+  /* Unspecified global data is zero before the loader reads the directives. */
+  if (global && !node)
+    return;
+  if (t->kind == T_ARRAY || t->kind == T_STRUCT) {
+    if (node && node->name != N_INIT_LIST) {
+      gen_error(24, line, "aggregate initializer");
+      return;
+    }
+    if (t->kind == T_ARRAY) {
+      element = t->element_type;
+      count = NODE_TO_INT(t->expr);
+      /* Semantic analysis permits a flat list of innermost array elements. */
+      if (node && node->llink->name == N_INIT_LIST_ONE && isArrayType(element)) {
+        while (isArrayType(element))
+          element = element->element_type;
+        count = t->size / element->size;
+      }
+      for (i = 0; i < count; i++) {
+        if (node && node->name == N_INIT_LIST) {
+          gen_initializer(node->llink, element, addr + i * element->size, global);
+          node = node->rlink;
+        } else
+          gen_initializer(NULL, element, addr + i * element->size, global);
+      }
+    } else {
+      for (field = t->field; field; field = field->link) {
+        if (node && node->name == N_INIT_LIST) {
+          gen_initializer(node->llink, field->type, addr + field->address, global);
+          node = node->rlink;
+        } else
+          gen_initializer(NULL, field->type, addr + field->address, global);
+      }
+    }
+    if (node && node->name != N_INIT_LIST_NIL)
+      gen_error(24, line, "aggregate initializer list");
+    return;
+  }
+
+  while (node && node->name == N_INIT_LIST && node->rlink->name == N_INIT_LIST_NIL)
+    node = node->llink;
+  if ((t->kind != T_ENUM && t->kind != T_POINTER) ||
+      (t->size != 1 && t->size != 4) ||
+      (node && (node->name != N_INIT_LIST_ONE || !node->clink->type))) {
+    gen_error(24, line, "initializer");
+    return;
+  }
+  if (global)
+    gen_global_initializer_value(node->clink, t, addr);
+  else {
+    gen_code_i(LDA, 1, addr);
+    if (node)
+      gen_expression(node->clink);
+    else
+      gen_code_i(LITI, 0, 0);
+    if (t->size == 1)
+      gen_code_i(STOB, 0, 0);
+    else
+      gen_code_i(STO, 0, 1);
+  }
+}
+
+void gen_initializer_global(A_NODE *node, A_TYPE *t, int addr) {
+  gen_initializer(node, t, addr, TRUE);
+}
+
+void gen_initializer_local(A_NODE *node, A_TYPE *t, int addr) {
+  gen_initializer(node, t, addr, FALSE);
+}

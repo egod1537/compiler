@@ -1,0 +1,43 @@
+	      INT   0, 64
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 3.75
+.global_word 16 -1072693248
+.global_word 20 0.00000000999999993922529029077850282192230224609375
+main:
+	      INT   0, 16
+	      LOD   0, 20
+	      LOD   0, 44
+	     GTRF   0, 0
+	      JPC   0, L1
+	      LDA   1, 12
+	     LITI   0, 1
+	      STX   0, 1
+	      POP   0, 1
+	      JMP   0, L2
+L1:
+	      LDA   1, 12
+	     LITI   0, 0
+	      STX   0, 1
+	      POP   0, 1
+L2:
+	      INT   0, 12
+	      LDA   0, 48
+	      LOD   0, 12
+	      LOD   0, 16
+	      LOD   1, 12
+	      POP   0, 7
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    24  1.500000
+.literal    28  2.250000
+.literal    32  2.250000
+.literal    36  1.000000
+.literal    40  100000000.000000
+.literal    44  0.000000
+.literal    48  "%f,%f,%d\n"

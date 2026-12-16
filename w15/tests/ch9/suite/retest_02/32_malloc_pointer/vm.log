@@ -1,0 +1,44 @@
+$ ./interpreter/a.out tests/ch9/suite/retest_02/32_malloc_pointer/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  INT	0,16
+   6:  LITI	0,4
+   7:  POP	0,4
+   8:  ADDR	0,-2
+   9:  CAL	0,0
+  10:  STX	0,1
+  11:  POP	0,1
+  12:  LOD	1,12
+  13:  LITI	0,19
+  14:  STX	0,1
+  15:  POP	0,1
+  16:  INT	0,12
+  17:  LDA	0,12
+  18:  LOD	1,12
+  19:  LDI	0,1
+  20:  POP	0,5
+  21:  ADDR	0,-1
+  22:  CAL	0,0
+  23:  LDA	1,-4
+  24:  LITI	0,0
+  25:  STO	0,1
+  26:  RET	0,0
+  27:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+19
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

@@ -1,0 +1,48 @@
+$ ./interpreter/a.out tests/ch9/initializers/artifacts/08_global_float/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	13
+   6:  L2	17
+========  code ==========
+   0:  INT	0,64
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LOD	0,20
+   5:  LOD	0,44
+   6:  GTRF	0,0
+   7:  JPC	0,13
+   8:  LDA	1,12
+   9:  LITI	0,1
+  10:  STX	0,1
+  11:  POP	0,1
+  12:  JMP	0,17
+  13:  LDA	1,12
+  14:  LITI	0,0
+  15:  STX	0,1
+  16:  POP	0,1
+  17:  INT	0,12
+  18:  LDA	0,48
+  19:  LOD	0,12
+  20:  LOD	0,16
+  21:  LOD	1,12
+  22:  POP	0,7
+  23:  ADDR	0,-1
+  24:  CAL	0,0
+  25:  LDA	1,-4
+  26:  LITI	0,0
+  27:  STO	0,1
+  28:  RET	0,0
+  29:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+3.750000,-2.250000,1
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)
