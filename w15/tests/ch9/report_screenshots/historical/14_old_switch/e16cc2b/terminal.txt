@@ -1,0 +1,51 @@
+Revision: e16cc2b; historical verification
+$ s=tests/ch9/suite/cases/23_switch.c
+$ cat "$s"
+int main() {
+    int value, result;
+    value = 2;
+    switch (value) {
+    case 1:
+        result = 10;
+        break;
+    case 2:
+        result = 20;
+        break;
+    default:
+        result = 30;
+    }
+    printf("%d\n", result);
+    return 0;
+}
+
+Expected: '20\n'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 13: not implemented N_STMT_SWITCH for code generation
+parser exit: 1
+$ cat "$d/program.asm"
+	      INT   0, 20
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 20
+	      LDA   1, 12
+	     LITI   0, 2
+	      STX   0, 1
+	      POP   0, 1
+	      INT   0, 12
+	      LDA   0, 12
+	      LOD   1, 16
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d\n"
+
+VM: not run

@@ -1,0 +1,16 @@
+Revision: 76b5c1c; historical verification
+$ s=tests/ch9/suite/cases/33_missing_semicolon.c
+$ cat "$s"
+int main() {
+    int x
+    x = 1;
+    return 0;
+}
+
+Expected: 'syntax error'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+line 3: syntax error near x 
+parser exit: 1
+ASM: none
+VM: not run

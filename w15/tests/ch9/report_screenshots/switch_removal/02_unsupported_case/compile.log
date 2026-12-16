@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/switch_removal/02_unsupported_case/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/02_unsupported_case.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 4: case label is not supported (case label not within a switch statement)
+[stderr]
+

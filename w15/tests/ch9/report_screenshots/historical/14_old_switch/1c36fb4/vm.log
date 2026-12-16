@@ -1,0 +1,66 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/14_old_switch/1c36fb4/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	27
+   6:  L3	12
+   7:  L2	36
+   8:  L4	17
+   9:  L5	22
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LITI	0,2
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LDA	0,20
+   9:  LOD	1,12
+  10:  STO	0,1
+  11:  JMP	0,27
+  12:  LDA	1,16
+  13:  LITI	0,10
+  14:  STX	0,1
+  15:  POP	0,1
+  16:  JMP	0,36
+  17:  LDA	1,16
+  18:  LITI	0,20
+  19:  STX	0,1
+  20:  POP	0,1
+  21:  JMP	0,36
+  22:  LDA	1,16
+  23:  LITI	0,30
+  24:  STX	0,1
+  25:  POP	0,1
+  26:  JMP	0,36
+  27:  LOD	0,20
+  28:  LITI	0,1
+  29:  EQLI	0,0
+  30:  JPT	0,12
+  31:  LOD	0,20
+  32:  LITI	0,2
+  33:  EQLI	0,0
+  34:  JPT	0,17
+  35:  JMP	0,22
+  36:  INT	0,12
+  37:  LDA	0,12
+  38:  LOD	1,16
+  39:  POP	0,5
+  40:  ADDR	0,-1
+  41:  CAL	0,0
+  42:  LDA	1,-4
+  43:  LITI	0,0
+  44:  STO	0,1
+  45:  RET	0,0
+  46:  RET	0,0
+start execution
+20
+end execution
+[stderr]
+

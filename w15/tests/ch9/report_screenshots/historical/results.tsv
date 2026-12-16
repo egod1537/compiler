@@ -1,0 +1,36 @@
+record	revision	expected	observed	diagnostic	compiler_exit	vm_exit	description	images
+historical/01_vm_build_path/history.json							상위 디렉터리에서 interp.y와 interp.l을 찾지 못하는 오류를 재현했다. 올바른 위치의 빌드 로그는 builds/9496329.	historical/01_vm_build_path/01.png
+historical/02_vm_clang_compat/after/history.json							인터프리터 빌드 종료 코드 1.	historical/02_vm_clang_compat/after/01.png
+historical/02_vm_clang_compat/before/history.json							인터프리터 빌드 종료 코드 1.	historical/02_vm_clang_compat/before/01.png
+historical/02_vm_clang_compat/final/history.json							인터프리터 빌드 종료 코드 0.	historical/02_vm_clang_compat/final/01.png
+historical/03_pointer_integer_build/51585d4/history.json	51585d4						빌드 오류 8건, pointer-to-integer 진단 8건.	historical/03_pointer_integer_build/51585d4/01.png
+historical/03_pointer_integer_build/5c88426/history.json	5c88426						빌드 오류 0건, pointer-to-integer 진단 0건.	historical/03_pointer_integer_build/5c88426/01.png
+historical/04_smoke_sto/9496329/history.json	9496329	result=42\n; end execution; exit 0	result=42\n		0	0	9496329: 관측값 'result=42', VM 종료 0.	historical/04_smoke_sto/9496329/01.png
+historical/04_smoke_sto/a1dd120/history.json	a1dd120	result=42\n; end execution; exit 0	result=42\nruntime error at pc 14 : illegal operand\n		0	1	a1dd120: 관측값 'result=42\\nruntime error at pc 14 : illegal operand', VM 종료 1.	historical/04_smoke_sto/a1dd120/01.png
+historical/05_vm_exit_status/88e6b94/history.json	88e6b94	result=42\n; end execution; exit 0	result=42\n		0	14	88e6b94: 관측값 'result=42', VM 종료 14.	historical/05_vm_exit_status/88e6b94/01.png
+historical/05_vm_exit_status/9496329/history.json	9496329	result=42\n; end execution; exit 0	result=42\n		0	0	9496329: 관측값 'result=42', VM 종료 0.	historical/05_vm_exit_status/9496329/01.png
+historical/06_syntax_error/197d2c5/history.json	197d2c5	syntax error		start syntax analysis\nline 3: syntax error near x 	1	미실행	197d2c5: 컴파일러 종료 1, VM 미실행.	historical/06_syntax_error/197d2c5/01.png
+historical/06_syntax_error/76b5c1c/history.json	76b5c1c	syntax error		start syntax analysis\nline 3: syntax error near x 	1	미실행	76b5c1c: 컴파일러 종료 1, VM 미실행.	historical/06_syntax_error/76b5c1c/01.png
+historical/07_semantic_error/197d2c5/history.json	197d2c5	undefined identifier missing		start syntax analysis\nline 2: syntax error: undefined identifier missing near missing	1	미실행	197d2c5: 컴파일러 종료 1, VM 미실행.	historical/07_semantic_error/197d2c5/01.png
+historical/07_semantic_error/76b5c1c/history.json	76b5c1c	undefined identifier missing		start syntax analysis\nline 2: syntax error: undefined identifier missing near missing	1	미실행	76b5c1c: 컴파일러 종료 1, VM 미실행.	historical/07_semantic_error/76b5c1c/01.png
+historical/08_struct_codegen/197d2c5/history.json	197d2c5	7\n		start syntax analysis\nstart semantic analysis\nstart code generation\n*** error at line 10: not implemented N_EXP_STRUCT for code generation\n*** error at line 10: not implemented T_STRUCT for code generation\n*** error at line 10: not implemented N_EXP_STRUCT for code generation\n*** error at line 10: not implemented T_STRUCT for code generation	1	미실행	197d2c5: 컴파일러 종료 1, VM 미실행.	historical/08_struct_codegen/197d2c5/01.png historical/08_struct_codegen/197d2c5/02.png
+historical/08_struct_codegen/8dd88ff/history.json	8dd88ff	7\n	7\n		0	0	8dd88ff: 관측값 '7', VM 종료 0.	historical/08_struct_codegen/8dd88ff/01.png historical/08_struct_codegen/8dd88ff/02.png
+historical/09_scanf_string/197d2c5/history.json	197d2c5	hello\n			0	0	197d2c5: 관측값 '', VM 종료 0.	historical/09_scanf_string/197d2c5/01.png
+historical/09_scanf_string/8dd88ff/history.json	8dd88ff	hello\n	hello\n		0	0	8dd88ff: 관측값 'hello', VM 종료 0.	historical/09_scanf_string/8dd88ff/01.png
+historical/10_local_initializer/8dd88ff/history.json	8dd88ff	10\n	0\n		0	0	8dd88ff: 관측값 '0', VM 종료 0.	historical/10_local_initializer/8dd88ff/01.png
+historical/10_local_initializer/e16cc2b/history.json	e16cc2b	10\n	10\n		0	0	e16cc2b: 관측값 '10', VM 종료 0.	historical/10_local_initializer/e16cc2b/01.png
+historical/11_global_initializer/8dd88ff/history.json	8dd88ff	8\n	0\n		0	0	8dd88ff: 관측값 '0', VM 종료 0.	historical/11_global_initializer/8dd88ff/01.png
+historical/11_global_initializer/e16cc2b/history.json	e16cc2b	8\n	8\n		0	0	e16cc2b: 관측값 '8', VM 종료 0.	historical/11_global_initializer/e16cc2b/01.png
+historical/12_postfix_lvalue/1c36fb4/history.json	1c36fb4	10,20,2,11,19,30,40\n	10,30,4,10,21,30,39\n		0	0	1c36fb4: 관측값 '10,30,4,10,21,30,39', VM 종료 0.	historical/12_postfix_lvalue/1c36fb4/01.png historical/12_postfix_lvalue/1c36fb4/02.png historical/12_postfix_lvalue/1c36fb4/03.png
+historical/12_postfix_lvalue/9db2bf5/history.json	9db2bf5	10,20,2,11,19,30,40\n	10,20,2,11,19,30,40\n		0	0	9db2bf5: 관측값 '10,20,2,11,19,30,40', VM 종료 0.	historical/12_postfix_lvalue/9db2bf5/01.png historical/12_postfix_lvalue/9db2bf5/02.png historical/12_postfix_lvalue/9db2bf5/03.png
+historical/13_stx_assignment/1c36fb4/history.json	1c36fb4	7,7,7,8\n	7,7,7,8\n		0	0	1c36fb4: 관측값 '7,7,7,8', VM 종료 0.	historical/13_stx_assignment/1c36fb4/01.png
+historical/13_stx_assignment/9db2bf5/history.json	9db2bf5	7,7,7,8\n	7,7,7,8\n		0	0	9db2bf5: 관측값 '7,7,7,8', VM 종료 0.	historical/13_stx_assignment/9db2bf5/01.png historical/13_stx_assignment/9db2bf5/02.png
+historical/14_old_switch/1c36fb4/history.json	1c36fb4	20\n	20\n		0	0	1c36fb4: 관측값 '20', VM 종료 0.	historical/14_old_switch/1c36fb4/01.png historical/14_old_switch/1c36fb4/02.png
+historical/14_old_switch/e16cc2b/history.json	e16cc2b	20\n		start syntax analysis\nstart semantic analysis\nstart code generation\n*** error at line 13: not implemented N_STMT_SWITCH for code generation	1	미실행	e16cc2b: 컴파일러 종료 1, VM 미실행.	historical/14_old_switch/e16cc2b/01.png
+historical/15_char_case/1c36fb4/history.json	1c36fb4	48000\n	48000\n		0	0	1c36fb4: 관측값 '48000', VM 종료 0.	historical/15_char_case/1c36fb4/01.png historical/15_char_case/1c36fb4/02.png historical/15_char_case/1c36fb4/03.png
+historical/15_char_case/archive_replay/history.json		48000\n	832000\n			0	수정 전 중간 소스는 Git에 없어 과거 ASM을 재실행했다. 관측값 '832000'.	historical/15_char_case/archive_replay/01.png historical/15_char_case/archive_replay/02.png historical/15_char_case/archive_replay/03.png
+historical/16_char_selector/1c36fb4/history.json	1c36fb4	256,20\n	256,20\n		0	0	1c36fb4: 관측값 '256,20', VM 종료 0.	historical/16_char_selector/1c36fb4/01.png historical/16_char_selector/1c36fb4/02.png
+historical/16_char_selector/archive_replay/history.json		256,20\n	256,90\n			0	수정 전 중간 소스는 Git에 없어 과거 ASM을 재실행했다. 관측값 '256,90'.	historical/16_char_selector/archive_replay/01.png historical/16_char_selector/archive_replay/02.png
+historical/17_char_case_layout/1c36fb4/history.json	1c36fb4	20,11,layout\n	20,11,layout\n		0	0	1c36fb4: 관측값 '20,11,layout', VM 종료 0.	historical/17_char_case_layout/1c36fb4/01.png historical/17_char_case_layout/1c36fb4/02.png
+historical/17_char_case_layout/archive_replay/history.json		20,11,layout\n	90,11,layout\n			0	수정 전 중간 소스는 Git에 없어 과거 ASM을 재실행했다. 관측값 '90,11,layout'.	historical/17_char_case_layout/archive_replay/01.png historical/17_char_case_layout/archive_replay/02.png
+historical/18_duplicate_case_archive/1c36fb4/history.json	1c36fb4	duplicate case diagnostic		start syntax analysis\nstart semantic analysis\nstart code generation\n*** error at line 6: duplicate case label	1	미실행	1c36fb4: 컴파일러 종료 1, VM 미실행.	historical/18_duplicate_case_archive/1c36fb4/01.png

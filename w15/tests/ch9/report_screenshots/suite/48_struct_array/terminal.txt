@@ -1,0 +1,163 @@
+$ s=tests/ch9/suite/cases/48_struct_array.c
+$ cat "$s"
+struct Point { int x; int y; };
+int main() {
+    struct Point p[2];
+    p[0].x = 4; p[0].y = 6;
+    p[1].x = 8; p[1].y = 12;
+    printf("%d,%d,%d\n", p[0].x + p[0].y, p[1].x + p[1].y,
+        p[0].x + p[0].y + p[1].x + p[1].y);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+10,20,30
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 32
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDA   1, 28
+	     LITI   0, 4
+	      STO   0, 0
+	      LOD   1, 28
+	      STO   0, 0
+	      LOD   1, 28
+	      POP   0, 1
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDA   1, 28
+	     LITI   0, 6
+	      STO   0, 0
+	      LOD   1, 28
+	      STO   0, 0
+	      LOD   1, 28
+	      POP   0, 1
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDA   1, 28
+	     LITI   0, 8
+	      STO   0, 0
+	      LOD   1, 28
+	      STO   0, 0
+	      LOD   1, 28
+	      POP   0, 1
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDA   1, 28
+	     LITI   0, 12
+	      STO   0, 0
+	      LOD   1, 28
+	      STO   0, 0
+	      LOD   1, 28
+	      POP   0, 1
+	      INT   0, 12
+	      LDA   0, 12
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 4
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      POP   0, 7
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d,%d,%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+10,20,30
+end execution
+VM exit: 0
+$ cmp -s reference.out vm.out  [exit 0]
+$ cmp -s expected.out vm.out  [exit 0]
+Expected: '10,20,30\n'
+Result: PASS

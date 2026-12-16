@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/12_string_array_initializer/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/12_string_array_initializer.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented aggregate initializer for code generation
+[stderr]
+

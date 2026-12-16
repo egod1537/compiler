@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/11_nonconstant_global/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/11_nonconstant_global.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented global initializer constant for code generation
+[stderr]
+

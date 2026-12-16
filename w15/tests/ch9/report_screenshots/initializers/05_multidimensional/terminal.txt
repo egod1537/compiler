@@ -1,0 +1,123 @@
+$ s=tests/ch9/initializers/cases/05_multidimensional.c
+$ cat "$s"
+int global[2][2] = {{3}, {0}};
+
+int main() {
+    int local[2][2] = {5};
+    printf("%d,%d,%d,%d,%d,%d\n", global[0][0], global[0][1], global[1][1],
+           local[0][0], local[0][1], local[1][1]);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+3,0,0,5,0,0
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 52
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 3
+.global_word 20 0
+main:
+	      INT   0, 32
+	      LDA   1, 12
+	     LITI   0, 5
+	      STO   0, 1
+	      LDA   1, 16
+	     LITI   0, 0
+	      STO   0, 1
+	      LDA   1, 20
+	     LITI   0, 0
+	      STO   0, 1
+	      LDA   1, 24
+	     LITI   0, 0
+	      STO   0, 1
+	      INT   0, 12
+	      LDA   0, 28
+	      LDA   0, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 0
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   0, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 0
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 0
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      LDA   1, 12
+	     LITI   0, 1
+	     LITI   0, 8
+	     MULI   0, 0
+	   OFFSET   0, 0
+	     LITI   0, 1
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	      POP   0, 10
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    28  "%d,%d,%d,%d,%d,%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+3,0,0,5,0,0
+end execution
+VM exit: 0
+$ cmp -s reference.out vm.out  [exit 0]
+$ cmp -s expected.out vm.out  [exit 0]
+Expected: '3,0,0,5,0,0\n'
+Result: PASS

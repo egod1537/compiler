@@ -1,0 +1,100 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/05_multidimensional/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,52
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,32
+   4:  LDA	1,12
+   5:  LITI	0,5
+   6:  STO	0,1
+   7:  LDA	1,16
+   8:  LITI	0,0
+   9:  STO	0,1
+  10:  LDA	1,20
+  11:  LITI	0,0
+  12:  STO	0,1
+  13:  LDA	1,24
+  14:  LITI	0,0
+  15:  STO	0,1
+  16:  INT	0,12
+  17:  LDA	0,28
+  18:  LDA	0,12
+  19:  LITI	0,0
+  20:  LITI	0,8
+  21:  MULI	0,0
+  22:  OFFSET	0,0
+  23:  LITI	0,0
+  24:  LITI	0,4
+  25:  MULI	0,0
+  26:  OFFSET	0,0
+  27:  LDI	0,1
+  28:  LDA	0,12
+  29:  LITI	0,0
+  30:  LITI	0,8
+  31:  MULI	0,0
+  32:  OFFSET	0,0
+  33:  LITI	0,1
+  34:  LITI	0,4
+  35:  MULI	0,0
+  36:  OFFSET	0,0
+  37:  LDI	0,1
+  38:  LDA	0,12
+  39:  LITI	0,1
+  40:  LITI	0,8
+  41:  MULI	0,0
+  42:  OFFSET	0,0
+  43:  LITI	0,1
+  44:  LITI	0,4
+  45:  MULI	0,0
+  46:  OFFSET	0,0
+  47:  LDI	0,1
+  48:  LDA	1,12
+  49:  LITI	0,0
+  50:  LITI	0,8
+  51:  MULI	0,0
+  52:  OFFSET	0,0
+  53:  LITI	0,0
+  54:  LITI	0,4
+  55:  MULI	0,0
+  56:  OFFSET	0,0
+  57:  LDI	0,1
+  58:  LDA	1,12
+  59:  LITI	0,0
+  60:  LITI	0,8
+  61:  MULI	0,0
+  62:  OFFSET	0,0
+  63:  LITI	0,1
+  64:  LITI	0,4
+  65:  MULI	0,0
+  66:  OFFSET	0,0
+  67:  LDI	0,1
+  68:  LDA	1,12
+  69:  LITI	0,1
+  70:  LITI	0,8
+  71:  MULI	0,0
+  72:  OFFSET	0,0
+  73:  LITI	0,1
+  74:  LITI	0,4
+  75:  MULI	0,0
+  76:  OFFSET	0,0
+  77:  LDI	0,1
+  78:  POP	0,10
+  79:  ADDR	0,-1
+  80:  CAL	0,0
+  81:  LDA	1,-4
+  82:  LITI	0,0
+  83:  STO	0,1
+  84:  RET	0,0
+  85:  RET	0,0
+start execution
+3,0,0,5,0,0
+end execution
+[stderr]
+

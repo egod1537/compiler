@@ -1,0 +1,10 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/suite/cases/33_missing_semicolon.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/suite/33_missing_semicolon/reference
+[종료 코드] 1
+[stdout]
+
+[stderr]
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/suite/cases/33_missing_semicolon.c:2:10: error: expected ';' at end of declaration
+    2 |     int x
+      |          ^
+      |          ;
+1 error generated.

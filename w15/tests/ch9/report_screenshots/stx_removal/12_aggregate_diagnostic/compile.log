@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/stx_removal/12_aggregate_diagnostic/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/stx_removal/cases/12_aggregate_diagnostic.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 9: not implemented aggregate assignment for code generation
+[stderr]
+

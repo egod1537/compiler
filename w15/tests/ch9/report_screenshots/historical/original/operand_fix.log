@@ -1,0 +1,1288 @@
+Step 6 인터프리터 재빌드 및 피연산자 회귀 테스트
+기준 커밋 37c5fe2d52fa8f89b79527bf5f0ee44f8b7cba6a
+상대 명령 경로는 w15/를 기준으로 합니다. 빌드와 컴파일 명령의 표준 오류는 표준 출력에 병합했습니다.
+덮어쓰기 전 로컬 보존 경로 /tmp/w15-step6-backup.AgeuBG
+
+[컴파일러 빌드 준비]
+복원 전 build.log 오류 원문
+
+$ cat build.log
+bison: interp.y: cannot open: No such file or directory
+[종료 코드 0]
+
+$ git restore --source=5c88426 -- build.log
+[종료 코드 0]
+컴파일러 빌드 로그를 5c88426의 내용으로 복원했습니다.
+
+$ make -q
+[종료 코드 0]
+Make 의존성 기준으로 parser가 최신 상태입니다.
+
+$ test -x parser
+[종료 코드 0]
+
+[인터프리터 파일 보존]
+
+$ mkdir /tmp/w15-step6-backup.AgeuBG/interpreter
+[종료 코드 0]
+
+$ cp -p interpreter/a.out interpreter/build.log interpreter/y.tab.c interpreter/y.tab.h interpreter/lex.yy.c /tmp/w15-step6-backup.AgeuBG/interpreter/
+[종료 코드 0]
+
+[인터프리터 재빌드]
+$ cd interpreter
+[종료 코드 0]
+interpreter/build.log 전문
+
+$ cat interpreter/build.log
+빌드 위치 w15/interpreter/
+
+$ yacc -d interp.y
+[종료 코드 0]
+
+$ lex interp.l
+[종료 코드 0]
+
+$ cc y.tab.c lex.yy.c interp.c lib.c
+interp.y:58:17: warning: passing arguments to 'put_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   58 |     { put_symbol(yyvsp[-2],pc);}
+      |                 ^
+interp.y:60:15: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 |     { gen_code(yyvsp[-4],yyvsp[-3],yyvsp[-1]);}
+      |               ^
+interp.y:62:46: warning: passing arguments to 'get_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 |     { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |                                              ^
+interp.y:62:15: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 |     { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |               ^
+interp.y:64:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 |     { put_data(yyvsp[-2],1,yyvsp[-1]);}
+      |               ^
+interp.y:66:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 |     { put_data(yyvsp[-2],2,yyvsp[-1]);}
+      |               ^
+interp.y:68:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 |     { put_data(yyvsp[-2],3,yyvsp[-1]);}
+      |               ^
+interp.y:70:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   70 |     { put_data(yyvsp[-2],4,yyvsp[-1]);}
+      |               ^
+interp.y:24:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   24 | int search_symbol();
+      |     ^
+interp.y:80:5: note: conflicting prototype is here
+   80 | int search_symbol(char *s)
+      |     ^
+interp.y:27:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   27 | int get_symbol();
+      |     ^
+interp.y:90:5: note: conflicting prototype is here
+   90 | int get_symbol(char *s)
+      |     ^
+interp.y:26:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   26 | void put_symbol();
+      |      ^
+interp.y:101:6: note: conflicting prototype is here
+  101 | void put_symbol(char *s, int p)
+      |      ^
+interp.y:107:18: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 |                         assemble_error(2,s);
+      |                                       ^
+interp.y:28:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   28 | void put_data();
+      |      ^
+interp.y:117:6: note: conflicting prototype is here
+  117 | void put_data(int i,int k, char *s)
+      |      ^
+interp.y:121:19: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  121 |                 *(stack_i+i/4)= (int)s;
+      |                                 ^~~~~~
+interp.y:128:16: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  128 |                 *(stack_c+i)=(int)s;
+      |                              ^~~~~~
+interp.y:130:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  130 |                 assemble_error(100);
+      |                               ^
+interp.y:31:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   31 | int is_inst2();
+      |     ^
+interp.y:142:5: note: conflicting prototype is here
+  142 | int is_inst2(OPCODE op)
+      |     ^
+interp.y:159:19: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 |                                 assemble_error(1,symbol[j].name);
+      |                                               ^
+interp.y:33:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   33 | void gen_code();
+      |      ^
+interp.y:164:6: note: conflicting prototype is here
+  164 | void gen_code(OPCODE op, int l, long a)
+      |      ^
+interp.y:167:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  167 |                 assemble_error(10);
+      |                               ^
+interp.y:25:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   25 | int search_opcode();
+      |     ^
+interp.y:185:5: note: conflicting prototype is here
+  185 | int search_opcode(char *s)
+      |     ^
+interp.y:207:9: warning: incompatible pointer types assigning to 'float *' from 'int[20000]' [-Wincompatible-pointer-types]
+  207 |         stack_f=stack;
+      |                ^~~~~~
+interp.y:208:9: warning: incompatible pointer types assigning to 'char *' from 'int[20000]' [-Wincompatible-pointer-types]
+  208 |         stack_c=stack;
+      |                ^~~~~~
+interp.y:214:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+  214 | void main(int argc, char *argv[]) 
+      | ^
+interp.y:214:1: note: change return type to 'int'
+  214 | void main(int argc, char *argv[]) 
+      | ^~~~
+      | int
+interp.y:35:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   35 | void assemble_error();
+      |      ^
+interp.y:242:6: note: conflicting prototype is here
+  242 | void assemble_error(int i, char *s)
+      |      ^
+25 warnings generated.
+interp.l:31:29: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   31 | { yylval=(YYSTYPE)makeString(yytext); return(FLOAT);}
+      |                             ^
+interp.l:32:23: warning: passing arguments to 'search_opcode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   32 | { yylval=search_opcode(yytext); 
+      |                       ^
+interp.l:34:32: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   34 |                                         yylval=(YYSTYPE)makeString(yytext);
+      |                                                                   ^
+interp.l:36:24: warning: passing arguments to 'is_inst2' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 |                                   else if (is_inst2(yylval)) return (INST2); 
+      |                                                    ^
+interp.l:38:29: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   38 | { yylval=(YYSTYPE)makeString(yytext); return(STRING);}
+      |                             ^
+interp.l:16:7: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   16 | char *makeString();
+      |       ^
+interp.l:43:7: note: conflicting prototype is here
+   43 | char *makeString(char *s)
+      |       ^
+6 warnings generated.
+interp.c:16:20: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   16 | void dump_stack(), check_operand_zero();
+      |                    ^
+interp.c:64:6: note: conflicting prototype is here
+   64 | void check_operand_zero(int opr) {
+      |      ^
+1 warning generated.
+lib.c:25:6: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   25 |   ss = stack;
+      |      ^ ~~~~~
+lib.c:26:5: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   26 |   s = &stack[stack[i] / 4];
+      |     ^ ~~~~~~~~~~~~~~~~~~~~
+lib.c:27:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   27 |   while (c = *(s++)) {
+      |          ~~^~~~~~~~
+lib.c:27:12: note: place parentheses around the assignment to silence this warning
+   27 |   while (c = *(s++)) {
+      |            ^       
+      |          (         )
+lib.c:27:12: note: use '==' to turn this assignment into an equality comparison
+   27 |   while (c = *(s++)) {
+      |            ^
+      |            ==
+lib.c:57:12: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   57 |         ss = stack;
+      |            ^ ~~~~~
+lib.c:62:17: warning: incomplete format specifier [-Wformat]
+   62 |         printf("\%");
+      |                 ^
+lib.c:65:24: warning: data argument not used by format string [-Wformat-extra-args]
+   65 |         printf("\%%c", c);
+      |                ~~~~~~  ^
+lib.c:80:5: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   80 |   s = &stack[stack[i] / 4];
+      |     ^ ~~~~~~~~~~~~~~~~~~~~
+lib.c:81:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 |   while (c = *(s++)) {
+      |          ~~^~~~~~~~
+lib.c:81:12: note: place parentheses around the assignment to silence this warning
+   81 |   while (c = *(s++)) {
+      |            ^       
+      |          (         )
+lib.c:81:12: note: use '==' to turn this assignment into an equality comparison
+   81 |   while (c = *(s++)) {
+      |            ^
+      |            ==
+lib.c:119:24: warning: data argument not used by format string [-Wformat-extra-args]
+  119 |         printf("\%%c", c);
+      |                ~~~~~~  ^
+9 warnings generated.
+[종료 코드 0]
+[종료 코드 0]
+[인터프리터 재빌드 종료 코드 0]
+
+$ test -x interpreter/a.out
+[종료 코드 0]
+빌드 판정 — 성공
+
+[A 기본 출력]
+실행 전 a.asm 없음.
+
+$ ./parser tests/ch9/smoke.c
+start syntax analysis
+start semantic analysis
+start code generation
+[종료 코드 0]
+
+$ test -s a.asm
+[종료 코드 0]
+
+$ cat a.asm
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 12
+	     LITI   0, 40
+	     LITI   0, 2
+	     ADDI   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "result=%d\n"
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+result=42
+end execution
+
+$ ./interpreter/a.out a.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,12
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,40
+   7:  LITI	0,2
+   8:  ADDI	0,0
+   9:  POP	0,5
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[B -o 지정 출력]
+
+$ mv tests/ch9/smoke.asm /tmp/w15-step6-backup.AgeuBG/original-smoke.asm
+[종료 코드 0]
+
+$ ./parser -o tests/ch9/smoke.asm tests/ch9/smoke.c
+start syntax analysis
+start semantic analysis
+start code generation
+[종료 코드 0]
+
+$ test -s tests/ch9/smoke.asm
+[종료 코드 0]
+
+$ cat tests/ch9/smoke.asm
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 12
+	      INT   0, 12
+	      LDA   0, 12
+	     LITI   0, 40
+	     LITI   0, 2
+	     ADDI   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "result=%d\n"
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+result=42
+end execution
+
+$ ./interpreter/a.out tests/ch9/smoke.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,12
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,40
+   7:  LITI	0,2
+   8:  ADDI	0,0
+   9:  POP	0,5
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[C 기존 인터프리터 단독 회귀]
+
+$ cat interpreter/smoke.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 40
+LITI 0, 2
+ADDI 0, 0
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+result=42
+end execution
+
+$ ./interpreter/a.out interpreter/smoke.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,40
+   4:  LITI	0,2
+   5:  ADDI	0,0
+   6:  POP	0,5
+   7:  ADDR	0,-1
+   8:  CAL	0,0
+   9:  RET	0,0
+start execution
+result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[A·B 어셈블리 보존]
+
+$ cmp -s a.asm tests/ch9/smoke.asm
+[종료 코드 0]
+두 경로의 새 어셈블리가 바이트 단위로 동일합니다. 저장소에는 tests/ch9/smoke.asm으로 보존합니다.
+
+$ mv a.asm /tmp/w15-step6-backup.AgeuBG/generated-a.asm
+[종료 코드 0]
+
+[A–C 판정]
+A, B, C에서 각각 result=42와 end execution을 확인했습니다. 세 테스트의 실제 종료 코드가 14로, 기대한 0과 달라 모두 실패입니다.
+
+[D 단일 워드 메모리 명령 회귀]
+유효 피연산자 0과 1은 동일한 프로그램 출력과 종료 코드 0이 기대됩니다.
+비허용 피연산자 2와 -1은 해당 명령에서 illegal operand 오류 및 종료 코드 1이 기대됩니다.
+LDI는 워드 값, LDX는 남아 있는 주소와 값, STO는 저장값과 인접 워드, STX는 스택에 남은 값과 저장값 및 인접 워드를 확인합니다.
+
+[ldi, a0 정상 케이스]
+
+$ cat tests/ch9/operands/ldi-a0.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDI 0, 0
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+result=42
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,0
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[ldi, a1 정상 케이스]
+
+$ cat tests/ch9/operands/ldi-a1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDI 0, 1
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+result=42
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,1
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[ldi 0·1 관찰 동작 비교]
+
+$ cmp -s /tmp/w15-step6-backup.AgeuBG/ldi-a0.actual /tmp/w15-step6-backup.AgeuBG/ldi-a1.actual
+[종료 코드 0]
+두 피연산자에서 기대한 값과 실행 구간이 일치합니다. 종료 코드 판정은 개별 케이스에 기록했습니다.
+
+[ldi, a2 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/ldi-a2.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDI 0, 2
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 4 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,2
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+판정 — 성공
+
+[ldi, a-neg1 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/ldi-a-neg1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDI 0, -1
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 4 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/ldi-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDI	0,-1
+   5:  POP	0,5
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+판정 — 성공
+
+[ldx, a0 정상 케이스]
+
+$ cat tests/ch9/operands/ldx-a0.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDX 0, 0
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "addr=%d result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+addr=48 result=42
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,0
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+addr=48 result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+addr=48 result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[ldx, a1 정상 케이스]
+
+$ cat tests/ch9/operands/ldx-a1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDX 0, 1
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "addr=%d result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+addr=48 result=42
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,1
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+addr=48 result=42
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+addr=48 result=42
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[ldx 0·1 관찰 동작 비교]
+
+$ cmp -s /tmp/w15-step6-backup.AgeuBG/ldx-a0.actual /tmp/w15-step6-backup.AgeuBG/ldx-a1.actual
+[종료 코드 0]
+두 피연산자에서 기대한 값과 실행 구간이 일치합니다. 종료 코드 판정은 개별 케이스에 기록했습니다.
+
+[ldx, a2 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/ldx-a2.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDX 0, 2
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "addr=%d result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 4 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,2
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+판정 — 성공
+
+[ldx, a-neg1 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/ldx-a-neg1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDX 0, -1
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "addr=%d result=%d\n"
+.literal 48 42
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 4 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/ldx-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,-1
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+runtime error at pc 4 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 4 : illegal operand
+판정 — 성공
+
+[sto, a0 정상 케이스]
+
+$ cat tests/ch9/operands/sto-a0.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STO 0, 0
+LOD 0, 48
+LOD 0, 52
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+stored=42 next=99
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,0
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+stored=42 next=99
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+stored=42 next=99
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[sto, a1 정상 케이스]
+
+$ cat tests/ch9/operands/sto-a1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STO 0, 1
+LOD 0, 48
+LOD 0, 52
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+stored=42 next=99
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+stored=42 next=99
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+stored=42 next=99
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[sto 0·1 관찰 동작 비교]
+
+$ cmp -s /tmp/w15-step6-backup.AgeuBG/sto-a0.actual /tmp/w15-step6-backup.AgeuBG/sto-a1.actual
+[종료 코드 0]
+두 피연산자에서 기대한 값과 실행 구간이 일치합니다. 종료 코드 판정은 개별 케이스에 기록했습니다.
+
+[sto, a2 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/sto-a2.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STO 0, 2
+LOD 0, 48
+LOD 0, 52
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 5 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,2
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+판정 — 성공
+
+[sto, a-neg1 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/sto-a-neg1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STO 0, -1
+LOD 0, 48
+LOD 0, 52
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 5 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/sto-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STO	0,-1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,6
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+판정 — 성공
+
+[stx, a0 정상 케이스]
+
+$ cat tests/ch9/operands/stx-a0.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STX 0, 0
+LOD 0, 48
+LOD 0, 52
+POP 0, 7
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "value=%d stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+value=42 stored=42 next=99
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a0.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,0
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+value=42 stored=42 next=99
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[stx, a1 정상 케이스]
+
+$ cat tests/ch9/operands/stx-a1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STX 0, 1
+LOD 0, 48
+LOD 0, 52
+POP 0, 7
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "value=%d stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 0, 표준 오류 없음
+start execution
+value=42 stored=42 next=99
+end execution
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+value=42 stored=42 next=99
+end execution
+[표준 오류]
+[종료 코드 14]
+실제 실행 구간
+start execution
+value=42 stored=42 next=99
+end execution
+판정 — 실패. 위 실제 종료 코드, 실행 구간 또는 표준 오류가 기대와 다릅니다.
+
+[stx 0·1 관찰 동작 비교]
+
+$ cmp -s /tmp/w15-step6-backup.AgeuBG/stx-a0.actual /tmp/w15-step6-backup.AgeuBG/stx-a1.actual
+[종료 코드 0]
+두 피연산자에서 기대한 값과 실행 구간이 일치합니다. 종료 코드 판정은 개별 케이스에 기록했습니다.
+
+[stx, a2 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/stx-a2.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STX 0, 2
+LOD 0, 48
+LOD 0, 52
+POP 0, 7
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "value=%d stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 5 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a2.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,2
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+판정 — 성공
+
+[stx, a-neg1 의도적 실패 케이스]
+
+$ cat tests/ch9/operands/stx-a-neg1.asm
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STX 0, -1
+LOD 0, 48
+LOD 0, 52
+POP 0, 7
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "value=%d stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+[종료 코드 0]
+기대 결과 — 종료 코드 1, 표준 오류 없음
+start execution
+runtime error at pc 5 : illegal operand
+
+$ ./interpreter/a.out tests/ch9/operands/stx-a-neg1.asm
+[표준 출력]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LITI	0,42
+   5:  STX	0,-1
+   6:  LOD	0,48
+   7:  LOD	0,52
+   8:  POP	0,7
+   9:  ADDR	0,-1
+  10:  CAL	0,0
+  11:  RET	0,0
+start execution
+runtime error at pc 5 : illegal operand
+[표준 오류]
+[종료 코드 1]
+실제 실행 구간
+start execution
+runtime error at pc 5 : illegal operand
+판정 — 성공
+
+[D 판정]
+정상 케이스 전체 기준 통과 0/8, 0과 1의 기대 동작 일치 4/4, 비허용 값 거부 통과 8/8.
+
+[종료 코드 14 원인 확인]
+$ otool -tvV interpreter/a.out
+[main과 interp의 반환 부분 발췌]
+main
+00000001000019e8	bl	_interp
+00000001000019ec	ldp	x29, x30, [sp, #0x20]
+00000001000019f0	add	sp, sp, #0x30
+00000001000019f4	ret
+interp
+00000001000050d0	add	x0, x0, #0x68a ; literal pool for: "end execution\n"
+00000001000050d4	bl	0x100005ae8 ; symbol stub for: _printf
+00000001000050d8	ldp	x29, x30, [sp, #0x60]
+00000001000050dc	add	sp, sp, #0x70
+00000001000050e0	ret
+[종료 코드 0]
+interpreter/interp.y:214의 void main은 interp()가 끝난 뒤 프로세스 종료 코드를 설정하지 않습니다.
+이번 arm64 바이너리에서는 _interp의 마지막 printf가 출력한 바이트 수 14가 반환 레지스터에 남고, _main도 그 값을 바꾸지 않은 채 반환합니다.
+최소 수정안 — interpreter/interp.y의 진입점 반환형을 int로 바꾸고 interp() 직후에 return 0;을 추가한 뒤 yacc부터 재빌드합니다. 기존 오류 경로의 종료 코드 1은 유지합니다.
+컴파일러·인터프리터 소스와 Step 5 실패 로그는 그대로 보존했습니다.
+
+[기존 사용자 파일 보존 확인]
+
+$ cmp -s interpreter/a.out /tmp/w15-step6-backup.AgeuBG/interpreter/a.out
+[종료 코드 0]
+새 바이너리는 재빌드 전 로컬 바이너리와 바이트 단위로 동일합니다.
+
+$ cmp -s tests/ch9/smoke.asm /tmp/w15-step6-backup.AgeuBG/original-smoke.asm
+[종료 코드 0]
+새 통합 ASM도 기존 smoke.asm과 바이트 단위로 동일합니다.
+
+전체 판정 — 실패. 명령의 워드 동작과 비허용 값 거부는 기대대로였으나 정상 경로의 종료 코드 0을 충족하지 못했습니다.

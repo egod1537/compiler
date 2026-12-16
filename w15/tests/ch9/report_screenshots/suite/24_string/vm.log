@@ -1,0 +1,29 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/24_string/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LDA	0,20
+   7:  POP	0,5
+   8:  ADDR	0,-1
+   9:  CAL	0,0
+  10:  LDA	1,-4
+  11:  LITI	0,0
+  12:  STO	0,1
+  13:  RET	0,0
+  14:  RET	0,0
+start execution
+hello
+end execution
+[stderr]
+

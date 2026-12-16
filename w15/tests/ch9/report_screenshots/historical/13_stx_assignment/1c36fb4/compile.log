@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/13_stx_assignment/1c36fb4/program.asm /Users/yang/proj/compiler/w15/tests/ch9/stx_removal/cases/01_chain.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

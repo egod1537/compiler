@@ -1,0 +1,22 @@
+$ ./interpreter/a.out /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/operands/ldx-a0.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,48
+   4:  LDX	0,0
+   5:  POP	0,6
+   6:  ADDR	0,-1
+   7:  CAL	0,0
+   8:  RET	0,0
+start execution
+addr=48 result=42
+end execution
+[stderr]
+

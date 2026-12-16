@@ -1,0 +1,54 @@
+$ s=tests/ch9/stx_removal/cases/12_aggregate_diagnostic.c
+$ cat "$s"
+struct Pair {
+    int x;
+    int y;
+};
+
+int main() {
+    struct Pair a = {1, 2};
+    struct Pair b = {3, 4};
+    a = b;
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 9: not implemented aggregate assignment for code generation
+parser exit: 1
+$ cat "$d/program.asm"
+	      INT   0, 12
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 32
+	      LDA   1, 12
+	     LITI   0, 1
+	      STO   0, 1
+	      LDA   1, 16
+	     LITI   0, 2
+	      STO   0, 1
+	      LDA   1, 20
+	     LITI   0, 3
+	      STO   0, 1
+	      LDA   1, 24
+	     LITI   0, 4
+	      STO   0, 1
+	      POP   0, 2
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+
+VM: not run (expected compile error)
+Expected diagnostic: not implemented aggregate assignment
+Expected: 'not implemented aggregate assignment'
+Result: PASS

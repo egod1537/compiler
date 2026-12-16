@@ -1,0 +1,70 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/37_chain_assignment/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,32
+   4:  LDA	1,12
+   5:  LDA	1,28
+   6:  LDA	1,16
+   7:  LDA	1,28
+   8:  LDA	1,20
+   9:  LDA	1,28
+  10:  LITI	0,7
+  11:  STO	0,0
+  12:  LOD	1,28
+  13:  STO	0,0
+  14:  LOD	1,28
+  15:  STO	0,0
+  16:  LOD	1,28
+  17:  STO	0,0
+  18:  LOD	1,28
+  19:  STO	0,0
+  20:  LOD	1,28
+  21:  STO	0,0
+  22:  LOD	1,28
+  23:  POP	0,1
+  24:  LDA	1,24
+  25:  LDA	1,28
+  26:  LDA	1,12
+  27:  LDA	1,28
+  28:  LITI	0,9
+  29:  STO	0,0
+  30:  LOD	1,28
+  31:  STO	0,0
+  32:  LOD	1,28
+  33:  LITI	0,0
+  34:  ADDI	0,0
+  35:  STO	0,0
+  36:  LOD	1,28
+  37:  STO	0,0
+  38:  LOD	1,28
+  39:  POP	0,1
+  40:  INT	0,12
+  41:  LDA	0,12
+  42:  LOD	1,16
+  43:  LOD	1,20
+  44:  LOD	1,12
+  45:  LITI	0,2
+  46:  SUBI	0,0
+  47:  LOD	1,24
+  48:  POP	0,8
+  49:  ADDR	0,-1
+  50:  CAL	0,0
+  51:  LDA	1,-4
+  52:  LITI	0,0
+  53:  STO	0,1
+  54:  RET	0,0
+  55:  RET	0,0
+start execution
+7,7,7,9
+end execution
+[stderr]
+

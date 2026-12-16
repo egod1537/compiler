@@ -1,0 +1,12 @@
+$ cmp -s reference.out vm.out
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ cmp -s expected.out vm.out
+[종료 코드] 0
+[stdout]
+
+[stderr]
+

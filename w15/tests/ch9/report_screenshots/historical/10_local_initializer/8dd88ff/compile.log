@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/10_local_initializer/8dd88ff/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/25_initializer_local.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

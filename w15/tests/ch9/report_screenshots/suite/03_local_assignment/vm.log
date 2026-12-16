@@ -1,0 +1,47 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/03_local_assignment/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LDA	1,16
+   6:  LITI	0,7
+   7:  STO	0,0
+   8:  LOD	1,16
+   9:  STO	0,0
+  10:  LOD	1,16
+  11:  POP	0,1
+  12:  LDA	1,12
+  13:  LDA	1,16
+  14:  LOD	1,12
+  15:  LITI	0,3
+  16:  MULI	0,0
+  17:  STO	0,0
+  18:  LOD	1,16
+  19:  STO	0,0
+  20:  LOD	1,16
+  21:  POP	0,1
+  22:  INT	0,12
+  23:  LDA	0,12
+  24:  LOD	1,12
+  25:  POP	0,5
+  26:  ADDR	0,-1
+  27:  CAL	0,0
+  28:  LDA	1,-4
+  29:  LITI	0,0
+  30:  STO	0,1
+  31:  RET	0,0
+  32:  RET	0,0
+start execution
+21
+end execution
+[stderr]
+

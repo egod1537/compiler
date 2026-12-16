@@ -1,0 +1,243 @@
+$ yacc -d interp.y
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ lex interp.l
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ cc y.tab.c lex.yy.c interp.c lib.c
+[종료 코드] 1
+[stdout]
+
+[stderr]
+y.tab.c:1103:16: error: call to undeclared function 'yylex'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1103 |       yychar = yylex ();
+      |                ^
+interp.y:55:29: warning: passing arguments to 'put_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   55 |                 { put_symbol(yyvsp[-2],pc);}
+      |                             ^
+interp.y:57:27: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   57 |                 { gen_code(yyvsp[-4],yyvsp[-3],yyvsp[-1]);}
+      |                           ^
+interp.y:59:58: warning: passing arguments to 'get_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 |                 { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |                                                          ^
+interp.y:59:27: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   59 |                 { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |                           ^
+interp.y:61:27: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   61 |                 { put_data(yyvsp[-2],1,yyvsp[-1]);}
+      |                           ^
+interp.y:63:27: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   63 |                 { put_data(yyvsp[-2],2,yyvsp[-1]);}
+      |                           ^
+interp.y:65:27: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   65 |                 { put_data(yyvsp[-2],3,yyvsp[-1]);}
+      |                           ^
+interp.y:67:27: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   67 |                 { put_data(yyvsp[-2],4,yyvsp[-1]);}
+      |                           ^
+y.tab.c:1280:7: error: call to undeclared function 'yyerror'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1280 |       yyerror (YY_("syntax error"));
+      |       ^
+y.tab.c:1391:3: error: call to undeclared function 'yyerror'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1391 |   yyerror (YY_("memory exhausted"));
+      |   ^
+interp.y:22:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   22 | int search_symbol();
+      |     ^
+interp.y:77:5: note: conflicting prototype is here
+   77 | int search_symbol(char *s)
+      |     ^
+interp.y:25:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   25 | int get_symbol();
+      |     ^
+interp.y:87:5: note: conflicting prototype is here
+   87 | int get_symbol(char *s)
+      |     ^
+interp.y:24:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   24 | void put_symbol();
+      |      ^
+interp.y:98:6: note: conflicting prototype is here
+   98 | void put_symbol(char *s, int p)
+      |      ^
+interp.y:104:18: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  104 |                         assemble_error(2,s);
+      |                                       ^
+interp.y:26:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   26 | void put_data();
+      |      ^
+interp.y:114:6: note: conflicting prototype is here
+  114 | void put_data(int i,int k, char *s)
+      |      ^
+interp.y:118:19: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  118 |                 *(stack_i+i/4)= (int)s;
+      |                                 ^~~~~~
+interp.y:120:22: warning: passing arguments to 'atof' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  120 |                 *(stack_f+i/4)=atof(s);
+      |                                    ^
+interp.y:125:16: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  125 |                 *(stack_c+i)=(int)s;
+      |                              ^~~~~~
+interp.y:127:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  127 |                 assemble_error(100);
+      |                               ^
+interp.y:29:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   29 | int is_inst2();
+      |     ^
+interp.y:139:5: note: conflicting prototype is here
+  139 | int is_inst2(OPCODE op)
+      |     ^
+interp.y:156:19: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  156 |                                 assemble_error(1,symbol[j].name);
+      |                                               ^
+interp.y:31:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   31 | void gen_code();
+      |      ^
+interp.y:161:6: note: conflicting prototype is here
+  161 | void gen_code(OPCODE op, int l, long a)
+      |      ^
+interp.y:164:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  164 |                 assemble_error(10);
+      |                               ^
+interp.y:23:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   23 | int search_opcode();
+      |     ^
+interp.y:182:5: note: conflicting prototype is here
+  182 | int search_opcode(char *s)
+      |     ^
+interp.y:204:9: warning: incompatible pointer types assigning to 'float *' from 'int[20000]' [-Wincompatible-pointer-types]
+  204 |         stack_f=stack;
+      |                ^~~~~~
+interp.y:205:9: warning: incompatible pointer types assigning to 'char *' from 'int[20000]' [-Wincompatible-pointer-types]
+  205 |         stack_c=stack;
+      |                ^~~~~~
+interp.y:211:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+  211 | void main(int argc, char *argv[]) 
+      | ^
+interp.y:211:1: note: change return type to 'int'
+  211 | void main(int argc, char *argv[]) 
+      | ^~~~
+      | int
+interp.y:215:3: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  215 |                 exit(1);}
+      |                 ^
+interp.y:215:3: note: include the header <stdlib.h> or explicitly provide a declaration for 'exit'
+interp.y:231:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+  231 | yyerror (char *s)
+      | ^
+      | int
+interp.y:33:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   33 | void assemble_error();
+      |      ^
+interp.y:239:6: note: conflicting prototype is here
+  239 | void assemble_error(int i, char *s)
+      |      ^
+26 warnings and 5 errors generated.
+interp.l:31:20: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   31 | { yylval=makeString(yytext); return(FLOAT);}
+      |                    ^
+interp.l:31:9: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+   31 | { yylval=makeString(yytext); return(FLOAT);}
+      |         ^~~~~~~~~~~~~~~~~~~
+interp.l:32:23: warning: passing arguments to 'search_opcode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   32 | { yylval=search_opcode(yytext); 
+      |                       ^
+interp.l:34:23: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   34 |                                         yylval=makeString(yytext);
+      |                                                          ^
+interp.l:34:12: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+   34 |                                         yylval=makeString(yytext);
+      |                                               ^~~~~~~~~~~~~~~~~~~
+interp.l:36:24: warning: passing arguments to 'is_inst2' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 |                                   else if (is_inst2(yylval)) return (INST2); 
+      |                                                    ^
+interp.l:38:20: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   38 | { yylval=makeString(yytext); return(STRING);}
+      |                    ^
+interp.l:38:9: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+   38 | { yylval=makeString(yytext); return(STRING);}
+      |         ^~~~~~~~~~~~~~~~~~~
+interp.l:16:7: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   16 | char *makeString();
+      |       ^
+interp.l:43:7: note: conflicting prototype is here
+   43 | char *makeString(char *s)
+      |       ^
+interp.l:54:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+   54 | yywrap()
+      | ^
+      | int
+6 warnings and 4 errors generated.
+interp.c:23:2: error: call to undeclared library function 'printf' with type 'int (const char *, ...)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   23 |         printf("\n===========stack dump================\n");
+      |         ^
+interp.c:23:2: note: include the header <stdio.h> or explicitly provide a declaration for 'printf'
+interp.c:45:4: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   45 |    exit(1);
+      |    ^
+interp.c:45:4: note: include the header <stdlib.h> or explicitly provide a declaration for 'exit'
+interp.c:14:20: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   14 | void    dump_stack(),check_operand_zero();
+      |                      ^
+interp.c:48:6: note: conflicting prototype is here
+   48 | void check_operand_zero(int opr) {
+      |      ^
+1 warning and 2 errors generated.
+lib.c:24:4: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   24 |         ss=stack;
+      |           ^~~~~~
+lib.c:25:3: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   25 |         s=&stack[stack[i]/4];
+      |          ^~~~~~~~~~~~~~~~~~~
+lib.c:26:10: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   26 |         while (c=*(s++)) {
+      |                ~^~~~~~~
+lib.c:26:10: note: place parentheses around the assignment to silence this warning
+   26 |         while (c=*(s++)) {
+      |                 ^      
+      |                (       )
+lib.c:26:10: note: use '==' to turn this assignment into an equality comparison
+   26 |         while (c=*(s++)) {
+      |                 ^
+      |                 ==
+lib.c:37:11: error: call to undeclared library function 'isdigit' with type 'int (int)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   37 |                         while (isdigit(c)) {
+      |                                ^
+lib.c:37:11: note: include the header <ctype.h> or explicitly provide a declaration for 'isdigit'
+lib.c:54:7: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   54 |                                 ss=stack;
+      |                                   ^~~~~~
+lib.c:59:13: warning: incomplete format specifier [-Wformat]
+   59 |                                 printf("\%");
+      |                                         ^
+lib.c:62:19: warning: data argument not used by format string [-Wformat-extra-args]
+   62 |                                 printf("\%%c",c);
+      |                                        ~~~~~~ ^
+lib.c:76:3: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   76 |         s=&stack[stack[i]/4];
+      |          ^~~~~~~~~~~~~~~~~~~
+lib.c:77:10: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   77 |         while (c=*(s++)) {
+      |                ~^~~~~~~
+lib.c:77:10: note: place parentheses around the assignment to silence this warning
+   77 |         while (c=*(s++)) {
+      |                 ^      
+      |                (       )
+lib.c:77:10: note: use '==' to turn this assignment into an equality comparison
+   77 |         while (c=*(s++)) {
+      |                 ^
+      |                 ==
+lib.c:106:5: error: call to undeclared library function 'strcpy' with type 'char *(char *, const char *)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  106 |                                 strcpy(stack_c+stack[i],temp_s);
+      |                                 ^
+lib.c:106:5: note: include the header <string.h> or explicitly provide a declaration for 'strcpy'
+lib.c:111:19: warning: data argument not used by format string [-Wformat-extra-args]
+  111 |                                 printf("\%%c",c);
+      |                                        ~~~~~~ ^
+9 warnings and 2 errors generated.

@@ -1,0 +1,34 @@
+{
+  "description": "197d2c5: 컴파일러 종료 1, VM 미실행.",
+  "revision": "197d2c5",
+  "compiler_exit": 1,
+  "vm_exit": "미실행",
+  "diagnostic": "start syntax analysis\nline 2: syntax error: undefined identifier missing near missing",
+  "expected": "undefined identifier missing",
+  "stx": 0,
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "07_semantic_error/197d2c5  [01/01]",
+      "lines": [
+        "Revision: 197d2c5; historical verification",
+        "$ s=tests/ch9/suite/cases/34_undeclared.c",
+        "$ cat \"$s\"",
+        "int main() {",
+        "    missing = 1;",
+        "    return 0;",
+        "}",
+        "",
+        "Expected: 'undefined identifier missing'",
+        "$ ./parser -o \"$d/program.asm\" \"$s\"",
+        "start syntax analysis",
+        "line 2: syntax error: undefined identifier missing near missing",
+        "parser exit: 1",
+        "ASM: none",
+        "VM: not run"
+      ]
+    }
+  ]
+}

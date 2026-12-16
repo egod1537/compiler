@@ -1,0 +1,53 @@
+{
+  "group": "smoke_vm",
+  "case_id": "ldi-a2",
+  "feature": "ldi-a2",
+  "kind": "manual VM ASM",
+  "scope": "기존 83건",
+  "input": "tests/ch9/operands/ldi-a2.asm",
+  "expected": "start execution\nruntime error at pc 4 : illegal operand\n",
+  "reference_output": "N/A",
+  "reference_compile_exit": "N/A",
+  "reference_exit": "N/A",
+  "compiler_exit": "N/A",
+  "vm_output": "runtime error at pc 4 : illegal operand\n",
+  "vm_exit": 1,
+  "vm_block": "start execution\nruntime error at pc 4 : illegal operand\n",
+  "asm": "N/A",
+  "status": "PASS",
+  "execution": "재실행",
+  "basis": "기존 VM 기대 실행 구간·종료 코드",
+  "note": "수동 ASM 입력. C 기준 실행 및 생성 ASM은 N/A.",
+  "description": "VM 출력 또는 기대 진단 'runtime error at pc 4 : illegal operand', 종료 코드 1. 오류를 의도한 VM 테스트.",
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "smoke_vm/ldi-a2  [01/01]",
+      "lines": [
+        "$ s=tests/ch9/operands/ldi-a2.asm",
+        "$ cat \"$s\"",
+        "INT 0, 64",
+        "INT 0, 12",
+        "LITI 0, 12",
+        "LITI 0, 48",
+        "LDI 0, 2",
+        "POP 0, 5",
+        "ADDR 0, printf",
+        "CAL 0, 0",
+        "RET 0, 0",
+        ".literal 12 \"result=%d\\n\"",
+        ".literal 48 42",
+        "",
+        "Clang: N/A (manual ASM)",
+        "$ ./interpreter/a.out \"$s\"",
+        "start execution",
+        "runtime error at pc 4 : illegal operand",
+        "VM exit: 1",
+        "Expected: 'start execution\\nruntime error at pc 4 : illegal operand\\n'",
+        "Result: PASS"
+      ]
+    }
+  ]
+}

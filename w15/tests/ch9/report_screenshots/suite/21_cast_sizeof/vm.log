@@ -1,0 +1,31 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/21_cast_sizeof/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LOD	0,24
+   7:  CVTI	0,0
+   8:  LITI	0,4
+   9:  POP	0,6
+  10:  ADDR	0,-1
+  11:  CAL	0,0
+  12:  LDA	1,-4
+  13:  LITI	0,0
+  14:  STO	0,1
+  15:  RET	0,0
+  16:  RET	0,0
+start execution
+3,4
+end execution
+[stderr]
+

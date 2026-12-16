@@ -1,0 +1,179 @@
+$ s=tests/ch9/suite/cases/47_matrix_diagonal.c
+$ cat "$s"
+int main() {
+    int a[3][3], i, j, sum;
+    sum = 0;
+    for (i = 0; i < 3; i = i + 1)
+        for (j = 0; j < 3; j = j + 1)
+            a[i][j] = i * 3 + j + 1;
+    for (i = 0; i < 3; i = i + 1) sum = sum + a[i][i];
+    printf("%d\n", sum);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+15
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 20
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 64
+	      LDA   1, 56
+	      LDA   1, 60
+	     LITI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+	      LDA   1, 48
+	      LDA   1, 60
+	     LITI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+L2:
+	      LOD   1, 48
+	     LITI   0, 3
+	     LSSI   0, 0
+	      JPC   0, L3
+	      LDA   1, 52
+	      LDA   1, 60
+	     LITI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+L5:
+	      LOD   1, 52
+	     LITI   0, 3
+	     LSSI   0, 0
+	      JPC   0, L6
+	      LDA   1, 12
+	      LOD   1, 48
+	     LITI   0, 12
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LOD   1, 52
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDA   1, 60
+	      LOD   1, 48
+	     LITI   0, 3
+	     MULI   0, 0
+	      LOD   1, 52
+	     ADDI   0, 0
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+L4:
+	      LDA   1, 52
+	      LDA   1, 60
+	      LOD   1, 52
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+	      JMP   0, L5
+L6:
+L1:
+	      LDA   1, 48
+	      LDA   1, 60
+	      LOD   1, 48
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+	      JMP   0, L2
+L3:
+	      LDA   1, 48
+	      LDA   1, 60
+	     LITI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+L8:
+	      LOD   1, 48
+	     LITI   0, 3
+	     LSSI   0, 0
+	      JPC   0, L9
+	      LDA   1, 56
+	      LDA   1, 60
+	      LOD   1, 56
+	      LDA   1, 12
+	      LOD   1, 48
+	     LITI   0, 12
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LOD   1, 48
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+L7:
+	      LDA   1, 48
+	      LDA   1, 60
+	      LOD   1, 48
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 60
+	      STO   0, 0
+	      LOD   1, 60
+	      POP   0, 1
+	      JMP   0, L8
+L9:
+	      INT   0, 12
+	      LDA   0, 12
+	      LOD   1, 56
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+15
+end execution
+VM exit: 0
+$ cmp -s reference.out vm.out  [exit 0]
+$ cmp -s expected.out vm.out  [exit 0]
+Expected: '15\n'
+Result: PASS

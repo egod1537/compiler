@@ -1,0 +1,19 @@
+ca09c47493c186975c57de8447427dbe1599c7ae
+w15
+ca09c47493c186975c57de8447427dbe1599c7ae
+ProductName:		macOS
+ProductVersion:		26.3.1
+BuildVersion:		25D2128
+arm64
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.3.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+bison (GNU Bison) 3.8.2
+Written by Robert Corbett and Richard Stallman.
+
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+flex 2.6.4 Apple(flex-35)
+Python 3.15.2

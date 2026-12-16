@@ -1,0 +1,20 @@
+{
+  "description": "빌드 오류 0건, pointer-to-integer 진단 0건.",
+  "compiler_errors": 0,
+  "pointer_conversion": 0,
+  "revision": "5c88426",
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "Pointer conversion/5c88426  [01/01]",
+      "lines": [
+        "Revision: 5c88426",
+        "$ make clean",
+        "$ make",
+        "compiler error lines: 0"
+      ]
+    }
+  ]
+}

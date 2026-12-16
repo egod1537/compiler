@@ -1,0 +1,23 @@
+$ s=tests/ch9/suite/cases/34_undeclared.c
+$ cat "$s"
+int main() {
+    missing = 1;
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/suite/cases/34_undeclared.c:2:5: error: use of undeclared identifier 'missing'
+    2 |     missing = 1;
+      |     ^
+1 error generated.
+Clang build exit: 1
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+line 2: syntax error: undefined identifier missing near missing
+parser exit: 1
+ASM: none
+VM: not run (expected compile error)
+Expected diagnostic: undefined identifier missing
+Expected: 'undefined identifier missing'
+Result: PASS

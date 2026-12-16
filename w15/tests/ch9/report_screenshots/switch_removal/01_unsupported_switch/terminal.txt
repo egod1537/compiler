@@ -1,0 +1,27 @@
+$ s=tests/ch9/switch_removal/cases/01_unsupported_switch.c
+$ cat "$s"
+int main() {
+    switch (2) {
+    case 2:
+        return 20;
+    default:
+        return 10;
+    }
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+reference exit: 20
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+*** semantic error at line 7: switch statement is not supported
+parser exit: 1
+ASM: none
+VM: not run (expected compile error)
+Expected diagnostic: switch statement is not supported
+Expected: 'switch statement is not supported'
+Result: PASS

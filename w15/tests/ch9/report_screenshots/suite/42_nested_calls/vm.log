@@ -1,0 +1,62 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/42_nested_calls/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	19
+   5:  add	3
+   6:  mul	11
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,19
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,-4
+   5:  LOD	1,12
+   6:  LOD	1,16
+   7:  ADDI	0,0
+   8:  STO	0,1
+   9:  RET	0,0
+  10:  RET	0,0
+  11:  INT	0,24
+  12:  LDA	1,-4
+  13:  LOD	1,12
+  14:  LOD	1,16
+  15:  MULI	0,0
+  16:  STO	0,1
+  17:  RET	0,0
+  18:  RET	0,0
+  19:  INT	0,16
+  20:  INT	0,12
+  21:  LDA	0,12
+  22:  INT	0,16
+  23:  INT	0,16
+  24:  LITI	0,1
+  25:  LITI	0,2
+  26:  POP	0,5
+  27:  ADDR	0,3
+  28:  CAL	0,0
+  29:  INT	0,16
+  30:  LITI	0,3
+  31:  LITI	0,4
+  32:  POP	0,5
+  33:  ADDR	0,3
+  34:  CAL	0,0
+  35:  POP	0,5
+  36:  ADDR	0,11
+  37:  CAL	0,0
+  38:  POP	0,5
+  39:  ADDR	0,-1
+  40:  CAL	0,0
+  41:  LDA	1,-4
+  42:  LITI	0,0
+  43:  STO	0,1
+  44:  RET	0,0
+  45:  RET	0,0
+start execution
+21
+end execution
+[stderr]
+

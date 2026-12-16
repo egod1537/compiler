@@ -1,0 +1,194 @@
+$ yacc -d interp.y
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ lex interp.l
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ cc y.tab.c lex.yy.c interp.c lib.c
+[종료 코드] 0
+[stdout]
+
+[stderr]
+interp.y:58:17: warning: passing arguments to 'put_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   58 |     { put_symbol(yyvsp[-2],pc);}
+      |                 ^
+interp.y:60:15: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   60 |     { gen_code(yyvsp[-4],yyvsp[-3],yyvsp[-1]);}
+      |               ^
+interp.y:62:46: warning: passing arguments to 'get_symbol' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 |     { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |                                              ^
+interp.y:62:15: warning: passing arguments to 'gen_code' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   62 |     { gen_code(yyvsp[-4],yyvsp[-3],get_symbol(yyvsp[-1]));}
+      |               ^
+interp.y:64:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   64 |     { put_data(yyvsp[-2],1,yyvsp[-1]);}
+      |               ^
+interp.y:66:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   66 |     { put_data(yyvsp[-2],2,yyvsp[-1]);}
+      |               ^
+interp.y:68:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   68 |     { put_data(yyvsp[-2],3,yyvsp[-1]);}
+      |               ^
+interp.y:70:15: warning: passing arguments to 'put_data' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   70 |     { put_data(yyvsp[-2],4,yyvsp[-1]);}
+      |               ^
+interp.y:24:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   24 | int search_symbol();
+      |     ^
+interp.y:80:5: note: conflicting prototype is here
+   80 | int search_symbol(char *s)
+      |     ^
+interp.y:27:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   27 | int get_symbol();
+      |     ^
+interp.y:90:5: note: conflicting prototype is here
+   90 | int get_symbol(char *s)
+      |     ^
+interp.y:26:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   26 | void put_symbol();
+      |      ^
+interp.y:101:6: note: conflicting prototype is here
+  101 | void put_symbol(char *s, int p)
+      |      ^
+interp.y:107:18: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  107 |                         assemble_error(2,s);
+      |                                       ^
+interp.y:28:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   28 | void put_data();
+      |      ^
+interp.y:117:6: note: conflicting prototype is here
+  117 | void put_data(int i,int k, char *s)
+      |      ^
+interp.y:121:19: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  121 |                 *(stack_i+i/4)= (int)s;
+      |                                 ^~~~~~
+interp.y:128:16: warning: cast to smaller integer type 'int' from 'char *' [-Wpointer-to-int-cast]
+  128 |                 *(stack_c+i)=(int)s;
+      |                              ^~~~~~
+interp.y:130:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  130 |                 assemble_error(100);
+      |                               ^
+interp.y:31:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   31 | int is_inst2();
+      |     ^
+interp.y:142:5: note: conflicting prototype is here
+  142 | int is_inst2(OPCODE op)
+      |     ^
+interp.y:159:19: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  159 |                                 assemble_error(1,symbol[j].name);
+      |                                               ^
+interp.y:33:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   33 | void gen_code();
+      |      ^
+interp.y:164:6: note: conflicting prototype is here
+  164 | void gen_code(OPCODE op, int l, long a)
+      |      ^
+interp.y:167:17: warning: passing arguments to 'assemble_error' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+  167 |                 assemble_error(10);
+      |                               ^
+interp.y:25:5: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   25 | int search_opcode();
+      |     ^
+interp.y:185:5: note: conflicting prototype is here
+  185 | int search_opcode(char *s)
+      |     ^
+interp.y:207:9: warning: incompatible pointer types assigning to 'float *' from 'int[20000]' [-Wincompatible-pointer-types]
+  207 |         stack_f=stack;
+      |                ^~~~~~
+interp.y:208:9: warning: incompatible pointer types assigning to 'char *' from 'int[20000]' [-Wincompatible-pointer-types]
+  208 |         stack_c=stack;
+      |                ^~~~~~
+interp.y:214:1: warning: return type of 'main' is not 'int' [-Wmain-return-type]
+  214 | void main(int argc, char *argv[]) 
+      | ^
+interp.y:214:1: note: change return type to 'int'
+  214 | void main(int argc, char *argv[]) 
+      | ^~~~
+      | int
+interp.y:35:6: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   35 | void assemble_error();
+      |      ^
+interp.y:242:6: note: conflicting prototype is here
+  242 | void assemble_error(int i, char *s)
+      |      ^
+25 warnings generated.
+interp.l:31:29: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   31 | { yylval=(YYSTYPE)makeString(yytext); return(FLOAT);}
+      |                             ^
+interp.l:32:23: warning: passing arguments to 'search_opcode' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   32 | { yylval=search_opcode(yytext); 
+      |                       ^
+interp.l:34:32: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   34 |                                         yylval=(YYSTYPE)makeString(yytext);
+      |                                                                   ^
+interp.l:36:24: warning: passing arguments to 'is_inst2' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   36 |                                   else if (is_inst2(yylval)) return (INST2); 
+      |                                                    ^
+interp.l:38:29: warning: passing arguments to 'makeString' without a prototype is deprecated in all versions of C and is not supported in C23 [-Wdeprecated-non-prototype]
+   38 | { yylval=(YYSTYPE)makeString(yytext); return(STRING);}
+      |                             ^
+interp.l:16:7: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   16 | char *makeString();
+      |       ^
+interp.l:43:7: note: conflicting prototype is here
+   43 | char *makeString(char *s)
+      |       ^
+6 warnings generated.
+interp.c:16:20: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+   16 | void dump_stack(), check_operand_zero();
+      |                    ^
+interp.c:64:6: note: conflicting prototype is here
+   64 | void check_operand_zero(int opr) {
+      |      ^
+1 warning generated.
+lib.c:25:6: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   25 |   ss = stack;
+      |      ^ ~~~~~
+lib.c:26:5: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   26 |   s = &stack[stack[i] / 4];
+      |     ^ ~~~~~~~~~~~~~~~~~~~~
+lib.c:27:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   27 |   while (c = *(s++)) {
+      |          ~~^~~~~~~~
+lib.c:27:12: note: place parentheses around the assignment to silence this warning
+   27 |   while (c = *(s++)) {
+      |            ^       
+      |          (         )
+lib.c:27:12: note: use '==' to turn this assignment into an equality comparison
+   27 |   while (c = *(s++)) {
+      |            ^
+      |            ==
+lib.c:57:12: warning: incompatible pointer types assigning to 'char *' from 'int[]' [-Wincompatible-pointer-types]
+   57 |         ss = stack;
+      |            ^ ~~~~~
+lib.c:62:17: warning: incomplete format specifier [-Wformat]
+   62 |         printf("\%");
+      |                 ^
+lib.c:65:24: warning: data argument not used by format string [-Wformat-extra-args]
+   65 |         printf("\%%c", c);
+      |                ~~~~~~  ^
+lib.c:80:5: warning: incompatible pointer types assigning to 'char *' from 'int *' [-Wincompatible-pointer-types]
+   80 |   s = &stack[stack[i] / 4];
+      |     ^ ~~~~~~~~~~~~~~~~~~~~
+lib.c:81:12: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+   81 |   while (c = *(s++)) {
+      |          ~~^~~~~~~~
+lib.c:81:12: note: place parentheses around the assignment to silence this warning
+   81 |   while (c = *(s++)) {
+      |            ^       
+      |          (         )
+lib.c:81:12: note: use '==' to turn this assignment into an equality comparison
+   81 |   while (c = *(s++)) {
+      |            ^
+      |            ==
+lib.c:119:24: warning: data argument not used by format string [-Wformat-extra-args]
+  119 |         printf("\%%c", c);
+      |                ~~~~~~  ^
+9 warnings generated.

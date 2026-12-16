@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/18_duplicate_case_archive/1c36fb4/program.asm /Users/yang/proj/compiler/w15/tests/ch9/switches/cases/13_duplicate_case.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 6: duplicate case label
+[stderr]
+

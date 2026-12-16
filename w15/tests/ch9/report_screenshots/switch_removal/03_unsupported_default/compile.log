@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/switch_removal/03_unsupported_default/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/03_unsupported_default.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 4: default label is not supported
+[stderr]
+

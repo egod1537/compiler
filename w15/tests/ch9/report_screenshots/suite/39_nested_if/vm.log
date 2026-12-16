@@ -1,0 +1,75 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/39_nested_if/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	29
+   5:  classify	3
+   6:  L1	24
+   7:  L2	19
+   8:  L3	23
+   9:  L4	28
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,29
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LOD	1,12
+   5:  LITI	0,0
+   6:  GTRI	0,0
+   7:  JPC	0,24
+   8:  LOD	1,12
+   9:  LITI	0,2
+  10:  MOD	0,0
+  11:  LITI	0,0
+  12:  EQLI	0,0
+  13:  JPC	0,19
+  14:  LDA	1,-4
+  15:  LITI	0,1
+  16:  STO	0,1
+  17:  RET	0,0
+  18:  JMP	0,23
+  19:  LDA	1,-4
+  20:  LITI	0,2
+  21:  STO	0,1
+  22:  RET	0,0
+  23:  JMP	0,28
+  24:  LDA	1,-4
+  25:  LITI	0,3
+  26:  STO	0,1
+  27:  RET	0,0
+  28:  RET	0,0
+  29:  INT	0,16
+  30:  INT	0,12
+  31:  LDA	0,12
+  32:  INT	0,16
+  33:  LITI	0,5
+  34:  POP	0,4
+  35:  ADDR	0,3
+  36:  CAL	0,0
+  37:  INT	0,16
+  38:  LITI	0,2
+  39:  MINUSI	0,0
+  40:  POP	0,4
+  41:  ADDR	0,3
+  42:  CAL	0,0
+  43:  INT	0,16
+  44:  LITI	0,8
+  45:  POP	0,4
+  46:  ADDR	0,3
+  47:  CAL	0,0
+  48:  POP	0,7
+  49:  ADDR	0,-1
+  50:  CAL	0,0
+  51:  LDA	1,-4
+  52:  LITI	0,0
+  53:  STO	0,1
+  54:  RET	0,0
+  55:  RET	0,0
+start execution
+2,3,1
+end execution
+[stderr]
+

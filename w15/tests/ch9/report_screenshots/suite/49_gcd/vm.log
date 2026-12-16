@@ -1,0 +1,87 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/49_gcd/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	40
+   5:  gcd	3
+   6:  L2	4
+   7:  L3	35
+   8:  L1	34
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,40
+   2:  RET	0,0
+   3:  INT	0,28
+   4:  LOD	1,16
+   5:  LITI	0,0
+   6:  NEQI	0,0
+   7:  JPC	0,35
+   8:  LDA	1,20
+   9:  LDA	1,24
+  10:  LOD	1,12
+  11:  LOD	1,16
+  12:  MOD	0,0
+  13:  STO	0,0
+  14:  LOD	1,24
+  15:  STO	0,0
+  16:  LOD	1,24
+  17:  POP	0,1
+  18:  LDA	1,12
+  19:  LDA	1,24
+  20:  LOD	1,16
+  21:  STO	0,0
+  22:  LOD	1,24
+  23:  STO	0,0
+  24:  LOD	1,24
+  25:  POP	0,1
+  26:  LDA	1,16
+  27:  LDA	1,24
+  28:  LOD	1,20
+  29:  STO	0,0
+  30:  LOD	1,24
+  31:  STO	0,0
+  32:  LOD	1,24
+  33:  POP	0,1
+  34:  JMP	0,4
+  35:  LDA	1,-4
+  36:  LOD	1,12
+  37:  STO	0,1
+  38:  RET	0,0
+  39:  RET	0,0
+  40:  INT	0,16
+  41:  INT	0,12
+  42:  LDA	0,12
+  43:  INT	0,16
+  44:  LITI	0,48
+  45:  LITI	0,18
+  46:  POP	0,5
+  47:  ADDR	0,3
+  48:  CAL	0,0
+  49:  INT	0,16
+  50:  LITI	0,1071
+  51:  LITI	0,462
+  52:  POP	0,5
+  53:  ADDR	0,3
+  54:  CAL	0,0
+  55:  INT	0,16
+  56:  LITI	0,5
+  57:  LITI	0,0
+  58:  POP	0,5
+  59:  ADDR	0,3
+  60:  CAL	0,0
+  61:  POP	0,7
+  62:  ADDR	0,-1
+  63:  CAL	0,0
+  64:  LDA	1,-4
+  65:  LITI	0,0
+  66:  STO	0,1
+  67:  RET	0,0
+  68:  RET	0,0
+start execution
+6,21,5
+end execution
+[stderr]
+

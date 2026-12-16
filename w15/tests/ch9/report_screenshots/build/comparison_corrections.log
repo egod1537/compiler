@@ -1,0 +1,59 @@
+첫 실행의 러너 비교 규칙 수정. 입력·기대값·컴파일러·VM 변경 없음.
+Clang은 ‘break’, ‘continue’, ‘case’, ‘default’ 이름을 작은따옴표로 둘러싼다. 진단 비교 문자열을 실제 오류 유형에 맞췄다.
+01_unsupported_switch의 원본 main은 20을 반환한다. 기준 실행 종료 코드 20과 교육용 컴파일러 종료 코드 1을 별도로 확인한다.
+
+tests/ch9/report_screenshots/suite/35_invalid_break
+reference_output: /private/tmp/w15-report.dAy7LX/final/w15/tests/ch9/suite/cases/35_invalid_break.c:2:5: error: 'break' statement not in loop or switch statement
+    2 |     break;
+      |     ^
+1 error generated.
+
+reference_compile_exit: 1
+reference_exit: 미실행
+compiler_exit: 1
+diagnostic: *** semantic error at line 2: break statement not within a loop
+status: FAIL
+
+tests/ch9/report_screenshots/switch_removal/01_unsupported_switch
+reference_output: 
+reference_compile_exit: 0
+reference_exit: 20
+compiler_exit: 1
+diagnostic: *** semantic error at line 7: switch statement is not supported
+status: FAIL
+
+tests/ch9/report_screenshots/switch_removal/02_unsupported_case
+reference_output: /private/tmp/w15-report.dAy7LX/final/w15/tests/ch9/switch_removal/cases/02_unsupported_case.c:3:5: error: 'case' statement not in switch statement
+    3 |     case 2:
+      |     ^
+1 error generated.
+
+reference_compile_exit: 1
+reference_exit: 미실행
+compiler_exit: 1
+diagnostic: *** semantic error at line 4: case label is not supported (case label not within a switch statement)
+status: FAIL
+
+tests/ch9/report_screenshots/switch_removal/03_unsupported_default
+reference_output: /private/tmp/w15-report.dAy7LX/final/w15/tests/ch9/switch_removal/cases/03_unsupported_default.c:3:5: error: 'default' statement not in switch statement
+    3 |     default:
+      |     ^
+1 error generated.
+
+reference_compile_exit: 1
+reference_exit: 미실행
+compiler_exit: 1
+diagnostic: *** semantic error at line 4: default label is not supported
+status: FAIL
+
+tests/ch9/report_screenshots/switch_removal/06_continue_outside_loop
+reference_output: /private/tmp/w15-report.dAy7LX/final/w15/tests/ch9/switch_removal/cases/06_continue_outside_loop.c:3:9: error: 'continue' statement not in loop statement
+    3 |         continue;
+      |         ^
+1 error generated.
+
+reference_compile_exit: 1
+reference_exit: 미실행
+compiler_exit: 1
+diagnostic: *** semantic error at line 3: continue statement not within a loop
+status: FAIL

@@ -1,0 +1,56 @@
+Revision: 1c36fb4; historical verification
+$ s=tests/ch9/stx_removal/cases/01_chain.c
+$ cat "$s"
+int main() {
+    int a, b, c, result;
+    result = (a = b = c = 7) + 1;
+    printf("%d,%d,%d,%d\n", a, b, c, result);
+    return 0;
+}
+
+Expected: '7,7,7,8\n'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 28
+	      LDA   1, 24
+	      LDA   1, 12
+	      LDA   1, 16
+	      LDA   1, 20
+	     LITI   0, 7
+	      STX   0, 1
+	      STX   0, 1
+	      STX   0, 1
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STX   0, 1
+	      POP   0, 1
+	      INT   0, 12
+	      LDA   0, 12
+	      LOD   1, 12
+	      LOD   1, 16
+	      LOD   1, 20
+	      LOD   1, 24
+	      POP   0, 8
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d,%d,%d,%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+7,7,7,8
+end execution
+VM exit: 0
+Observed: '7,7,7,8\n'; generated STX: 4

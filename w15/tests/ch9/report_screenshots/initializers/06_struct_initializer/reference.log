@@ -1,0 +1,12 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/06_struct_initializer.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/initializers/06_struct_initializer/reference
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/initializers/06_struct_initializer/reference
+[종료 코드] 0
+[stdout]
+G,11,0,L,22,0
+[stderr]
+

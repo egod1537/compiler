@@ -1,0 +1,82 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/switches/pre_selector_fix/16_reused_char_selector/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	35
+   5:  leave_word	3
+   6:  match_char	12
+   7:  L1	29
+   8:  L3	20
+   9:  L4	24
+  10:  L2	34
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,35
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  LDA	1,12
+   5:  LITI	0,256
+   6:  STO	0,1
+   7:  LDA	1,-4
+   8:  LOD	1,12
+   9:  STO	0,1
+  10:  RET	0,0
+  11:  RET	0,0
+  12:  INT	0,16
+  13:  LDA	1,12
+  14:  LITI	0,65
+  15:  STOB	0,0
+  16:  LDA	0,24
+  17:  LOD	1,12
+  18:  STO	0,1
+  19:  JMP	0,29
+  20:  LDA	1,-4
+  21:  LITI	0,20
+  22:  STO	0,1
+  23:  RET	0,0
+  24:  LDA	1,-4
+  25:  LITI	0,90
+  26:  STO	0,1
+  27:  RET	0,0
+  28:  JMP	0,34
+  29:  LOD	0,24
+  30:  LITI	0,65
+  31:  EQLI	0,0
+  32:  JPT	0,20
+  33:  JMP	0,24
+  34:  RET	0,0
+  35:  INT	0,20
+  36:  LDA	1,12
+  37:  INT	0,16
+  38:  POP	0,3
+  39:  ADDR	0,3
+  40:  CAL	0,0
+  41:  STX	0,1
+  42:  POP	0,1
+  43:  LDA	1,16
+  44:  INT	0,16
+  45:  POP	0,3
+  46:  ADDR	0,12
+  47:  CAL	0,0
+  48:  STX	0,1
+  49:  POP	0,1
+  50:  INT	0,12
+  51:  LDA	0,12
+  52:  LOD	1,12
+  53:  LOD	1,16
+  54:  POP	0,6
+  55:  ADDR	0,-1
+  56:  CAL	0,0
+  57:  LDA	1,-4
+  58:  LITI	0,0
+  59:  STO	0,1
+  60:  RET	0,0
+  61:  RET	0,0
+start execution
+256,90
+end execution
+[stderr]
+

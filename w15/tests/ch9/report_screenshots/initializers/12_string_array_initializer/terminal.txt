@@ -1,0 +1,43 @@
+$ s=tests/ch9/initializers/cases/12_string_array_initializer.c
+$ cat "$s"
+int main() {
+    char text[4] = "abc";
+    printf("%s\n", text);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+abc
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented aggregate initializer for code generation
+parser exit: 1
+$ cat "$d/program.asm"
+	      INT   0, 20
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 20
+	      INT   0, 12
+	      LDA   0, 12
+	      LDA   1, 12
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%s\n"
+
+VM: not run (expected compile error)
+Expected diagnostic: not implemented aggregate initializer
+Expected: 'not implemented aggregate initializer'
+Result: PASS

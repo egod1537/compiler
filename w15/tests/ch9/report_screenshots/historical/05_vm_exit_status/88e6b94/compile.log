@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/05_vm_exit_status/88e6b94/program.asm /Users/yang/proj/compiler/w15/tests/ch9/smoke.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

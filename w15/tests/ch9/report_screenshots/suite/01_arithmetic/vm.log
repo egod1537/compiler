@@ -1,0 +1,41 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/01_arithmetic/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,12
+   6:  LITI	0,8
+   7:  LITI	0,4
+   8:  ADDI	0,0
+   9:  LITI	0,3
+  10:  MULI	0,0
+  11:  LITI	0,5
+  12:  SUBI	0,0
+  13:  LITI	0,17
+  14:  LITI	0,5
+  15:  DIVI	0,0
+  16:  LITI	0,17
+  17:  LITI	0,5
+  18:  MOD	0,0
+  19:  POP	0,7
+  20:  ADDR	0,-1
+  21:  CAL	0,0
+  22:  LDA	1,-4
+  23:  LITI	0,0
+  24:  STO	0,1
+  25:  RET	0,0
+  26:  RET	0,0
+start execution
+31,3,2
+end execution
+[stderr]
+

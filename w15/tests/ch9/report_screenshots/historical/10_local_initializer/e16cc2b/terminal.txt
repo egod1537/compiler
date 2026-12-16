@@ -1,0 +1,60 @@
+Revision: e16cc2b; historical verification
+$ s=tests/ch9/suite/cases/25_initializer_local.c
+$ cat "$s"
+int main() {
+    int a = 7;
+    int b[3] = {1, 2, 3};
+    printf("%d\n", a + b[2]);
+    return 0;
+}
+
+Expected: '10\n'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 20
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 28
+	      LDA   1, 12
+	     LITI   0, 7
+	      STO   0, 1
+	      LDA   1, 16
+	     LITI   0, 1
+	      STO   0, 1
+	      LDA   1, 20
+	     LITI   0, 2
+	      STO   0, 1
+	      LDA   1, 24
+	     LITI   0, 3
+	      STO   0, 1
+	      INT   0, 12
+	      LDA   0, 12
+	      LOD   1, 12
+	      LDA   1, 16
+	     LITI   0, 2
+	     LITI   0, 4
+	     MULI   0, 0
+	   OFFSET   0, 0
+	      LDI   0, 1
+	     ADDI   0, 0
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+10
+end execution
+VM exit: 0
+Observed: '10\n'; generated STX: 0

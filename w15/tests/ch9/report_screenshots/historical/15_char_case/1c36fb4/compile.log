@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/15_char_case/1c36fb4/program.asm /Users/yang/proj/compiler/w15/tests/ch9/switches/cases/10_case_constants_and_stack.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+--- warning at line 10:incompatible types in assignment expression
+start code generation
+[stderr]
+

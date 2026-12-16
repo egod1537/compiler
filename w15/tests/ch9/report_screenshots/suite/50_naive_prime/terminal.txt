@@ -1,0 +1,177 @@
+$ s=tests/ch9/suite/cases/50_naive_prime.c
+$ cat "$s"
+int prime(int n) {
+    int d;
+    if (n < 2) return 0;
+    for (d = 2; d < n; d = d + 1)
+        if (n % d == 0) return 0;
+    return 1;
+}
+int main() {
+    int n, count;
+    count = 0;
+    for (n = 1; n <= 20; n = n + 1) count = count + prime(n);
+    printf("%d,%d,%d,%d,%d\n", prime(1), prime(2), prime(9), prime(19), count);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+Clang build exit: 0
+$ "$ref"
+0,1,0,1,8
+reference exit: 0
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 32
+	      SUP   0, main
+	      RET   0, 0
+prime:
+	      INT   0, 24
+	      LOD   1, 12
+	     LITI   0, 2
+	     LSSI   0, 0
+	      JPC   0, L1
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+L1:
+	      LDA   1, 16
+	      LDA   1, 20
+	     LITI   0, 2
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+L3:
+	      LOD   1, 16
+	      LOD   1, 12
+	     LSSI   0, 0
+	      JPC   0, L4
+	      LOD   1, 12
+	      LOD   1, 16
+	      MOD   0, 0
+	     LITI   0, 0
+	     EQLI   0, 0
+	      JPC   0, L5
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+L5:
+L2:
+	      LDA   1, 16
+	      LDA   1, 20
+	      LOD   1, 16
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+	      JMP   0, L3
+L4:
+	      LDA   1, -4
+	     LITI   0, 1
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+main:
+	      INT   0, 24
+	      LDA   1, 16
+	      LDA   1, 20
+	     LITI   0, 0
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+	      LDA   1, 12
+	      LDA   1, 20
+	     LITI   0, 1
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+L7:
+	      LOD   1, 12
+	     LITI   0, 20
+	     LEQI   0, 0
+	      JPC   0, L8
+	      LDA   1, 16
+	      LDA   1, 20
+	      LOD   1, 16
+	      INT   0, 16
+	      LOD   1, 12
+	      POP   0, 4
+	     ADDR   0, prime
+	      CAL   0, 0
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+L6:
+	      LDA   1, 12
+	      LDA   1, 20
+	      LOD   1, 12
+	     LITI   0, 1
+	     ADDI   0, 0
+	      STO   0, 0
+	      LOD   1, 20
+	      STO   0, 0
+	      LOD   1, 20
+	      POP   0, 1
+	      JMP   0, L7
+L8:
+	      INT   0, 12
+	      LDA   0, 12
+	      INT   0, 16
+	     LITI   0, 1
+	      POP   0, 4
+	     ADDR   0, prime
+	      CAL   0, 0
+	      INT   0, 16
+	     LITI   0, 2
+	      POP   0, 4
+	     ADDR   0, prime
+	      CAL   0, 0
+	      INT   0, 16
+	     LITI   0, 9
+	      POP   0, 4
+	     ADDR   0, prime
+	      CAL   0, 0
+	      INT   0, 16
+	     LITI   0, 19
+	      POP   0, 4
+	     ADDR   0, prime
+	      CAL   0, 0
+	      LOD   1, 16
+	      POP   0, 9
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d,%d,%d,%d,%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+0,1,0,1,8
+end execution
+VM exit: 0
+$ cmp -s reference.out vm.out  [exit 0]
+$ cmp -s expected.out vm.out  [exit 0]
+Expected: '0,1,0,1,8\n'
+Result: PASS

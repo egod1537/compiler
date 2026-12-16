@@ -1,0 +1,81 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/41_loop_boundaries/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L2	20
+   6:  L3	35
+   7:  L1	34
+   8:  L6	35
+   9:  L5	45
+  10:  L4	49
+========  code ==========
+   0:  INT	0,24
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,12
+   5:  LDA	1,20
+   6:  LITI	0,0
+   7:  STO	0,0
+   8:  LOD	1,20
+   9:  STO	0,0
+  10:  LOD	1,20
+  11:  POP	0,1
+  12:  LDA	1,16
+  13:  LDA	1,20
+  14:  LITI	0,0
+  15:  STO	0,0
+  16:  LOD	1,20
+  17:  STO	0,0
+  18:  LOD	1,20
+  19:  POP	0,1
+  20:  LOD	1,12
+  21:  LITI	0,0
+  22:  LSSI	0,0
+  23:  JPC	0,35
+  24:  LDA	1,12
+  25:  LDA	1,20
+  26:  LOD	1,12
+  27:  LITI	0,1
+  28:  ADDI	0,0
+  29:  STO	0,0
+  30:  LOD	1,20
+  31:  STO	0,0
+  32:  LOD	1,20
+  33:  POP	0,1
+  34:  JMP	0,20
+  35:  LDA	1,16
+  36:  LDA	1,20
+  37:  LOD	1,16
+  38:  LITI	0,1
+  39:  ADDI	0,0
+  40:  STO	0,0
+  41:  LOD	1,20
+  42:  STO	0,0
+  43:  LOD	1,20
+  44:  POP	0,1
+  45:  LOD	1,16
+  46:  LITI	0,0
+  47:  LSSI	0,0
+  48:  JPT	0,35
+  49:  INT	0,12
+  50:  LDA	0,12
+  51:  LOD	1,12
+  52:  LOD	1,16
+  53:  POP	0,6
+  54:  ADDR	0,-1
+  55:  CAL	0,0
+  56:  LDA	1,-4
+  57:  LITI	0,0
+  58:  STO	0,1
+  59:  RET	0,0
+  60:  RET	0,0
+start execution
+0,1
+end execution
+[stderr]
+

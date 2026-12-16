@@ -1,0 +1,20 @@
+$ yacc -d interp.y
+exit: 0
+$ lex interp.l
+exit: 0
+$ cc y.tab.c lex.yy.c interp.c lib.c
+exit: 1
+y.tab.c:1103:16: error: call to undeclared function 'yylex'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+y.tab.c:1280:7: error: call to undeclared function 'yyerror'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+y.tab.c:1391:3: error: call to undeclared function 'yyerror'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+interp.y:215:3: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+interp.y:231:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+interp.l:31:9: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+interp.l:34:12: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+interp.l:38:9: error: incompatible pointer to integer conversion assigning to 'YYSTYPE' (aka 'long') from 'char *' [-Wint-conversion]
+interp.l:54:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+interp.c:23:2: error: call to undeclared library function 'printf' with type 'int (const char *, ...)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+interp.c:45:4: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+lib.c:37:11: error: call to undeclared library function 'isdigit' with type 'int (int)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+lib.c:106:5: error: call to undeclared library function 'strcpy' with type 'char *(char *, const char *)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+42 warnings; see build.log

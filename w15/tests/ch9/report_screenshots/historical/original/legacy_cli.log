@@ -1,0 +1,52 @@
+fatal: pathspec 'Makefile' did not match any files
+
+[저장소 루트 기준으로 격리본 준비]
+
+[격리된 before 작업 트리]
+$ make -C /tmp/w15-stx-legacy.tfrxkX/before test
+BUILD PASS
+CH7: 0/49 PASS (0.00%)
+CH6 regression: 16/47 PASS (34.04%)
+timeouts=0 crashes=0
+make: *** [test] Error 1
+[종료 코드 2]
+
+[격리된 after 작업 트리]
+$ make -C /tmp/w15-stx-legacy.tfrxkX/after test
+BUILD PASS
+CH7: 0/49 PASS (0.00%)
+CH6 regression: 16/47 PASS (34.04%)
+timeouts=0 crashes=0
+make: *** [test] Error 1
+[종료 코드 2]
+
+[기존 러너의 첫 analyzer 호출 및 진단 원문]
+과제7 시멘틱 분석기 전체 테스트 로그
+시각: 2026-12-16T22:26:13+09:00
+과제7 TC: 49, 과제6 회귀: 47
+
+==============================================================================
+TC01 [normal/변수 선언 및 초기화] 지역 정수 초기화와 주소 배치
+source: tests/ch7/cases/TC01_scalar_init.c
+result: FAIL
+reasons:
+  - 종료 코드 기대 0, 실제 1
+  - 시멘틱 AST 출력 누락
+  - AST/의미 확인 문자열 누락: (ID="a")
+  - AST/의미 확인 문자열 누락: ADDR=12
+  - AST/의미 확인 문자열 누락: N_INIT_LIST_ONE
+
+[semantic analyzer] $ /private/tmp/w15-stx-legacy.tfrxkX/after/parser
+exit=1 timeout=False crash=False
+usage: /private/tmp/w15-stx-legacy.tfrxkX/after/parser [-o output] source
+
+[system C compiler] $ cc -std=c11 -Wall -Wextra -pedantic -fsyntax-only /private/tmp/w15-stx-legacy.tfrxkX/after/tests/ch7/cases/TC01_scalar_init.c
+exit=0 timeout=False crash=False
+/private/tmp/w15-stx-legacy.tfrxkX/after/tests/ch7/cases/TC01_scalar_init.c:1:9: warning: a function declaration without a prototype is deprecated in all versions of C [-Wstrict-prototypes]
+    1 | int main() {
+      |         ^
+CH7 수정 전후 동일 — PASS 0/49, FAIL 49
+CH6 수정 전후 동일 — PASS 16/47, FAIL 31
+격리된 legacy 실행에서 새 ASM 0개
+[전후 비교 종료 코드 0]
+격리 작업 공간 원본 로그 경로 /tmp/w15-stx-legacy.tfrxkX/{before,after}/tests/ch7/results/

@@ -1,0 +1,9 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/07_global_constants/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/07_global_constants.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+--- warning at line 4:incompatible types in assignment expression
+start code generation
+[stderr]
+

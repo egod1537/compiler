@@ -1,0 +1,23 @@
+$ ./interpreter/a.out /private/tmp/w15-report.dAy7LX/latest/w15/interpreter/smoke.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+========  code ==========
+   0:  INT	0,64
+   1:  INT	0,12
+   2:  LITI	0,12
+   3:  LITI	0,40
+   4:  LITI	0,2
+   5:  ADDI	0,0
+   6:  POP	0,5
+   7:  ADDR	0,-1
+   8:  CAL	0,0
+   9:  RET	0,0
+start execution
+result=42
+end execution
+[stderr]
+

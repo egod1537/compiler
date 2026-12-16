@@ -1,0 +1,7 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/06_syntax_error/76b5c1c/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/33_missing_semicolon.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+line 3: syntax error near x 
+[stderr]
+

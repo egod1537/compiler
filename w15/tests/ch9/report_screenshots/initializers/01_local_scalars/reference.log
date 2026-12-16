@@ -1,0 +1,12 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/01_local_scalars.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/initializers/01_local_scalars/reference
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/initializers/01_local_scalars/reference
+[종료 코드] 0
+[stdout]
+7,Q
+[stderr]
+

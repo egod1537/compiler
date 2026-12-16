@@ -1,0 +1,4 @@
+Revision: 5c88426
+$ make clean
+$ make
+compiler error lines: 0

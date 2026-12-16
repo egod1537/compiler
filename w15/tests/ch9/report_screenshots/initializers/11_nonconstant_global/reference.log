@@ -1,0 +1,9 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/11_nonconstant_global.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/initializers/11_nonconstant_global/reference
+[종료 코드] 1
+[stdout]
+
+[stderr]
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/11_nonconstant_global.c:2:20: error: initializer element is not a compile-time constant
+    2 | int invalid = base + 1;
+      |               ~~~~~^~~
+1 error generated.

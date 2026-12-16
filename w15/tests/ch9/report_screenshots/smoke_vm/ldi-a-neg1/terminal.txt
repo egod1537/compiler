@@ -1,0 +1,21 @@
+$ s=tests/ch9/operands/ldi-a-neg1.asm
+$ cat "$s"
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LDI 0, -1
+POP 0, 5
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "result=%d\n"
+.literal 48 42
+
+Clang: N/A (manual ASM)
+$ ./interpreter/a.out "$s"
+start execution
+runtime error at pc 4 : illegal operand
+VM exit: 1
+Expected: 'start execution\nruntime error at pc 4 : illegal operand\n'
+Result: PASS

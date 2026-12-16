@@ -1,0 +1,88 @@
+Revision: 1c36fb4; historical verification
+$ s=tests/ch9/suite/cases/23_switch.c
+$ cat "$s"
+int main() {
+    int value, result;
+    value = 2;
+    switch (value) {
+    case 1:
+        result = 10;
+        break;
+    case 2:
+        result = 20;
+        break;
+    default:
+        result = 30;
+    }
+    printf("%d\n", result);
+    return 0;
+}
+
+Expected: '20\n'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+parser exit: 0
+$ cat "$d/program.asm"
+	      INT   0, 24
+	      SUP   0, main
+	      RET   0, 0
+main:
+	      INT   0, 20
+	      LDA   1, 12
+	     LITI   0, 2
+	      STX   0, 1
+	      POP   0, 1
+	      LDA   0, 20
+	      LOD   1, 12
+	      STO   0, 1
+	      JMP   0, L1
+L3:
+	      LDA   1, 16
+	     LITI   0, 10
+	      STX   0, 1
+	      POP   0, 1
+	      JMP   0, L2
+L4:
+	      LDA   1, 16
+	     LITI   0, 20
+	      STX   0, 1
+	      POP   0, 1
+	      JMP   0, L2
+L5:
+	      LDA   1, 16
+	     LITI   0, 30
+	      STX   0, 1
+	      POP   0, 1
+	      JMP   0, L2
+L1:
+	      LOD   0, 20
+	     LITI   0, 1
+	     EQLI   0, 0
+	      JPT   0, L3
+	      LOD   0, 20
+	     LITI   0, 2
+	     EQLI   0, 0
+	      JPT   0, L4
+	      JMP   0, L5
+L2:
+	      INT   0, 12
+	      LDA   0, 12
+	      LOD   1, 16
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    12  "%d\n"
+
+$ ./interpreter/a.out "$d/program.asm"
+start execution
+20
+end execution
+VM exit: 0
+Observed: '20\n'; generated STX: 4

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01.png",
+    "width": 574,
+    "height": 993,
+    "heading": "Historical build 7074bbc  [01/01]",
+    "lines": [
+      "$ make clean",
+      "exit: 0",
+      "$ make",
+      "exit: 0",
+      "219 warnings (full output in build.log)",
+      "c.y: warning: 1 shift/reduce conflict [-Wconflicts-sr]",
+      "interpreter $ yacc -d interp.y",
+      "exit: 0",
+      "interpreter $ lex interp.l",
+      "exit: 0",
+      "interpreter $ cc y.tab.c lex.yy.c interp.c lib.c",
+      "exit: 0",
+      "40 warnings (full output in build.log)",
+      "interp.y:58:17: warning: passing arguments to 'put_symbol' without a ",
+      "prototype is deprecated in all versions of C and is not supported in C23 ",
+      "[-Wdeprecated-non-prototype]"
+    ]
+  }
+]

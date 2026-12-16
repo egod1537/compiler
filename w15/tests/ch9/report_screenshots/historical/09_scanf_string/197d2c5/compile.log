@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/09_scanf_string/197d2c5/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/31_scanf_string.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

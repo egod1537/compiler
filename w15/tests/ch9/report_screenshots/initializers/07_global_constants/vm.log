@@ -1,0 +1,34 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/07_global_constants/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,68
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,16
+   4:  INT	0,12
+   5:  LDA	0,44
+   6:  LOD	0,12
+   7:  LOD	0,16
+   8:  LOD	0,20
+   9:  LOD	0,24
+  10:  LOD	0,28
+  11:  LOD	0,32
+  12:  POP	0,10
+  13:  ADDR	0,-1
+  14:  CAL	0,0
+  15:  LDA	1,-4
+  16:  LITI	0,0
+  17:  STO	0,1
+  18:  RET	0,0
+  19:  RET	0,0
+start execution
+12,Z,4,3,4,14
+end execution
+[stderr]
+

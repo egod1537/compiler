@@ -1,0 +1,20 @@
+{
+  "description": "상위 디렉터리에서 interp.y와 interp.l을 찾지 못하는 오류를 재현했다. 올바른 위치의 빌드 로그는 builds/9496329.",
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "Historical VM build path  [01/01]",
+      "lines": [
+        "cwd: w15",
+        "$ yacc -d interp.y",
+        "bison: interp.y: cannot open: No such file or directory",
+        "exit: 1",
+        "$ lex interp.l",
+        "flex: can't open interp.l",
+        "exit: 1"
+      ]
+    }
+  ]
+}

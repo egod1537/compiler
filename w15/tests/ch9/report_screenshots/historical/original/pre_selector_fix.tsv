@@ -1,0 +1,2 @@
+case	feature	expected	actual	compiler_exit	interpreter_exit	result	failure_stage
+16_reused_char_selector	재사용한 스택의 지역 char 선택자를 바이트로 읽기	256,20\n	256,90\n	0	0	FAIL	vm_output

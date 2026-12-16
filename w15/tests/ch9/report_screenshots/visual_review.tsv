@@ -1,0 +1,236 @@
+png	size	heading	transcript	visible_cells	glyph_match	result_marker	review
+build/01.png	574x993	0.800	0.915	1.000	0.995		열기·OCR·픽셀 확인
+historical/01_vm_build_path/01.png	574x993	0.649	0.968	1.000	0.986		열기·픽셀 확인, OCR 일부 오인식
+historical/02_vm_clang_compat/after/01.png	574x993	0.913	0.983	1.000	0.998		열기·OCR·픽셀 확인
+historical/02_vm_clang_compat/before/01.png	574x993	0.917	0.968	1.000	0.999		열기·OCR·픽셀 확인
+historical/02_vm_clang_compat/final/01.png	574x993	0.894	0.963	1.000	1.000		열기·OCR·픽셀 확인
+historical/03_pointer_integer_build/51585d4/01.png	574x993	1.000	0.939	1.000	0.998		열기·OCR·픽셀 확인
+historical/03_pointer_integer_build/5c88426/01.png	574x993	0.923	0.940	1.000	1.000		열기·OCR·픽셀 확인
+historical/04_smoke_sto/9496329/01.png	574x993	0.895	0.873	1.000	1.000		열기·OCR·픽셀 확인
+historical/04_smoke_sto/a1dd120/01.png	574x993	0.895	0.909	1.000	0.997		열기·OCR·픽셀 확인
+historical/05_vm_exit_status/88e6b94/01.png	574x993	0.913	0.876	1.000	1.000		열기·OCR·픽셀 확인
+historical/05_vm_exit_status/9496329/01.png	574x993	0.913	0.900	1.000	1.000		열기·OCR·픽셀 확인
+historical/06_syntax_error/197d2c5/01.png	574x993	0.909	0.921	1.000	1.000		열기·OCR·픽셀 확인
+historical/06_syntax_error/76b5c1c/01.png	574x993	0.909	0.921	1.000	1.000		열기·OCR·픽셀 확인
+historical/07_semantic_error/197d2c5/01.png	574x993	0.917	0.980	1.000	1.000		열기·OCR·픽셀 확인
+historical/07_semantic_error/76b5c1c/01.png	574x993	1.000	0.994	1.000	1.000		열기·OCR·픽셀 확인
+historical/08_struct_codegen/197d2c5/01.png	574x993	0.917	0.836	1.000	0.999		열기·OCR·픽셀 확인
+historical/08_struct_codegen/197d2c5/02.png	574x993	0.917	0.870	1.000	1.000		열기·OCR·픽셀 확인
+historical/08_struct_codegen/8dd88ff/01.png	574x993	0.917	0.907	1.000	0.997		열기·OCR·픽셀 확인
+historical/08_struct_codegen/8dd88ff/02.png	574x993	0.917	0.857	1.000	1.000		열기·OCR·픽셀 확인
+historical/09_scanf_string/197d2c5/01.png	574x993	0.909	0.836	1.000	1.000		열기·OCR·픽셀 확인
+historical/09_scanf_string/8dd88ff/01.png	574x993	1.000	0.817	1.000	1.000		열기·OCR·픽셀 확인
+historical/10_local_initializer/8dd88ff/01.png	574x993	0.926	0.891	1.000	1.000		열기·OCR·픽셀 확인
+historical/10_local_initializer/e16cc2b/01.png	574x993	0.926	0.859	1.000	1.000		열기·OCR·픽셀 확인
+historical/11_global_initializer/8dd88ff/01.png	574x993	1.000	0.863	1.000	1.000		열기·OCR·픽셀 확인
+historical/11_global_initializer/e16cc2b/01.png	574x993	0.929	0.875	1.000	1.000		열기·OCR·픽셀 확인
+historical/12_postfix_lvalue/1c36fb4/01.png	574x993	0.962	0.863	1.000	0.997		열기·OCR·픽셀 확인
+historical/12_postfix_lvalue/1c36fb4/02.png	574x993	0.875	0.372	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/12_postfix_lvalue/1c36fb4/03.png	574x993	0.875	0.918	1.000	1.000		열기·OCR·픽셀 확인
+historical/12_postfix_lvalue/9db2bf5/01.png	574x993	0.875	0.887	1.000	1.000		열기·OCR·픽셀 확인
+historical/12_postfix_lvalue/9db2bf5/02.png	574x993	0.875	0.493	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/12_postfix_lvalue/9db2bf5/03.png	574x993	0.875	0.802	1.000	1.000		열기·OCR·픽셀 확인
+historical/13_stx_assignment/1c36fb4/01.png	574x993	0.917	0.778	1.000	1.000		열기·OCR·픽셀 확인
+historical/13_stx_assignment/9db2bf5/01.png	574x993	0.917	0.683	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/13_stx_assignment/9db2bf5/02.png	574x993	0.917	0.924	1.000	1.000		열기·OCR·픽셀 확인
+historical/14_old_switch/1c36fb4/01.png	574x993	1.000	0.833	1.000	1.000		열기·OCR·픽셀 확인
+historical/14_old_switch/1c36fb4/02.png	574x993	0.850	0.899	1.000	1.000		열기·OCR·픽셀 확인
+historical/14_old_switch/e16cc2b/01.png	574x993	0.900	0.925	1.000	1.000		열기·OCR·픽셀 확인
+historical/15_char_case/1c36fb4/01.png	574x993	0.895	0.941	1.000	1.000		열기·OCR·픽셀 확인
+historical/15_char_case/1c36fb4/02.png	574x993	0.895	0.717	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/15_char_case/1c36fb4/03.png	574x993	0.895	0.591	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/15_char_case/archive_replay/01.png	574x993	0.895	0.625	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/15_char_case/archive_replay/02.png	574x993	0.895	0.486	1.000	0.995		열기·픽셀 확인, OCR 일부 오인식
+historical/15_char_case/archive_replay/03.png	574x993	0.895	0.913	1.000	1.000		열기·OCR·픽셀 확인
+historical/16_char_selector/1c36fb4/01.png	574x993	1.000	0.854	1.000	1.000		열기·OCR·픽셀 확인
+historical/16_char_selector/1c36fb4/02.png	574x993	0.913	0.773	1.000	1.000		열기·OCR·픽셀 확인
+historical/16_char_selector/archive_replay/01.png	574x993	0.913	0.892	1.000	1.000		열기·OCR·픽셀 확인
+historical/16_char_selector/archive_replay/02.png	574x993	0.913	0.934	1.000	1.000		열기·OCR·픽셀 확인
+historical/17_char_case_layout/1c36fb4/01.png	574x993	0.920	0.920	1.000	0.999		열기·OCR·픽셀 확인
+historical/17_char_case_layout/1c36fb4/02.png	574x993	0.920	0.854	1.000	1.000		열기·OCR·픽셀 확인
+historical/17_char_case_layout/archive_replay/01.png	574x993	0.920	0.669	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+historical/17_char_case_layout/archive_replay/02.png	574x993	0.920	0.759	1.000	1.000		열기·OCR·픽셀 확인
+historical/18_duplicate_case_archive/1c36fb4/01.png	574x993	1.000	0.902	1.000	1.000		열기·OCR·픽셀 확인
+historical/builds/197d2c5/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/1c36fb4/01.png	574x993	1.000	0.909	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/51585d4/01.png	574x993	1.000	0.919	1.000	0.999		열기·OCR·픽셀 확인
+historical/builds/5c88426/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/7074bbc/01.png	574x993	0.917	0.919	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/76b5c1c/01.png	574x993	1.000	0.917	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/88e6b94/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/8dd88ff/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/9496329/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/9db2bf5/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/a1dd120/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+historical/builds/e16cc2b/01.png	574x993	0.917	0.906	1.000	0.995		열기·OCR·픽셀 확인
+initializers/01_local_scalars/01.png	574x993	0.929	0.793	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+initializers/02_local_float/01.png	574x993	0.923	0.850	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/03_local_partial_array/01.png	574x993	0.939	0.772	1.000	1.000		열기·OCR·픽셀 확인
+initializers/03_local_partial_array/02.png	574x993	0.939	0.233	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+initializers/03_local_partial_array/03.png	574x993	0.939	0.648	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/04_local_function_expression/01.png	574x993	0.949	0.770	1.000	1.000		열기·OCR·픽셀 확인
+initializers/04_local_function_expression/02.png	574x993	0.949	0.886	1.000	0.991	Result: PASS	열기·OCR·픽셀 확인
+initializers/05_multidimensional/01.png	574x993	0.938	0.756	1.000	1.000		열기·OCR·픽셀 확인
+initializers/05_multidimensional/02.png	574x993	0.938	0.606	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/06_struct_initializer/01.png	574x993	0.939	0.895	1.000	1.000		열기·OCR·픽셀 확인
+initializers/06_struct_initializer/02.png	574x993	0.939	0.935	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+initializers/07_global_constants/01.png	574x993	1.000	0.914	1.000	0.998		열기·OCR·픽셀 확인
+initializers/07_global_constants/02.png	574x993	0.935	0.800	1.000	0.981	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/08_global_float/01.png	574x993	0.926	0.868	1.000	1.000		열기·OCR·픽셀 확인
+initializers/08_global_float/02.png	574x993	0.926	0.883	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/09_global_arrays/01.png	574x993	1.000	0.934	1.000	1.000		열기·OCR·픽셀 확인
+initializers/09_global_arrays/02.png	574x993	0.929	0.742	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+initializers/10_global_pointers/01.png	574x993	0.933	0.927	1.000	1.000		열기·OCR·픽셀 확인
+initializers/10_global_pointers/02.png	574x993	0.933	0.833	1.000	0.986	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+initializers/11_nonconstant_global/01.png	574x993	0.939	0.966	1.000	0.998	Result: PASS	열기·OCR·픽셀 확인
+initializers/12_string_array_initializer/01.png	574x993	1.000	0.915	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/default_output/01.png	574x993	0.909	0.837	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/equivalence/01.png	574x993	0.895	0.676	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/equivalence/02.png	574x993	0.895	1.000	1.000	1.000		열기·OCR·픽셀 확인
+smoke_vm/explicit_output/01.png	574x993	0.913	0.893	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/interpreter_smoke/01.png	574x993	0.920	0.891	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/ldi-a-neg1/01.png	574x993	0.824	0.871	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/ldi-a0/01.png	574x993	0.786	0.902	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/ldi-a1/01.png	574x993	0.938	0.918	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/ldi-a2/01.png	574x993	0.938	0.875	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/ldx-a-neg1/01.png	574x993	0.824	0.880	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/ldx-a0/01.png	574x993	0.786	0.908	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/ldx-a1/01.png	574x993	0.938	0.921	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/ldx-a2/01.png	574x993	0.938	0.887	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/sto-a-neg1/01.png	574x993	0.882	0.918	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/sto-a0/01.png	574x993	0.857	0.941	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/sto-a1/01.png	574x993	1.000	0.957	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/sto-a2/01.png	574x993	1.000	0.928	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/stx-a-neg1/01.png	574x993	0.882	0.898	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+smoke_vm/stx-a0/01.png	574x993	0.857	0.879	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/stx-a1/01.png	574x993	1.000	0.898	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+smoke_vm/stx-a2/01.png	574x993	1.000	0.934	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/01_chain/01.png	574x993	0.895	0.739	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/01_chain/02.png	574x993	0.895	0.864	1.000	0.992	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/02_prefix_values/01.png	574x993	0.923	0.670	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/02_prefix_values/02.png	574x993	0.923	0.920	1.000	0.993	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/03_assignment_effects/01.png	574x993	1.000	0.802	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/03_assignment_effects/02.png	574x993	0.935	0.292	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/03_assignment_effects/03.png	574x993	0.935	0.880	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/04_prefix_lvalue_effects/01.png	574x993	0.939	0.846	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/04_prefix_lvalue_effects/02.png	574x993	0.939	0.513	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/04_prefix_lvalue_effects/03.png	574x993	0.939	0.910	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/05_postfix_lvalue_effects/01.png	574x993	0.912	0.927	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/05_postfix_lvalue_effects/02.png	574x993	0.941	0.348	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/05_postfix_lvalue_effects/03.png	574x993	0.941	0.749	1.000	0.996	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/06_pointer_updates/01.png	574x993	0.929	0.724	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/06_pointer_updates/02.png	574x993	0.929	0.216	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/06_pointer_updates/03.png	574x993	0.929	0.617	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/07_recursive_rhs/01.png	574x993	0.923	0.766	1.000	1.000		열기·OCR·픽셀 확인
+stx_removal/07_recursive_rhs/02.png	574x993	0.923	0.370	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/07_recursive_rhs/03.png	574x993	0.923	0.859	1.000	0.988	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/08_float_values/01.png	574x993	0.920	0.773	1.000	0.999		열기·OCR·픽셀 확인
+stx_removal/08_float_values/02.png	574x993	0.920	0.575	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/09_byte_values/01.png	574x993	0.917	0.717	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+stx_removal/09_byte_values/02.png	574x993	0.917	0.621	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/10_field_assignment/01.png	574x993	0.931	0.801	1.000	0.999		열기·OCR·픽셀 확인
+stx_removal/10_field_assignment/02.png	574x993	0.931	0.646	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+stx_removal/11_repeated_assignments/01.png	574x993	0.939	0.759	1.000	0.999		열기·OCR·픽셀 확인
+stx_removal/11_repeated_assignments/02.png	574x993	0.939	0.868	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+stx_removal/12_aggregate_diagnostic/01.png	574x993	0.939	0.940	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/01_arithmetic/01.png	574x993	0.895	0.889	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/02_signed_arithmetic/01.png	574x993	1.000	0.903	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/03_local_assignment/01.png	574x993	0.917	0.775	1.000	1.000		열기·OCR·픽셀 확인
+suite/03_local_assignment/02.png	574x993	0.917	0.825	1.000	0.984	Result: PASS	열기·OCR·픽셀 확인
+suite/04_global_assignment/01.png	574x993	0.920	0.870	1.000	0.997		열기·OCR·픽셀 확인
+suite/04_global_assignment/02.png	574x993	0.920	0.912	1.000	0.986	Result: PASS	열기·OCR·픽셀 확인
+suite/05_relation/01.png	574x993	0.882	0.902	1.000	0.999		열기·OCR·픽셀 확인
+suite/05_relation/02.png	574x993	0.882	0.886	1.000	0.966	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/06_logical/01.png	574x993	0.875	0.869	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/07_short_circuit/01.png	574x993	1.000	0.684	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/07_short_circuit/02.png	574x993	0.905	0.896	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+suite/08_if_else/01.png	574x993	0.867	0.744	1.000	1.000		열기·OCR·픽셀 확인
+suite/08_if_else/02.png	574x993	0.867	0.867	1.000	0.993	Result: PASS	열기·OCR·픽셀 확인
+suite/09_while_loop/01.png	574x993	0.889	0.737	1.000	0.998		열기·OCR·픽셀 확인
+suite/09_while_loop/02.png	574x993	0.889	0.866	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+suite/10_do_while/01.png	574x993	1.000	0.620	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+suite/10_do_while/02.png	574x993	0.875	0.794	1.000	0.991	Result: PASS	열기·OCR·픽셀 확인
+suite/11_for_loop/01.png	574x993	0.875	0.702	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/11_for_loop/02.png	574x993	0.875	0.904	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+suite/12_break_continue/01.png	574x993	0.909	0.794	1.000	0.998		열기·OCR·픽셀 확인
+suite/12_break_continue/02.png	574x993	0.909	0.625	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/13_increment/01.png	574x993	1.000	0.719	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+suite/13_increment/02.png	574x993	0.889	0.160	1.000	0.995		열기·픽셀 확인, OCR 일부 오인식
+suite/13_increment/03.png	574x993	0.889	0.916	1.000	0.992	Result: PASS	열기·OCR·픽셀 확인
+suite/14_function_call/01.png	574x993	0.905	0.895	1.000	0.999		열기·OCR·픽셀 확인
+suite/14_function_call/02.png	574x993	0.905	0.876	1.000	0.964	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/15_recursion/01.png	574x993	0.889	0.811	1.000	1.000		열기·OCR·픽셀 확인
+suite/15_recursion/02.png	574x993	0.889	0.922	1.000	0.992	Result: PASS	열기·OCR·픽셀 확인
+suite/16_array/01.png	574x993	0.857	0.671	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+suite/16_array/02.png	574x993	0.857	0.786	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+suite/17_multi_array/01.png	574x993	0.895	0.777	1.000	1.000		열기·OCR·픽셀 확인
+suite/17_multi_array/02.png	574x993	0.895	0.873	1.000	0.990	Result: PASS	열기·OCR·픽셀 확인
+suite/18_pointer/01.png	574x993	0.875	0.676	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/18_pointer/02.png	574x993	0.875	0.878	1.000	0.990	Result: PASS	열기·OCR·픽셀 확인
+suite/19_char/01.png	574x993	0.846	0.807	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/20_float/01.png	574x993	0.857	0.797	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/21_cast_sizeof/01.png	574x993	0.895	0.901	1.000	0.998	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/22_enum/01.png	574x993	0.846	0.838	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/24_string/01.png	574x993	0.867	0.883	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/25_initializer_local/01.png	574x993	0.920	0.829	1.000	1.000		열기·OCR·픽셀 확인
+suite/25_initializer_local/02.png	574x993	0.920	0.629	1.000	0.985	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/26_initializer_global/01.png	574x993	0.923	0.892	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/27_struct_fields/01.png	574x993	0.905	0.803	1.000	0.997		열기·OCR·픽셀 확인
+suite/27_struct_fields/02.png	574x993	0.905	0.897	1.000	0.992	Result: PASS	열기·OCR·픽셀 확인
+suite/28_scanf_int/01.png	574x993	1.000	0.930	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/29_scanf_float/01.png	574x993	0.895	0.932	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/30_scanf_char/01.png	574x993	0.889	0.928	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/31_scanf_string/01.png	574x993	0.900	0.875	1.000	0.998	Result: PASS	열기·OCR·픽셀 확인
+suite/32_malloc_pointer/01.png	574x993	0.909	0.766	1.000	1.000		열기·OCR·픽셀 확인
+suite/32_malloc_pointer/02.png	574x993	0.909	0.823	1.000	0.987	Result: PASS	열기·OCR·픽셀 확인
+suite/33_missing_semicolon/01.png	574x993	0.920	0.965	1.000	0.996	Result: PASS	열기·OCR·픽셀 확인
+suite/34_undeclared/01.png	574x993	0.895	0.990	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/35_invalid_break/01.png	574x993	1.000	0.977	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+suite/36_precedence/01.png	574x993	0.895	0.686	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/36_precedence/02.png	574x993	0.895	0.849	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+suite/37_chain_assignment/01.png	574x993	0.917	0.648	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/37_chain_assignment/02.png	574x993	0.917	0.911	1.000	0.994	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/38_signed_division/01.png	574x993	0.913	0.751	1.000	0.997		열기·OCR·픽셀 확인
+suite/38_signed_division/02.png	574x993	0.913	0.918	1.000	0.992	Result: PASS	열기·OCR·픽셀 확인
+suite/39_nested_if/01.png	574x993	1.000	0.896	1.000	1.000		열기·OCR·픽셀 확인
+suite/39_nested_if/02.png	574x993	0.882	0.920	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+suite/40_nested_loops/01.png	574x993	1.000	0.758	1.000	1.000		열기·OCR·픽셀 확인
+suite/40_nested_loops/02.png	574x993	0.900	0.835	1.000	0.996	Result: PASS	열기·OCR·픽셀 확인
+suite/41_loop_boundaries/01.png	574x993	0.870	0.708	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/41_loop_boundaries/02.png	574x993	0.826	0.564	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/42_nested_calls/01.png	574x993	1.000	0.705	1.000	0.997		열기·픽셀 확인, OCR 일부 오인식
+suite/42_nested_calls/02.png	574x993	0.900	0.801	1.000	0.992	Result: PASS	열기·OCR·픽셀 확인
+suite/43_recursive_fibonacci/01.png	574x993	0.926	0.747	1.000	0.999		열기·OCR·픽셀 확인
+suite/43_recursive_fibonacci/02.png	574x993	0.926	0.828	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+suite/44_local_scope/01.png	574x993	0.895	0.730	1.000	1.000		열기·OCR·픽셀 확인
+suite/44_local_scope/02.png	574x993	0.895	0.887	1.000	0.993	Result: PASS	열기·OCR·픽셀 확인
+suite/45_array_parameter/01.png	574x993	0.913	0.782	1.000	1.000		열기·OCR·픽셀 확인
+suite/45_array_parameter/02.png	574x993	0.913	0.243	1.000	0.998		열기·픽셀 확인, OCR 일부 오인식
+suite/45_array_parameter/03.png	574x993	0.913	0.875	1.000	0.994	Result: PASS	열기·OCR·픽셀 확인
+suite/46_pointer_swap/01.png	574x993	1.000	0.792	1.000	1.000		열기·OCR·픽셀 확인
+suite/46_pointer_swap/02.png	574x993	0.900	0.626	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/47_matrix_diagonal/01.png	574x993	0.913	0.773	1.000	0.999		열기·OCR·픽셀 확인
+suite/47_matrix_diagonal/02.png	574x993	0.913	0.219	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/47_matrix_diagonal/03.png	574x993	0.913	0.508	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/48_struct_array/01.png	574x993	0.900	0.786	1.000	0.999		열기·OCR·픽셀 확인
+suite/48_struct_array/02.png	574x993	0.900	0.431	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/48_struct_array/03.png	574x993	0.900	0.770	1.000	0.995	Result: PASS	열기·OCR·픽셀 확인
+suite/49_gcd/01.png	574x993	0.833	0.733	1.000	0.999		열기·OCR·픽셀 확인
+suite/49_gcd/02.png	574x993	0.833	0.557	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/50_naive_prime/01.png	574x993	0.895	0.832	1.000	1.000		열기·OCR·픽셀 확인
+suite/50_naive_prime/02.png	574x993	0.895	0.388	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/50_naive_prime/03.png	574x993	0.895	0.545	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+suite/51_bubble_sort/01.png	574x993	1.000	0.750	1.000	0.999		열기·OCR·픽셀 확인
+suite/51_bubble_sort/02.png	574x993	0.895	0.198	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/51_bubble_sort/03.png	574x993	0.895	0.535	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/51_bubble_sort/04.png	574x993	0.895	0.219	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+suite/51_bubble_sort/05.png	574x993	0.895	0.874	1.000	0.991	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+switch_removal/01_unsupported_switch/01.png	574x993	0.941	0.902	1.000	0.996	Result: PASS	열기·OCR·픽셀 확인
+switch_removal/02_unsupported_case/01.png	574x993	0.938	0.890	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+switch_removal/03_unsupported_default/01.png	574x993	1.000	0.963	1.000	0.997	Result: PASS	열기·OCR·픽셀 확인
+switch_removal/04_nested_loop_control/01.png	574x993	0.941	0.916	1.000	0.999		열기·OCR·픽셀 확인
+switch_removal/04_nested_loop_control/02.png	574x993	0.941	0.611	1.000	1.000		열기·픽셀 확인, OCR 일부 오인식
+switch_removal/04_nested_loop_control/03.png	574x993	0.941	0.610	1.000	0.996	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+switch_removal/05_do_while_control/01.png	574x993	0.935	0.826	1.000	1.000		열기·OCR·픽셀 확인
+switch_removal/05_do_while_control/02.png	574x993	0.935	0.627	1.000	0.995	Result: PASS	열기·픽셀 확인, OCR 일부 오인식
+switch_removal/06_continue_outside_loop/01.png	574x993	0.944	0.932	1.000	0.997	Result: PASS	열기·픽셀 확인, OCR 일부 오인식

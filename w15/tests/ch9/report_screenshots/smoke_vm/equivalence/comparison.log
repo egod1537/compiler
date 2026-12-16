@@ -1,0 +1,63 @@
+LDI a0/a1: PASS
+--- input.asm
++++ input.asm
+@@ -2,7 +2,7 @@
+ INT 0, 12
+ LITI 0, 12
+ LITI 0, 48
+-LDI 0, 0
++LDI 0, 1
+ POP 0, 5
+ ADDR 0, printf
+ CAL 0, 0
+start execution
+result=42
+end execution
+
+LDX a0/a1: PASS
+--- input.asm
++++ input.asm
+@@ -2,7 +2,7 @@
+ INT 0, 12
+ LITI 0, 12
+ LITI 0, 48
+-LDX 0, 0
++LDX 0, 1
+ POP 0, 6
+ ADDR 0, printf
+ CAL 0, 0
+start execution
+addr=48 result=42
+end execution
+
+STO a0/a1: PASS
+--- input.asm
++++ input.asm
+@@ -3,7 +3,7 @@
+ LITI 0, 12
+ LITI 0, 48
+ LITI 0, 42
+-STO 0, 0
++STO 0, 1
+ LOD 0, 48
+ LOD 0, 52
+ POP 0, 6
+start execution
+stored=42 next=99
+end execution
+
+STX a0/a1: PASS
+--- input.asm
++++ input.asm
+@@ -3,7 +3,7 @@
+ LITI 0, 12
+ LITI 0, 48
+ LITI 0, 42
+-STX 0, 0
++STX 0, 1
+ LOD 0, 48
+ LOD 0, 52
+ POP 0, 7
+start execution
+value=42 stored=42 next=99
+end execution

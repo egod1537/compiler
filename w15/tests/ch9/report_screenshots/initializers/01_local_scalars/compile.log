@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/initializers/01_local_scalars/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/01_local_scalars.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

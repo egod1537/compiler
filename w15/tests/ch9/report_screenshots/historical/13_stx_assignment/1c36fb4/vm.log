@@ -1,0 +1,44 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/13_stx_assignment/1c36fb4/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,28
+   4:  LDA	1,24
+   5:  LDA	1,12
+   6:  LDA	1,16
+   7:  LDA	1,20
+   8:  LITI	0,7
+   9:  STX	0,1
+  10:  STX	0,1
+  11:  STX	0,1
+  12:  LITI	0,1
+  13:  ADDI	0,0
+  14:  STX	0,1
+  15:  POP	0,1
+  16:  INT	0,12
+  17:  LDA	0,12
+  18:  LOD	1,12
+  19:  LOD	1,16
+  20:  LOD	1,20
+  21:  LOD	1,24
+  22:  POP	0,8
+  23:  ADDR	0,-1
+  24:  CAL	0,0
+  25:  LDA	1,-4
+  26:  LITI	0,0
+  27:  STO	0,1
+  28:  RET	0,0
+  29:  RET	0,0
+start execution
+7,7,7,8
+end execution
+[stderr]
+

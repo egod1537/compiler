@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/14_old_switch/1c36fb4/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/23_switch.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

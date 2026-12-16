@@ -1,0 +1,37 @@
+{
+  "description": "빌드 오류 8건, pointer-to-integer 진단 8건.",
+  "compiler_errors": 8,
+  "pointer_conversion": 8,
+  "revision": "51585d4",
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "Pointer conversion/51585d4  [01/01]",
+      "lines": [
+        "Revision: 51585d4",
+        "$ make clean",
+        "$ make",
+        "compiler error lines: 8",
+        "code_gen.c:191:27: error: incompatible pointer to integer conversion passing ",
+        "'A_NODE *' (aka 'struct s_node *') to parameter of type 'int' ",
+        "[-Wint-conversion]",
+        "code_gen.c:199:25: error: incompatible pointer to integer conversion passing ",
+        "'struct s_node *' to parameter of type 'int' [-Wint-conversion]",
+        "code_gen.c:202:7: error: incompatible pointer to integer conversion assigning",
+        " to 'int' from 'struct s_node *' [-Wint-conversion]",
+        "code_gen.c:206:25: error: incompatible pointer to integer conversion passing ",
+        "'struct s_node *' to parameter of type 'int' [-Wint-conversion]",
+        "code_gen.c:209:7: error: incompatible pointer to integer conversion assigning",
+        " to 'int' from 'struct s_node *' [-Wint-conversion]",
+        "code_gen.c:379:25: error: incompatible pointer to integer conversion passing ",
+        "'struct s_node *' to parameter of type 'int' [-Wint-conversion]",
+        "code_gen.c:382:25: error: incompatible pointer to integer conversion passing ",
+        "'struct s_node *' to parameter of type 'int' [-Wint-conversion]",
+        "code_gen.c:652:19: error: incompatible pointer to integer conversion ",
+        "assigning to 'int' from 'struct s_node *' [-Wint-conversion]"
+      ]
+    }
+  ]
+}

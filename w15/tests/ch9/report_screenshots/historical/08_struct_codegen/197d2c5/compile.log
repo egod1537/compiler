@@ -1,0 +1,12 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/08_struct_codegen/197d2c5/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/27_struct_fields.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 10: not implemented N_EXP_STRUCT for code generation
+*** error at line 10: not implemented T_STRUCT for code generation
+*** error at line 10: not implemented N_EXP_STRUCT for code generation
+*** error at line 10: not implemented T_STRUCT for code generation
+[stderr]
+

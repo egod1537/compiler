@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/switch_removal/06_continue_outside_loop/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/06_continue_outside_loop.c
+[종료 코드] 1
+[stdout]
+start syntax analysis
+start semantic analysis
+*** semantic error at line 3: continue statement not within a loop 
+[stderr]
+

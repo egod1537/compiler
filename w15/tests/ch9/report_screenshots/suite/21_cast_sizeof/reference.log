@@ -1,0 +1,16 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/suite/cases/21_cast_sizeof.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/suite/21_cast_sizeof/reference
+[종료 코드] 0
+[stdout]
+
+[stderr]
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/suite/cases/21_cast_sizeof.c:2:34: warning: format specifies type 'int' but the argument has type 'unsigned long' [-Wformat]
+    2 |     printf("%d,%d\n", (int)3.75, sizeof(int));
+      |                ~~                ^~~~~~~~~~~
+      |                %lu
+1 warning generated.
+$ /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/suite/21_cast_sizeof/reference
+[종료 코드] 0
+[stdout]
+3,4
+[stderr]
+

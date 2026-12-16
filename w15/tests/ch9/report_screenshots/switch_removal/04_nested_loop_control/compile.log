@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/switch_removal/04_nested_loop_control/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/04_nested_loop_control.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

@@ -1,0 +1,12 @@
+$ yacc -d interp.y
+[종료 코드] 1
+[stdout]
+
+[stderr]
+bison: interp.y: cannot open: No such file or directory
+$ lex interp.l
+[종료 코드] 1
+[stdout]
+
+[stderr]
+flex: can't open interp.l

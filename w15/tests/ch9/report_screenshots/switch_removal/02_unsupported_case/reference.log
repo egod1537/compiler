@@ -1,0 +1,9 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/02_unsupported_case.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/switch_removal/02_unsupported_case/reference
+[종료 코드] 1
+[stdout]
+
+[stderr]
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/02_unsupported_case.c:3:5: error: 'case' statement not in switch statement
+    3 |     case 2:
+      |     ^
+1 error generated.

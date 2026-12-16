@@ -1,0 +1,7 @@
+cwd: w15
+$ yacc -d interp.y
+bison: interp.y: cannot open: No such file or directory
+exit: 1
+$ lex interp.l
+flex: can't open interp.l
+exit: 1

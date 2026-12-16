@@ -1,0 +1,47 @@
+$ s=tests/ch9/initializers/cases/11_nonconstant_global.c
+$ cat "$s"
+int base = 2;
+int invalid = base + 1;
+
+int main() {
+    printf("%d\n", invalid);
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/initializers/cases/11_nonconstant_global.c:2:20: error: initializer element is not a compile-time constant
+    2 | int invalid = base + 1;
+      |               ~~~~~^~~
+1 error generated.
+Clang build exit: 1
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 2: not implemented global initializer constant for code generation
+parser exit: 1
+$ cat "$d/program.asm"
+	      INT   0, 28
+	      SUP   0, main
+	      RET   0, 0
+.global_word 12 2
+main:
+	      INT   0, 16
+	      INT   0, 12
+	      LDA   0, 20
+	      LOD   0, 16
+	      POP   0, 5
+	     ADDR   0, printf
+	      CAL   0, 0
+	      LDA   1, -4
+	     LITI   0, 0
+	      STO   0, 1
+	      RET   0, 0
+	      RET   0, 0
+.literal    20  "%d\n"
+
+VM: not run (expected compile error)
+Expected diagnostic: not implemented global initializer constant
+Expected: 'not implemented global initializer constant'
+Result: PASS

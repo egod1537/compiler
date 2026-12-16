@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/16_char_selector/1c36fb4/program.asm /Users/yang/proj/compiler/w15/tests/ch9/switches/cases/16_reused_char_selector.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

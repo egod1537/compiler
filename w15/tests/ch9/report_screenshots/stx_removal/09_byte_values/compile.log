@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/stx_removal/09_byte_values/program.asm /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/stx_removal/cases/09_byte_values.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

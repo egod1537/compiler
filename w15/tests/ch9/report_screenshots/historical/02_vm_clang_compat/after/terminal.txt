@@ -1,0 +1,11 @@
+$ yacc -d interp.y
+exit: 0
+$ lex interp.l
+exit: 0
+$ cc y.tab.c lex.yy.c interp.c lib.c
+exit: 1
+interp.c:23:2: error: call to undeclared library function 'printf' with type 'int (const char *, ...)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+interp.c:45:4: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+lib.c:37:11: error: call to undeclared library function 'isdigit' with type 'int (int)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+lib.c:106:5: error: call to undeclared library function 'strcpy' with type 'char *(char *, const char *)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+41 warnings; see build.log

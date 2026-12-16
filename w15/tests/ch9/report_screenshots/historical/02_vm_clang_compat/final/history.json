@@ -1,0 +1,22 @@
+{
+  "description": "인터프리터 빌드 종료 코드 0.",
+  "status": 0,
+  "errors": 0,
+  "captures": [
+    {
+      "file": "01.png",
+      "width": 574,
+      "height": 993,
+      "heading": "Revised VM build b17c5fa  [01/01]",
+      "lines": [
+        "$ yacc -d interp.y",
+        "exit: 0",
+        "$ lex interp.l",
+        "exit: 0",
+        "$ cc y.tab.c lex.yy.c interp.c lib.c",
+        "exit: 0",
+        "41 warnings; see build.log"
+      ]
+    }
+  ]
+}

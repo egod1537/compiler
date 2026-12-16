@@ -1,0 +1,101 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/40_nested_loops/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L2	20
+   6:  L3	70
+   7:  L5	32
+   8:  L6	59
+   9:  L4	48
+  10:  L1	59
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,28
+   4:  LDA	1,20
+   5:  LDA	1,24
+   6:  LITI	0,0
+   7:  STO	0,0
+   8:  LOD	1,24
+   9:  STO	0,0
+  10:  LOD	1,24
+  11:  POP	0,1
+  12:  LDA	1,12
+  13:  LDA	1,24
+  14:  LITI	0,1
+  15:  STO	0,0
+  16:  LOD	1,24
+  17:  STO	0,0
+  18:  LOD	1,24
+  19:  POP	0,1
+  20:  LOD	1,12
+  21:  LITI	0,3
+  22:  LEQI	0,0
+  23:  JPC	0,70
+  24:  LDA	1,16
+  25:  LDA	1,24
+  26:  LITI	0,1
+  27:  STO	0,0
+  28:  LOD	1,24
+  29:  STO	0,0
+  30:  LOD	1,24
+  31:  POP	0,1
+  32:  LOD	1,16
+  33:  LITI	0,3
+  34:  LEQI	0,0
+  35:  JPC	0,59
+  36:  LDA	1,20
+  37:  LDA	1,24
+  38:  LOD	1,20
+  39:  LOD	1,12
+  40:  LOD	1,16
+  41:  MULI	0,0
+  42:  ADDI	0,0
+  43:  STO	0,0
+  44:  LOD	1,24
+  45:  STO	0,0
+  46:  LOD	1,24
+  47:  POP	0,1
+  48:  LDA	1,16
+  49:  LDA	1,24
+  50:  LOD	1,16
+  51:  LITI	0,1
+  52:  ADDI	0,0
+  53:  STO	0,0
+  54:  LOD	1,24
+  55:  STO	0,0
+  56:  LOD	1,24
+  57:  POP	0,1
+  58:  JMP	0,32
+  59:  LDA	1,12
+  60:  LDA	1,24
+  61:  LOD	1,12
+  62:  LITI	0,1
+  63:  ADDI	0,0
+  64:  STO	0,0
+  65:  LOD	1,24
+  66:  STO	0,0
+  67:  LOD	1,24
+  68:  POP	0,1
+  69:  JMP	0,20
+  70:  INT	0,12
+  71:  LDA	0,12
+  72:  LOD	1,20
+  73:  POP	0,5
+  74:  ADDR	0,-1
+  75:  CAL	0,0
+  76:  LDA	1,-4
+  77:  LITI	0,0
+  78:  STO	0,1
+  79:  RET	0,0
+  80:  RET	0,0
+start execution
+36
+end execution
+[stderr]
+

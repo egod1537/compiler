@@ -1,0 +1,7 @@
+$ yacc -d interp.y
+exit: 0
+$ lex interp.l
+exit: 0
+$ cc y.tab.c lex.yy.c interp.c lib.c
+exit: 0
+41 warnings; see build.log

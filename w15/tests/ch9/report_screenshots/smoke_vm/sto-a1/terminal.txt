@@ -1,0 +1,26 @@
+$ s=tests/ch9/operands/sto-a1.asm
+$ cat "$s"
+INT 0, 64
+INT 0, 12
+LITI 0, 12
+LITI 0, 48
+LITI 0, 42
+STO 0, 1
+LOD 0, 48
+LOD 0, 52
+POP 0, 6
+ADDR 0, printf
+CAL 0, 0
+RET 0, 0
+.literal 12 "stored=%d next=%d\n"
+.literal 48 7
+.literal 52 99
+
+Clang: N/A (manual ASM)
+$ ./interpreter/a.out "$s"
+start execution
+stored=42 next=99
+end execution
+VM exit: 0
+Expected: 'start execution\nstored=42 next=99\nend execution\n'
+Result: PASS

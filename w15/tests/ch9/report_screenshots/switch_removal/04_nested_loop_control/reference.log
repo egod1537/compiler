@@ -1,0 +1,12 @@
+$ clang -std=c11 -fno-color-diagnostics -include stdio.h -include stdlib.h /private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/04_nested_loop_control.c -o /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/switch_removal/04_nested_loop_control/reference
+[종료 코드] 0
+[stdout]
+
+[stderr]
+
+$ /var/folders/vz/xz5q87j13cqfljhkx75shj6w0000gn/T/w15-reference-tyidhmw5/switch_removal/04_nested_loop_control/reference
+[종료 코드] 0
+[stdout]
+248,3,4
+[stderr]
+

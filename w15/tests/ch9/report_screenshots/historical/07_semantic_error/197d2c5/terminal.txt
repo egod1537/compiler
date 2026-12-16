@@ -1,0 +1,15 @@
+Revision: 197d2c5; historical verification
+$ s=tests/ch9/suite/cases/34_undeclared.c
+$ cat "$s"
+int main() {
+    missing = 1;
+    return 0;
+}
+
+Expected: 'undefined identifier missing'
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+line 2: syntax error: undefined identifier missing near missing
+parser exit: 1
+ASM: none
+VM: not run

@@ -1,0 +1,27 @@
+$ s=tests/ch9/switch_removal/cases/03_unsupported_default.c
+$ cat "$s"
+int main() {
+    while (1) {
+    default:
+        break;
+    }
+    return 0;
+}
+
+$ clang -std=c11 -fno-color-diagnostics \
+  -include stdio.h -include stdlib.h "$s" -o "$ref"
+/private/tmp/w15-report.dAy7LX/latest/w15/tests/ch9/switch_removal/cases/03_unsupported_default.c:3:5: error: 'default' statement not in switch statement
+    3 |     default:
+      |     ^
+1 error generated.
+Clang build exit: 1
+$ ./parser -o "$d/program.asm" "$s"
+start syntax analysis
+start semantic analysis
+*** semantic error at line 4: default label is not supported
+parser exit: 1
+ASM: none
+VM: not run (expected compile error)
+Expected diagnostic: default label is not supported
+Expected: 'default label is not supported'
+Result: PASS

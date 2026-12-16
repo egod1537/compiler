@@ -1,0 +1,8 @@
+$ ./parser -o /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/historical/11_global_initializer/e16cc2b/program.asm /Users/yang/proj/compiler/w15/tests/ch9/suite/cases/26_initializer_global.c
+[종료 코드] 0
+[stdout]
+start syntax analysis
+start semantic analysis
+start code generation
+[stderr]
+

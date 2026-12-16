@@ -1,0 +1,59 @@
+$ ./interpreter/a.out /Users/yang/proj/compiler/w15/tests/ch9/report_screenshots/suite/38_signed_division/program.asm
+[종료 코드] 0
+[stdout]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+========  code ==========
+   0:  INT	0,28
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,24
+   4:  LDA	1,12
+   5:  LDA	1,20
+   6:  LITI	0,17
+   7:  MINUSI	0,0
+   8:  STO	0,0
+   9:  LOD	1,20
+  10:  STO	0,0
+  11:  LOD	1,20
+  12:  POP	0,1
+  13:  LDA	1,16
+  14:  LDA	1,20
+  15:  LITI	0,5
+  16:  STO	0,0
+  17:  LOD	1,20
+  18:  STO	0,0
+  19:  LOD	1,20
+  20:  POP	0,1
+  21:  INT	0,12
+  22:  LDA	0,12
+  23:  LOD	1,12
+  24:  LOD	1,16
+  25:  DIVI	0,0
+  26:  LOD	1,12
+  27:  LOD	1,16
+  28:  MOD	0,0
+  29:  LITI	0,17
+  30:  LOD	1,16
+  31:  MINUSI	0,0
+  32:  DIVI	0,0
+  33:  LITI	0,17
+  34:  LOD	1,16
+  35:  MINUSI	0,0
+  36:  MOD	0,0
+  37:  POP	0,8
+  38:  ADDR	0,-1
+  39:  CAL	0,0
+  40:  LDA	1,-4
+  41:  LITI	0,0
+  42:  STO	0,1
+  43:  RET	0,0
+  44:  RET	0,0
+start execution
+-3,-2,-3,2
+end execution
+[stderr]
+
