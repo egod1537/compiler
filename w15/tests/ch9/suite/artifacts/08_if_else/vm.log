@@ -1,0 +1,50 @@
+$ ./interpreter/a.out tests/ch9/suite/artifacts/08_if_else/program.asm
+[종료 상태 0]
+[실행 전 출력과 시작 표시]
+======== symbol =========
+   1:  printf	-1
+   2:  malloc	-2
+   3:  scanf	-3
+   4:  main	3
+   5:  L1	17
+   6:  L2	21
+========  code ==========
+   0:  INT	0,20
+   1:  SUP	0,3
+   2:  RET	0,0
+   3:  INT	0,20
+   4:  LDA	1,12
+   5:  LITI	0,7
+   6:  STX	0,1
+   7:  POP	0,1
+   8:  LOD	1,12
+   9:  LITI	0,7
+  10:  EQLI	0,0
+  11:  JPC	0,17
+  12:  LDA	1,16
+  13:  LITI	0,1
+  14:  STX	0,1
+  15:  POP	0,1
+  16:  JMP	0,21
+  17:  LDA	1,16
+  18:  LITI	0,0
+  19:  STX	0,1
+  20:  POP	0,1
+  21:  INT	0,12
+  22:  LDA	0,12
+  23:  LOD	1,16
+  24:  POP	0,5
+  25:  ADDR	0,-1
+  26:  CAL	0,0
+  27:  LDA	1,-4
+  28:  LITI	0,0
+  29:  STO	0,1
+  30:  RET	0,0
+  31:  RET	0,0
+start execution
+[프로그램 출력 또는 실행 중 진단]
+1
+[종료 표시와 후속 출력]
+end execution
+[표준 오류]
+(없음)

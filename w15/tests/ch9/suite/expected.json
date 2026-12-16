@@ -1,0 +1,183 @@
+[
+  {
+    "case": "01_arithmetic",
+    "feature": "정수 산술",
+    "stdout": "31,3,2\n"
+  },
+  {
+    "case": "02_signed_arithmetic",
+    "feature": "부호 있는 산술",
+    "stdout": "-4,-21\n"
+  },
+  {
+    "case": "03_local_assignment",
+    "feature": "지역 변수 대입",
+    "stdout": "21\n"
+  },
+  {
+    "case": "04_global_assignment",
+    "feature": "함수에서 전역 변수 대입",
+    "stdout": "11\n"
+  },
+  {
+    "case": "05_relation",
+    "feature": "관계 연산자 6종",
+    "stdout": "1,0,1,1,1,0\n"
+  },
+  {
+    "case": "06_logical",
+    "feature": "논리 부정·AND·OR",
+    "stdout": "1,0,1\n"
+  },
+  {
+    "case": "07_short_circuit",
+    "feature": "논리 단락 평가",
+    "stdout": "0\n"
+  },
+  {
+    "case": "08_if_else",
+    "feature": "if/else 분기",
+    "stdout": "1\n"
+  },
+  {
+    "case": "09_while_loop",
+    "feature": "while 합산",
+    "stdout": "15\n"
+  },
+  {
+    "case": "10_do_while",
+    "feature": "do/while 반복",
+    "stdout": "3\n"
+  },
+  {
+    "case": "11_for_loop",
+    "feature": "for 곱셈",
+    "stdout": "24\n"
+  },
+  {
+    "case": "12_break_continue",
+    "feature": "break 및 continue",
+    "stdout": "12\n"
+  },
+  {
+    "case": "13_increment",
+    "feature": "전위·후위 증감",
+    "stdout": "5,7,7,5,5\n"
+  },
+  {
+    "case": "14_function_call",
+    "feature": "매개변수와 반환값",
+    "stdout": "15\n"
+  },
+  {
+    "case": "15_recursion",
+    "feature": "팩토리얼 재귀 호출",
+    "stdout": "120\n"
+  },
+  {
+    "case": "16_array",
+    "feature": "일차원 배열 원소 대입·읽기",
+    "stdout": "12\n"
+  },
+  {
+    "case": "17_multi_array",
+    "feature": "이차원 배열 인덱싱",
+    "stdout": "17\n"
+  },
+  {
+    "case": "18_pointer",
+    "feature": "포인터를 통한 대입",
+    "stdout": "9\n"
+  },
+  {
+    "case": "19_char",
+    "feature": "문자 변수와 printf %c",
+    "stdout": "A\n"
+  },
+  {
+    "case": "20_float",
+    "feature": "부동소수점 덧셈과 출력",
+    "stdout": "3.75\n",
+    "float": true
+  },
+  {
+    "case": "21_cast_sizeof",
+    "feature": "실수→정수 형변환 및 VM 워드 크기",
+    "stdout": "3,4\n"
+  },
+  {
+    "case": "22_enum",
+    "feature": "열거자의 암시적 증가",
+    "stdout": "3,4\n"
+  },
+  {
+    "case": "23_switch",
+    "feature": "switch의 case 및 break",
+    "stdout": "20\n"
+  },
+  {
+    "case": "24_string",
+    "feature": "문자열 리터럴과 printf %s",
+    "stdout": "hello\n"
+  },
+  {
+    "case": "25_initializer_local",
+    "feature": "지역 스칼라·배열 초기화",
+    "stdout": "10\n"
+  },
+  {
+    "case": "26_initializer_global",
+    "feature": "전역 스칼라 초기화",
+    "stdout": "8\n"
+  },
+  {
+    "case": "27_struct_fields",
+    "feature": "구조체 필드 쓰기·읽기",
+    "stdout": "7\n"
+  },
+  {
+    "case": "28_scanf_int",
+    "feature": "scanf 정수 입력",
+    "stdout": "17\n",
+    "stdin": "inputs/28_scanf_int.txt"
+  },
+  {
+    "case": "29_scanf_float",
+    "feature": "scanf 부동소수점 입력",
+    "stdout": "2.5\n",
+    "float": true,
+    "stdin": "inputs/29_scanf_float.txt"
+  },
+  {
+    "case": "30_scanf_char",
+    "feature": "scanf 문자 입력",
+    "stdout": "K\n",
+    "stdin": "inputs/30_scanf_char.txt"
+  },
+  {
+    "case": "31_scanf_string",
+    "feature": "scanf 문자열 입력",
+    "stdout": "hello\n",
+    "stdin": "inputs/31_scanf_string.txt"
+  },
+  {
+    "case": "32_malloc_pointer",
+    "feature": "malloc 워드 할당과 포인터 사용",
+    "stdout": "19\n"
+  },
+  {
+    "case": "33_missing_semicolon",
+    "feature": "음성: 세미콜론 누락",
+    "diagnostic": "syntax error"
+  },
+  {
+    "case": "34_undeclared",
+    "feature": "음성: 미선언 변수",
+    "diagnostic": "undefined identifier missing"
+  },
+  {
+    "case": "35_invalid_break",
+    "feature": "음성: 반복문·switch 밖의 break",
+    "diagnostic": "break statement not within"
+  }
+]

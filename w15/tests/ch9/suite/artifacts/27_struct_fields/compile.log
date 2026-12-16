@@ -1,0 +1,12 @@
+$ ./parser -o tests/ch9/suite/artifacts/27_struct_fields/program.asm tests/ch9/suite/cases/27_struct_fields.c
+[종료 상태 1]
+[표준 출력]
+start syntax analysis
+start semantic analysis
+start code generation
+*** error at line 10: not implemented N_EXP_STRUCT for code generation
+*** error at line 10: not implemented T_STRUCT for code generation
+*** error at line 10: not implemented N_EXP_STRUCT for code generation
+*** error at line 10: not implemented T_STRUCT for code generation
+[표준 오류]
+(없음)
